@@ -23,7 +23,7 @@ export const Testimonials = () => {
                 {['down', 'up', 'down'].map((direction, index) => (
                     <VerticalMarquee speed={direction === 'up' ? 200 : 40} direction={direction as "up" | "down"}>
                         {testimonials.map((testimonial, idx) => (
-                            <div key={`${direction}-${idx}`} className='w-full border border-neutral-200  dark:border-neutral-800 rounded-2xl px-2 py-2 flex flex-col gap-4 bg-white datk:bg-neutral-900'>
+                            <div key={`${direction}-${idx}`} className='w-full border border-neutral-200  dark:border-neutral-800 rounded-2xl px-2 py-2 flex flex-col gap-4 bg-white dark:bg-neutral-900'>
                                 <div className=' flex items-center gap-2 '>
                                     {testimonial.image === "" ? (
                                         <div className='bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-full w-12 h-12 flex items-center justify-center'>

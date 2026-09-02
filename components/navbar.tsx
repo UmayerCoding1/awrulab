@@ -69,7 +69,7 @@ export const Navbar = () => {
             <header className={cn(
                 "border-b w-full h-16 md:h-18",
                 "bg-white dark:bg-neutral-900",
-                "transition-all duration-300 sticky top-0 z-100",
+                "transition-all duration-300 sticky top-0 z-999",
             )}>
                 <nav className='flex items-center justify-between px-2  py-3'>
                     <div className='flex items-center gap-2'>
