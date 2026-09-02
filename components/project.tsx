@@ -52,14 +52,14 @@ export const Project = () => {
         }
     ]
     return (
-        <div className='w-full relative bg-neutral-50 dark:bg-zinc-950 min-h-[1700px] '>
+        <div className='w-full relative bg-neutral-50 dark:bg-zinc-950 min-h-[1580px] '>
 
             <h1 className='text-[200px] pl-10 font-bold tracking-tight text-neutral-200 dark:text-neutral-600 select-none'>Projects</h1>
 
 
 
             <section className="w-full absolute top-32 md:top-60 left-0 px-4 md:px-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 auto-rows-[24rem] md:auto-rows-[38rem]">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 auto-rows-[24rem] md:auto-rows-[36rem]">
                     {projectData.map((project, index) => {
 
                         const gridClass = {

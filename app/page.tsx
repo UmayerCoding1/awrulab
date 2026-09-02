@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero"
 import { Project } from "@/components/project";
 import { Service } from "@/components/service";
+import { Testimonials } from "@/components/Testimonials";
 import { TrustedCompany } from "@/components/trusted-company"
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Service />
       </div>
       <Project />
+      <Testimonials />
 
 
       <div className="h-screen">

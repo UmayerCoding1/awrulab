@@ -63,4 +63,228 @@ export const services: ServiceType[] = [
             "Admin Dashboard Templates",
         ]
     }
-]
+];
+
+
+export interface TestimonialType {
+    image: string;
+    name: string;
+    country: string;
+    review: string;
+    verify: boolean;
+}
+
+
+
+export const testimonials: TestimonialType[] = [
+    {
+        image: "/assets/testimonials/user-1.jfif",
+        name: "Tanvir Ahmed",
+        country: "Bangladesh - BD",
+        review: "The custom website they built cut our page load time in half and conversions jumped noticeably within the first month.",
+        verify: true,
+    },
+    {
+        image: "",
+        name: "Fatima Al Mazrouei",
+        country: "Dubai - UAE",
+        review: "Our AI chatbot now handles most customer queries automatically, freeing up our support team and improving response times drastically.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-3.jfif",
+        name: "Michael Turner",
+        country: "USA - US",
+        review: "The workflow automation they set up eliminated hours of manual data entry every week across our operations team.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-4.jfif",
+        name: "Haruto Sato",
+        country: "Japan - JP",
+        review: "Their e-commerce store rebuild improved our checkout flow significantly, and we saw a real lift in completed orders.",
+        verify: false,
+    },
+    {
+        image: "",
+        name: "Priya Nair",
+        country: "India - IN",
+        review: "The custom AI agent they built handles lead qualification for us now, saving our sales team several hours daily.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-6.jfif",
+        name: "Carlos Mendoza",
+        country: "Mexico - MX",
+        review: "System integration between our CRM and inventory tool finally works seamlessly, no more duplicate manual updates.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-7.jfif",
+        name: "Rashed Karim",
+        country: "Bangladesh - BD",
+        review: "The Next.js SaaS template saved us weeks of development time and let us launch our MVP much faster than planned.",
+        verify: true,
+    },
+    {
+        image: "",
+        name: "Aisha Al Suwaidi",
+        country: "Dubai - UAE",
+        review: "The operational dashboard they built gives our management team real-time visibility we simply didn't have before.",
+        verify: false,
+    },
+    {
+        image: "",
+        name: "Jessica Coleman",
+        country: "USA - US",
+        review: "Their API development work connected three separate systems flawlessly, streamlining our entire order fulfillment process.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-10.jfif",
+        name: "Yuki Tanaka",
+        country: "Japan - JP",
+        review: "The data pipeline they engineered now processes our analytics automatically, reducing manual reporting work by hours weekly.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-11.jfif",
+        name: "Arjun Mehta",
+        country: "India - IN",
+        review: "Process automation for our onboarding cut what used to take days down to a couple of hours, huge time savings.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-12.jfif",
+        name: "Sofia Ramirez",
+        country: "Mexico - MX",
+        review: "The admin dashboard template was customized quickly for our team and improved how we track daily operations.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-13.jfif",
+        name: "Imran Hossain",
+        country: "Bangladesh - BD",
+        review: "Our custom web application handles thousands of users smoothly now, performance issues we had before are completely gone.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-14.jfif",
+        name: "Layla Hassan",
+        country: "Dubai - UAE",
+        review: "The AI integration into our support system led to faster resolution times and genuinely better customer support overall.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-15.jfif",
+        name: "David Kim",
+        country: "USA - US",
+        review: "Third-party integrations between our payment gateway and CRM finally sync properly, no more reconciliation headaches each week.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-16.jpg",
+        name: "Aiko Watanabe",
+        country: "Japan - JP",
+        review: "The landing page template converted noticeably better than our old site, and setup took barely any time at all.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-17.avif",
+        name: "Nabila Sultana",
+        country: "Bangladesh - BD",
+        review: "Their AI consulting helped us identify where automation would actually save money, and the results proved them right.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-18.jfif",
+        name: "Omar Al Falasi",
+        country: "Dubai - UAE",
+        review: "Cloud services migration they handled improved our uptime and reduced server costs more than we expected honestly.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-19.jpg",
+        name: "Rachel Bennett",
+        country: "USA - US",
+        review: "The data analysis dashboard surfaces insights we used to miss entirely, helping us make faster business decisions weekly.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-20.avif",
+        name: "Kenji Nakamura",
+        country: "Japan - JP",
+        review: "Workflow optimization across our warehouse operations reduced manual work significantly and improved order accuracy overall.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-21.webp",
+        name: "Ananya Iyer",
+        country: "India - IN",
+        review: "The e-commerce template they customized launched our store in days, not weeks, with a clean checkout experience.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-22.jfif",
+        name: "Diego Fernandez",
+        country: "Mexico - MX",
+        review: "Custom AI solutions they built for inventory forecasting reduced overstock issues and improved our purchasing decisions monthly.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-23.jfif",
+        name: "Farah Rahman",
+        country: "Bangladesh - BD",
+        review: "Our web application's API development was rebuilt cleanly, and response times improved dramatically across every endpoint.",
+        verify: false,
+    },
+    {
+        image: "/assets/testimonials/user-24.jpeg",
+        name: "Aminah Yusof",
+        country: "Malaysia - MY",
+        review: "The workflow automation for our HR onboarding process streamlined everything and cut manual paperwork almost completely.",
+        verify: true,
+    },
+    {
+        image: "/assets/testimonials/user-25.avif",
+        name: "Brian Foster",
+        country: "USA - US",
+        review: "Their custom AI agent for support tickets improved response accuracy and reduced our team's workload substantially each week.",
+        verify: false,
+    },
+    // {
+    //     image: "/assets/testimonials/user-26.jfif",
+    //     name: "Meera Krishnan",
+    //     country: "India - IN",
+    //     review: "The operational dashboard consolidated five different spreadsheets into one clean view, saving our managers real time daily.",
+    //     verify: false,
+    // },
+    // {
+    //     image: "/assets/testimonials/user-27.jfif",
+    //     name: "Hamza Al Zaabi",
+    //     country: "Dubai - UAE",
+    //     review: "System integration with our accounting software eliminated duplicate entries and improved data accuracy across departments significantly.",
+    //     verify: true,
+    // },
+    // {
+    //     image: "/assets/testimonials/user-28.jfif",
+    //     name: "Emily Sanders",
+    //     country: "USA - US",
+    //     review: "The SaaS template gave us a solid foundation, and their customization sped up our deployment timeline enormously.",
+    //     verify: false,
+    // },
+    // {
+    //     image: "/assets/testimonials/user-29.jfif",
+    //     name: "Rizwan Chowdhury",
+    //     country: "Bangladesh - BD",
+    //     review: "AI-powered data pipelines they built now handle our reporting automatically, reducing manual work that used to take days.",
+    //     verify: false,
+    // },
+    // {
+    //     image: "/assets/testimonials/user-30.jfif",
+    //     name: "Nurul Hidayah",
+    //     country: "Malaysia - MY",
+    //     review: "Custom website performance improvements they made noticeably increased our organic traffic and improved overall page speed scores.",
+    //     verify: false,
+    // },
+];
