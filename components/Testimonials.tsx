@@ -23,11 +23,11 @@ export const Testimonials = () => {
                 {['down', 'up', 'down'].map((direction, index) => (
                     <VerticalMarquee speed={direction === 'up' ? 200 : 40} direction={direction as "up" | "down"}>
                         {testimonials.map((testimonial, idx) => (
-                            <div key={`${direction}-${idx}`} className='w-full border border-neutral-200 rounded-2xl px-2 py-2 flex flex-col gap-4 '>
+                            <div key={`${direction}-${idx}`} className='w-full border border-neutral-200  dark:border-neutral-800 rounded-2xl px-2 py-2 flex flex-col gap-4 bg-white datk:bg-neutral-900'>
                                 <div className=' flex items-center gap-2 '>
                                     {testimonial.image === "" ? (
-                                        <div className='bg-neutral-100 border border-neutral-200 rounded-full w-12 h-12 flex items-center justify-center'>
-                                            <p className='text-neutral-700 font-bold uppercase'>
+                                        <div className='bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 rounded-full w-12 h-12 flex items-center justify-center'>
+                                            <p className='text-neutral-700 dark:text-neutral-300 font-bold uppercase'>
                                                 {testimonial.name.charAt(0)}
                                             </p>
                                         </div>
@@ -43,14 +43,14 @@ export const Testimonials = () => {
 
                                     <div>
                                         <div className='flex items-center gap-1'>
-                                            <p>{testimonial.name}</p>
+                                            <p className='font-medium'>{testimonial.name}</p>
                                             {testimonial.verify && <Verify />}
                                         </div>
                                         <p className='text-neutral-600 text-sm'>{testimonial.country}</p>
                                     </div>
                                 </div>
 
-                                <p className='text-sm text-neutral-800'>{testimonial.review}</p>
+                                <p className='text-sm text-neutral-800 dark:text-neutral-200'>{testimonial.review}</p>
                             </div>
                         ))}
                     </VerticalMarquee>

@@ -34,7 +34,7 @@ export const VerticalMarquee = ({ children, speed, direction, pauseOnHover, clas
 
                 {duplicatedItems.map((item, index) => (
                     <React.Fragment key={index} >
-                        <div className=" border-b border-white/20 py-2  px-4  w-full">
+                        <div className="  py-2  px-4  w-full">
                             {item}
                         </div>
                     </React.Fragment>
