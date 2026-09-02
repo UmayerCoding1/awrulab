@@ -13,7 +13,7 @@ export const Testimonials = () => {
 
             <div className=' '>
                 <h2 className="text-3xl font-medium tracking-tight text-neutral-900 sm:text-center dark:text-white">Trusted by People Chosen by Brands</h2>
-                <p className="mt-2 text-lg text-neutral-600 sm:text-center dark:text-neutral-200">Here's what some of our users have to say about Aceternity UI.</p>
+                <p className="mt-2 text-lg text-neutral-600 sm:text-center dark:text-neutral-200">Here's what some of our users have to say about AwruLab.</p>
             </div>
 
             <div className="w-full flex gap-2 h-screen overflow-hidden relative ">
