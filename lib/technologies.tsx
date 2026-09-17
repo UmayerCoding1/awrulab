@@ -101,7 +101,15 @@ export const technologies: TechnologyIcon[] = [
         }
     },
     {
-        name: "Langchin",
+        name: 'n8n',
+        icon: {
+            light: 'https://thesvg.org/icons/n8n/wordmark-light.svg',
+            dark: 'https://thesvg.org/icons/n8n/wordmark-dark.svg'
+        }
+    },
+
+    {
+        name: "LangChain",
         icon: {
             light: "https://thesvg.org/icons/langchain/default.svg",
             dark: "https://thesvg.org/icons/langchain/dark.svg"

@@ -12,14 +12,12 @@ export const TechnologyIconMarque = () => {
         <div className='space-y-4'>
             <Marquee pauseOnHover>
                 {technologies.map((tech, index) => {
-                    console.log(tech.icon.dark)
                     const icon = theme === 'dark' ? tech.icon.dark : tech.icon.light;
                     return <TechnologyIconCard key={index} name={tech.name} icon={!tech.icon.dark ? tech.icon.light : icon || ''} />
                 })}
             </Marquee>
             <Marquee direction='right' pauseOnHover>
-                {technologies.map((tech, index) => {
-                    console.log(tech.icon.dark)
+                {technologies.reverse().map((tech, index) => {
                     const icon = theme === 'dark' ? tech.icon.dark : tech.icon.light;
                     return <TechnologyIconCard key={index} name={tech.name} icon={!tech.icon.dark ? tech.icon.light : icon || ''} />
                 })}

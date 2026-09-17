@@ -133,3 +133,8 @@
     background: #E5F5FF;
     color: #0099FF;
 }
+
+html.dark ::selection {
+    background: #1f293796;
+    color: #60A5FA;
+}
