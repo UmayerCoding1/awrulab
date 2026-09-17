@@ -6,17 +6,17 @@ import { technologies } from '@/lib/technologies';
 import { useTheme } from 'next-themes';
 
 
-export const TechnologyIconMarque = () => {
+export const TechnologyIconMarque = ({ isHover = false, speed }: { isHover?: boolean, speed?: number }) => {
     const { theme } = useTheme();
     return (
         <div className='space-y-4'>
-            <Marquee pauseOnHover>
+            <Marquee pauseOnHover={isHover ? true : false} speed={speed ? speed : 50}>
                 {technologies.map((tech, index) => {
                     const icon = theme === 'dark' ? tech.icon.dark : tech.icon.light;
                     return <TechnologyIconCard key={index} name={tech.name} icon={!tech.icon.dark ? tech.icon.light : icon || ''} />
                 })}
             </Marquee>
-            <Marquee direction='right' pauseOnHover>
+            <Marquee direction='right' pauseOnHover={isHover ? true : false} speed={speed ? speed : 50}>
                 {technologies.reverse().map((tech, index) => {
                     const icon = theme === 'dark' ? tech.icon.dark : tech.icon.light;
                     return <TechnologyIconCard key={index} name={tech.name} icon={!tech.icon.dark ? tech.icon.light : icon || ''} />

@@ -3,10 +3,11 @@ import { Project } from "@/components/project";
 import { Service } from "@/components/service";
 import { Testimonials } from "@/components/Testimonials";
 import { TrustedCompany } from "@/components/trusted-company"
+import { WhatsInside } from "@/components/whats-inside";
 
 export default function Home() {
   return (
-    <main className="flex flex-col  md:32 font-body" >
+    <main className="flex flex-col  md:32 font-body gap-10" >
       <div className="flex flex-col gap-24">
         <Hero />
         <TrustedCompany />
@@ -14,6 +15,7 @@ export default function Home() {
       </div>
       <Project />
       <Testimonials />
+      <WhatsInside />
 
 
       <div className="h-screen">

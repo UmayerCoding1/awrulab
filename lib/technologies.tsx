@@ -304,5 +304,10 @@ export const technologies: TechnologyIcon[] = [
             light: "https://thesvg.org/icons/stripe/default.svg"
         }
     },
-
+    {
+        name: "BullMQ",
+        icon: {
+            light: "/assets/bullmq.svg"
+        }
+    },
 ]
