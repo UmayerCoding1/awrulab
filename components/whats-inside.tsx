@@ -67,9 +67,9 @@ export const WhatsInside = () => {
         <section className='w-full min-h-screen bg-black dark:bg-neutral-900 py-20 lg:py-28 text-white relative overflow-hidden flex flex-col justify-center'>
             {/* Background Marquee */}
             <div className='absolute top-90  left-0  w-full z-0 opacity-15 pointer-events-none flex flex-col gap-6 justify-center overflow-hidden'>
-                <TechnologyIconMarque speed={3} />
-                <TechnologyIconMarque speed={3} />
-                <TechnologyIconMarque speed={3} />
+                <TechnologyIconMarque speed={5} />
+                <TechnologyIconMarque speed={5} />
+                <TechnologyIconMarque speed={5} />
             </div>
 
             {/* Main Content */}
