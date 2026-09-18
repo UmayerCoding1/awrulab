@@ -61,7 +61,12 @@ export const Navbar = () => {
         } else {
             document.body.style.overflow = '';
         }
-    }, [openMovileNav])
+    }, [openMovileNav]);
+
+    if (pathname?.startsWith('/dashboard')) {
+        return null;
+    }
+
     return (
         <>
 
