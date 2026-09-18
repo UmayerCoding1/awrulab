@@ -5,18 +5,29 @@ import Link from 'next/link'
 import React from 'react'
 
 type LogoProps = {
-    type?: 'icon' | 'text',
+    type?: 'icon' | 'text'
     className?: string
+    href?: string | null
 }
 
-export const Logo = ({ type = 'text', className }: LogoProps) => {
-    const { theme } = useTheme();
-    return (
-        <Link href={'/'} className={cn(className)}>
+export const Logo = ({ type = 'text', className, href = '/' }: LogoProps) => {
+    const { theme } = useTheme()
+    const content = (
+        <>
             {type === 'icon' && theme === 'light' && <IconLogoBlack />}
             {type === 'icon' && theme === 'dark' && <IconLogoWhite />}
             {type === 'text' && theme === 'light' && <TextLogoBlack />}
             {type === 'text' && theme === 'dark' && <TextLogoWhite />}
+        </>
+    )
+
+    if (!href) {
+        return <span className={cn('inline-flex items-center justify-center', className)}>{content}</span>
+    }
+
+    return (
+        <Link href={href} className={cn(className)}>
+            {content}
         </Link>
     )
 }

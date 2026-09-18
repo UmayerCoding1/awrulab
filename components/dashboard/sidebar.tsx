@@ -1,11 +1,10 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
     LayoutDashboard,
-    FolderKanban,
     Users,
     UserRound,
     BriefcaseBusiness,
@@ -18,7 +17,6 @@ import {
     FileText,
     PanelLeftClose,
     PanelLeftOpen,
-    Menu,
     X,
     ArrowLeft,
     Folder,
@@ -26,11 +24,11 @@ import {
 import { Logo } from "@/components/logo"
 import ThemeToggle from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
+import { useDashboard } from "@/components/dashboard/dashboard-context"
 
 export const Sidebar = () => {
     const pathname = usePathname()
-    const [isOpen, setIsOpen] = useState(true)
-    const [isMobileOpen, setIsMobileOpen] = useState(false)
+    const { isSidebarOpen: isOpen, setIsSidebarOpen: setIsOpen, isMobileOpen, setIsMobileOpen } = useDashboard()
 
     useEffect(() => {
         if (isMobileOpen) {
@@ -116,28 +114,6 @@ export const Sidebar = () => {
 
     return (
         <>
-            <div className="md:hidden sticky top-0 z-40 flex items-center justify-between h-16 px-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
-                <div className="flex items-center gap-3">
-                    <button
-                        type="button"
-                        onClick={() => setIsMobileOpen(true)}
-                        aria-label="Open sidebar"
-                        className="p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                    >
-                        <Menu size={20} />
-                    </button>
-                    <Logo type="icon" />
-                    <span className="font-semibold text-sm tracking-tight text-neutral-900 dark:text-white">
-                        Dashboard
-                    </span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <div className="size-8 flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800">
-                        <ThemeToggle />
-                    </div>
-                </div>
-            </div>
-
             {isMobileOpen && (
                 <div className="fixed inset-0 z-50 md:hidden">
                     <div

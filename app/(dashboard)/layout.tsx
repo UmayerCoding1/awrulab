@@ -1,5 +1,7 @@
 import React from "react"
 import { Sidebar } from "@/components/dashboard/sidebar"
+import { DashboardNavbar } from "@/components/dashboard/dashboard-navbar"
+import { DashboardProvider } from "@/components/dashboard/dashboard-context"
 
 export default function DashboardLayout({
     children,
@@ -7,11 +9,16 @@ export default function DashboardLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="flex min-h-screen flex-col md:flex-row bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
-            <Sidebar />
-            <main className="flex-1 min-w-0 flex flex-col">
-                {children}
-            </main>
-        </div>
+        <DashboardProvider>
+            <div className="flex min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+                <Sidebar />
+                <div className="flex-1 min-w-0 flex flex-col">
+                    <DashboardNavbar />
+                    <main className="flex-1 min-w-0 flex flex-col">
+                        {children}
+                    </main>
+                </div>
+            </div>
+        </DashboardProvider>
     )
 }
