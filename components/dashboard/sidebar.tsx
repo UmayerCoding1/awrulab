@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
     LayoutDashboard,
     Users,
@@ -25,11 +25,13 @@ import { Logo } from "@/components/logo"
 import ThemeToggle from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
 import { useDashboard } from "@/components/dashboard/dashboard-context"
+import { useWorkspaceStore } from '@/store/Workspace.store'
 
 export const Sidebar = () => {
     const pathname = usePathname()
     const { isSidebarOpen: isOpen, setIsSidebarOpen: setIsOpen, isMobileOpen, setIsMobileOpen } = useDashboard()
-
+    const { storeCurrentWorkspace } = useWorkspaceStore();
+    const router = useRouter();
     useEffect(() => {
         if (isMobileOpen) {
             document.body.style.overflow = 'hidden'
@@ -42,7 +44,22 @@ export const Sidebar = () => {
         setIsMobileOpen(false)
     }, [pathname])
 
-    const adminRoutes = [
+
+
+
+    const careerosRoutes = [
+        {
+            title: "Overview",
+            href: "/dashboard",
+            icon: LayoutDashboard,
+        },
+        {
+            title: "Job Details",
+            href: "/dashboard/job-details",
+            icon: LayoutDashboard,
+        }
+    ];
+    const awruLabRoutes = [
         {
             title: "Overview",
             href: "/dashboard",
@@ -103,7 +120,27 @@ export const Sidebar = () => {
             href: "/dashboard/settings",
             icon: Settings,
         },
-    ]
+    ];
+
+    const adminRoutes = storeCurrentWorkspace === 'awrulab' ? awruLabRoutes : careerosRoutes;
+
+    useEffect(() => {
+        const isValidRoute = adminRoutes.some((route) => {
+            if (route.href === "/dashboard") {
+                return pathname === "/dashboard";
+            }
+
+            return (
+                pathname === route.href ||
+                pathname.startsWith(`${route.href}/`)
+            );
+        });
+
+        if (!isValidRoute) {
+            router.replace("/dashboard");
+        }
+    }, [storeCurrentWorkspace, pathname, router]);
+
 
     const isRouteActive = (routeHref: string) => {
         if (routeHref === '/dashboard') {

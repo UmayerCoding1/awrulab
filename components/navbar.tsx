@@ -23,6 +23,7 @@ export const Navbar = () => {
         { title: 'Templates', href: '/templates' },
         { title: 'About', href: '/about' },
         { title: 'Contact', href: '/contact' },
+        { title: 'Deshboard', href: '/dashboard' },
         { title: 'Test', href: '/test' }
     ];
 

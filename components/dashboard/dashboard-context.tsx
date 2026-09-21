@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState } from 'react'
 
-export type WorkspaceType = 'awrulab' | 'career-os'
+export type WorkspaceType = 'awrulab' | 'careeros'
 
 type DashboardContextType = {
     isSidebarOpen: boolean
