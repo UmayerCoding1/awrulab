@@ -26,6 +26,7 @@ import ThemeToggle from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
 import { useDashboard } from "@/components/dashboard/dashboard-context"
 import { useWorkspaceStore } from '@/store/Workspace.store'
+import { awruLabRoutes } from '@/lib/route-data'
 
 export const Sidebar = () => {
     const pathname = usePathname()
@@ -59,70 +60,11 @@ export const Sidebar = () => {
             icon: LayoutDashboard,
         }
     ];
-    const awruLabRoutes = [
-        {
-            title: "Overview",
-            href: "/dashboard",
-            icon: LayoutDashboard,
-        },
-        {
-            title: "Projects",
-            href: "/dashboard/projects",
-            icon: Folder,
-        },
-        {
-            title: "Leads",
-            href: "/dashboard/leads",
-            icon: Users,
-        },
-        {
-            title: "Clients",
-            href: "/dashboard/clients",
-            icon: UserRound,
-        },
-        {
-            title: "Proposals",
-            href: "/dashboard/proposals",
-            icon: FileText,
-        },
-        {
-            title: "Services",
-            href: "/dashboard/services",
-            icon: BriefcaseBusiness,
-        },
-        {
-            title: "Templates",
-            href: "/dashboard/templates",
-            icon: LayoutTemplate,
-        },
-        {
-            title: "Messages",
-            href: "/dashboard/messages",
-            icon: MessageSquare,
-        },
-        {
-            title: "Tasks",
-            href: "/dashboard/tasks",
-            icon: ListTodo,
-        },
-        {
-            title: "Analytics",
-            href: "/dashboard/analytics",
-            icon: BarChart3,
-        },
-        {
-            title: "Payments",
-            href: "/dashboard/payments",
-            icon: CreditCard,
-        },
-        {
-            title: "Settings",
-            href: "/dashboard/settings",
-            icon: Settings,
-        },
-    ];
 
-    const adminRoutes = storeCurrentWorkspace === 'awrulab' ? awruLabRoutes : careerosRoutes;
+
+    const adminRoutes = storeCurrentWorkspace === 'awrulab'
+        ? awruLabRoutes.flatMap((group) => group.items)
+        : careerosRoutes;
 
     useEffect(() => {
         const isValidRoute = adminRoutes.some((route) => {
@@ -170,25 +112,56 @@ export const Sidebar = () => {
                             </button>
                         </div>
 
-                        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-                            {adminRoutes.map((route) => {
-                                const active = isRouteActive(route.href)
-                                const Icon = route.icon
-                                return (
-                                    <Link
-                                        key={route.href}
-                                        href={route.href}
-                                        onClick={() => setIsMobileOpen(false)}
-                                        className={cn(
-                                            "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                                            "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800"
-                                        )}
-                                    >
-                                        <Icon size={18} className="shrink-0" />
-                                        <span className="truncate">{route.title}</span>
-                                    </Link>
-                                )
-                            })}
+                        <nav className="flex-1 overflow-y-auto p-3 space-y-3 scrollbar-hide">
+                            {storeCurrentWorkspace === 'awrulab'
+                                ? awruLabRoutes.map((group) => (
+                                    <div key={group.category}>
+                                        <p className="px-3 mb-1 text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                                            {group.category}
+                                        </p>
+                                        <div className="space-y-0.5">
+                                            {group.items.map((route) => {
+                                                const active = isRouteActive(route.href)
+                                                const Icon = route.icon
+                                                return (
+                                                    <Link
+                                                        key={route.href}
+                                                        href={route.href}
+                                                        onClick={() => setIsMobileOpen(false)}
+                                                        className={cn(
+                                                            "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                                                            "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800",
+                                                            active && "bg-neutral-900/5 dark:bg-neutral-100/5"
+                                                        )}
+                                                    >
+                                                        <Icon size={18} className="shrink-0" />
+                                                        <span className="truncate">{route.title}</span>
+                                                    </Link>
+                                                )
+                                            })}
+                                        </div>
+                                    </div>
+                                ))
+                                : careerosRoutes.map((route) => {
+                                    const active = isRouteActive(route.href)
+                                    const Icon = route.icon
+                                    return (
+                                        <Link
+                                            key={route.href}
+                                            href={route.href}
+                                            onClick={() => setIsMobileOpen(false)}
+                                            className={cn(
+                                                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                                                "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800",
+                                                active && "bg-neutral-900/5 dark:bg-neutral-100/5"
+                                            )}
+                                        >
+                                            <Icon size={18} className="shrink-0" />
+                                            <span className="truncate">{route.title}</span>
+                                        </Link>
+                                    )
+                                })
+                            }
                         </nav>
 
                         <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
@@ -246,27 +219,59 @@ export const Sidebar = () => {
                     )}
                 </div>
 
-                <nav className="flex-1 overflow-y-auto p-2.5 space-y-1">
-                    {adminRoutes.map((route) => {
-                        const active = isRouteActive(route.href)
-                        const Icon = route.icon
-                        return (
-                            <Link
-                                key={route.href}
-                                href={route.href}
-                                title={!isOpen ? route.title : undefined}
-                                className={cn(
-                                    "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
-                                    isOpen ? "px-3 py-2.5" : "p-2.5 justify-center",
-                                    "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100",
-                                    active && "bg-neutral-900/5 dark:bg-neutral-100/5 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800"
+                <nav className="flex-1 overflow-y-auto p-2.5 space-y-3 scrollbar-hide">
+                    {storeCurrentWorkspace === 'awrulab'
+                        ? awruLabRoutes.map((group) => (
+                            <div key={group.category} className='border-t border-neutral-200 dark:border-neutral-800 pt-2'>
+                                {isOpen && (
+                                    <p className="px-3 mb-1 text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                                        {group.category}
+                                    </p>
                                 )}
-                            >
-                                <Icon size={13} className={cn("shrink-0", active ? 'fill-neutral-900 dark:fill-white' : 'fill-none')} />
-                                {isOpen && <span className={cn("truncate text-sm font-medium")}>{route.title}</span>}
-                            </Link>
-                        )
-                    })}
+                                <div className="space-y-0.5">
+                                    {group.items.map((route) => {
+                                        const active = isRouteActive(route.href)
+                                        const Icon = route.icon
+                                        return (
+                                            <Link
+                                                key={route.href}
+                                                href={route.href}
+                                                title={!isOpen ? route.title : undefined}
+                                                className={cn(
+                                                    "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
+                                                    isOpen ? "px-3 py-2" : "p-2.5 justify-center",
+                                                    active ? "bg-neutral-900/5 dark:bg-neutral-100/10 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800" : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800'
+                                                )}
+                                            >
+                                                <Icon size={13} className={cn("shrink-0", active ? 'fill-neutral-900 dark:fill-white text-black dark:text-white' : 'fill-none')} />
+                                                {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
+                                            </Link>
+                                        )
+                                    })}
+                                </div>
+                            </div>
+                        ))
+                        : careerosRoutes.map((route) => {
+                            const active = isRouteActive(route.href)
+                            const Icon = route.icon
+                            return (
+                                <Link
+                                    key={route.href}
+                                    href={route.href}
+                                    title={!isOpen ? route.title : undefined}
+                                    className={cn(
+                                        "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
+                                        isOpen ? "px-3 py-2" : "p-2.5 justify-center",
+                                        "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100",
+                                        active && "bg-neutral-900/5 dark:bg-neutral-100/5 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800"
+                                    )}
+                                >
+                                    <Icon size={13} className={cn("shrink-0", active ? 'fill-neutral-900 dark:fill-white' : 'fill-none')} />
+                                    {isOpen && <span className={cn("truncate text-sm font-medium")}>{route.title}</span>}
+                                </Link>
+                            )
+                        })
+                    }
                 </nav>
 
                 <div className="p-2.5 border-t border-neutral-200 dark:border-neutral-800 space-y-1.5">
@@ -282,19 +287,7 @@ export const Sidebar = () => {
                         {isOpen && <span className="truncate">Back to Website</span>}
                     </Link>
 
-                    <div
-                        className={cn(
-                            "flex items-center rounded-lg border border-neutral-200 dark:border-neutral-800",
-                            isOpen ? "justify-between px-3 py-2" : "justify-center p-2"
-                        )}
-                    >
-                        {isOpen && (
-                            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                                Appearance
-                            </span>
-                        )}
-                        <ThemeToggle />
-                    </div>
+
                 </div>
             </aside >
         </>
