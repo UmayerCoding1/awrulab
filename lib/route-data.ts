@@ -39,6 +39,7 @@ export const awruLabRoutes: AwruLabRoute[] = [
     {
         category: "Store",
         items: [
+            { title: "Users", href: "/dashboard/users", icon: Users },
             { title: "Templates", href: "/dashboard/templates", icon: LayoutTemplate },
             { title: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
         ],
@@ -56,7 +57,7 @@ export const awruLabRoutes: AwruLabRoute[] = [
         items: [
             { title: "Messages", href: "/dashboard/messages", icon: MessageSquare },
             { title: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-            { title: "Team", href: "/dashboard/team", icon: UsersRound },
+            // { title: "Team", href: "/dashboard/team", icon: UsersRound },
             { title: "Settings", href: "/dashboard/settings", icon: Settings },
         ],
     },
