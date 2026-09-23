@@ -4,7 +4,6 @@ import React from 'react'
 import {
     X,
     Mail,
-    Phone,
     Building2,
     Globe,
     Tag,
@@ -13,9 +12,6 @@ import {
     User,
     MessageSquare,
     FileText,
-    CheckCircle2,
-    Circle,
-    Dot,
 } from 'lucide-react'
 import { Lead } from '@/lib/lead-mock-data'
 import { StatusBadge, PriorityBadge, formatBudget, formatDate } from './lead-badge'
@@ -38,28 +34,28 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
 }
 
 function mockTimeline(lead: Lead) {
-    const events: { label: string; date: string; icon: typeof Circle }[] = []
+    const events: { label: string; date: string }[] = []
 
-    events.push({ label: 'Lead created', date: lead.createdAt, icon: Circle })
+    events.push({ label: 'Lead created', date: lead.createdAt })
 
     if (lead.lastContactedAt) {
-        events.push({ label: 'Contacted', date: lead.lastContactedAt, icon: CheckCircle2 })
+        events.push({ label: 'Contacted', date: lead.lastContactedAt })
     }
 
     if (lead.status === 'QUALIFIED' || lead.status === 'PROPOSAL_SENT' || lead.status === 'NEGOTIATION' || lead.status === 'WON' || lead.status === 'LOST') {
-        events.push({ label: 'Qualified', date: lead.updatedAt, icon: CheckCircle2 })
+        events.push({ label: 'Qualified', date: lead.updatedAt })
     }
 
     if (lead.status === 'PROPOSAL_SENT' || lead.status === 'NEGOTIATION' || lead.status === 'WON' || lead.status === 'LOST') {
-        events.push({ label: 'Proposal sent', date: lead.updatedAt, icon: CheckCircle2 })
+        events.push({ label: 'Proposal sent', date: lead.updatedAt })
     }
 
     if (lead.status === 'WON') {
-        events.push({ label: 'Deal won', date: lead.updatedAt, icon: CheckCircle2 })
+        events.push({ label: 'Deal won', date: lead.updatedAt })
     }
 
     if (lead.status === 'LOST') {
-        events.push({ label: 'Lead lost', date: lead.updatedAt, icon: CheckCircle2 })
+        events.push({ label: 'Lead lost', date: lead.updatedAt })
     }
 
     return events.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
@@ -220,7 +216,6 @@ export function LeadDetails({ lead, onClose }: LeadDetailsProps) {
                         <div className="relative pl-4 space-y-0">
                             <div className="absolute left-[7px] top-2 bottom-2 w-px bg-neutral-200 dark:bg-neutral-700" />
                             {timeline.map((event, idx) => {
-                                const Icon = event.icon
                                 const isLast = idx === timeline.length - 1
                                 return (
                                     <div key={idx} className="relative flex items-start gap-3 pb-4 last:pb-0">
