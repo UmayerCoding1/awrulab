@@ -27,10 +27,10 @@ export const PrimaryButton = ({ children, className, showShadow = false, variant
                 'w-full h-full bg-white/10 backdrop-blur-2xl rounded-[0.8rem] px-5 group-hover:bg-white/20 group-hover:cursor-pointer  border-[1.5px] border-white/20 hover:border-white/30'
             )} {...props}>
 
-                {hasIcon ? <>
+                {hasIcon ? <div className='flex items-center gap-2'>
                     <p className={btnStyle}>{childrenArray[0]}</p>
                     {childrenArray.slice(1)}
-                </> : <>
+                </div> : <>
                     <p className={btnStyle}>{children}</p>
                 </>}
             </button>
