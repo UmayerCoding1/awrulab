@@ -4,13 +4,15 @@ import React from 'react';
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     showShadow?: boolean;
     variant?: "primary" | "outline" | "destructive";
+    className?: string;
+    childBtnStyleClass?: string
 };
 
 
 const btnStyle = `text-shadow-xs leading-none transition-transform duration-100  tracking-wide text-shadow-neutral-300/30 dark:text-shadow-neutral-600/30 font-medium text-sm text-center`
 
 
-export const PrimaryButton = ({ children, className, showShadow = false, variant = "primary", ...props }: ButtonProps) => {
+export const PrimaryButton = ({ children, className, showShadow = false, variant = "primary", childBtnStyleClass, ...props }: ButtonProps) => {
     const childrenArray = React.Children.toArray(children);
     const hasIcon = childrenArray.length > 1;
 
@@ -24,7 +26,8 @@ export const PrimaryButton = ({ children, className, showShadow = false, variant
             className
         )}>
             <button className={cn(
-                'w-full h-full bg-white/10 backdrop-blur-2xl rounded-[0.8rem] px-5 group-hover:bg-white/20 group-hover:cursor-pointer  border-[1.5px] border-white/20 hover:border-white/30'
+                'w-full h-full bg-white/10 backdrop-blur-2xl rounded-[0.8rem] px-5 group-hover:bg-white/20 group-hover:cursor-pointer  border-[1.5px] border-white/20 hover:border-white/30',
+                childBtnStyleClass
             )} {...props}>
 
                 {hasIcon ? <div className='flex items-center gap-2'>
