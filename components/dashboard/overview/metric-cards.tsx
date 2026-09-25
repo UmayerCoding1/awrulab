@@ -25,38 +25,45 @@ function MetricItem({
     return (
         <Link
             href={href}
-            className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 bg-white dark:bg-neutral-900 flex flex-col justify-between shadow-xs hover:border-neutral-300 dark:hover:border-neutral-700 transition-all group"
+            className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 bg-white dark:bg-neutral-900 flex flex-col justify-between gap-4 shadow-xs hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200 group h-full"
         >
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-900 transition-colors">
-                        <Icon size={16} />
+            <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 transition-colors">
+                            <Icon size={18} />
+                        </div>
+                        <div>
+                            <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                                {title}
+                            </h2>
+                            <p className="text-xs text-neutral-400 dark:text-neutral-500">
+                                {subtitle}
+                            </p>
+                        </div>
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                        {title}
+                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+                        <ArrowUpRight size={12} />
+                        {change}
                     </span>
                 </div>
+
+                <div>
+                    <span className="text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50">
+                        {value}
+                    </span>
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
+                <span className="text-xs text-neutral-400 dark:text-neutral-500">
+                    Track performance
+                </span>
                 {badge && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-neutral-700/60 group-hover:border-neutral-300 dark:group-hover:border-neutral-600 transition-colors">
                         {badge}
                     </span>
                 )}
-            </div>
-
-            <div className="my-2">
-                <span className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                    {value}
-                </span>
-            </div>
-
-            <div className="flex items-center justify-between text-xs pt-1 border-t border-neutral-100 dark:border-neutral-800/80">
-                <span className="text-neutral-400 dark:text-neutral-500 truncate">
-                    {subtitle}
-                </span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                    <ArrowUpRight size={12} />
-                    {change}
-                </span>
             </div>
         </Link>
     )
@@ -64,7 +71,7 @@ function MetricItem({
 
 export function MetricCards() {
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
             <MetricItem
                 title={topMetricCards.totalProject.title}
                 value={topMetricCards.totalProject.value}
