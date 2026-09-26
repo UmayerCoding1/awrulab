@@ -30,7 +30,7 @@ export const PrimaryButton = ({ children, className, showShadow = false, variant
                 childBtnStyleClass
             )} {...props}>
 
-                {hasIcon ? <div className='flex items-center gap-2'>
+                {hasIcon ? <div className='flex items-center justify-center gap-2'>
                     <p className={btnStyle}>{childrenArray[0]}</p>
                     {childrenArray.slice(1)}
                 </div> : <>

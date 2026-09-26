@@ -5,7 +5,7 @@ import { IconGithub, IconLinkdine, IconX } from './svg'
 import ThemeToggle from './theme-toggle'
 import { cn } from '@/lib/utils'
 import { PrimaryButton } from './primary-button'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X } from 'lucide-react';
 import { Activity, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -14,7 +14,7 @@ export const Navbar = () => {
     const [openMovileNav, setOpenMovileNav] = useState(false);
     const pathname = usePathname();
     const [isScrolled, setIsScrolled] = useState(false);
-
+    const router = useRouter();
 
     const Navlist: { title: string, href: string }[] = [
         { title: 'Projects', href: '/projects' },
@@ -64,7 +64,9 @@ export const Navbar = () => {
         }
     }, [openMovileNav]);
 
-    if (pathname?.startsWith('/dashboard')) {
+    const notShowNavbarInRoute = ['/dashboard', '/login'];
+
+    if (notShowNavbarInRoute.some((route) => pathname?.startsWith(route))) {
         return null;
     }
 
@@ -113,6 +115,7 @@ export const Navbar = () => {
                             </div>
                         </div>
 
+                        <PrimaryButton variant='outline' className='hidden md:block border-none' onClick={() => router.push('/login')}>Login</PrimaryButton>
                         <PrimaryButton className='hidden md:block'>Get Started</PrimaryButton>
                         <Menu className="md:hidden" onClick={() => setOpenMovileNav(!openMovileNav)} />
                     </div>
