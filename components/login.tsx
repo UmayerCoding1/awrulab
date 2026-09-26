@@ -8,29 +8,38 @@ import { IconGithub, IconGoogle } from '@/components/svg'
 import ThemeToggle from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 import { PrimaryButton } from './primary-button'
+import { Toast } from './toast'
+import { useToast } from '@/provider/toster-provider'
 
 export const Login = () => {
-    const [name, setName] = useState('')
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-    const [confirmPassword, setConfirmPassword] = useState('')
-    const [rememberMe, setRememberMe] = useState(false)
-    const [agreeTerms, setAgreeTerms] = useState(false)
-    const [showPassword, setShowPassword] = useState(false)
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-    const [errorMessage, setErrorMessage] = useState('')
-    const [successMessage, setSuccessMessage] = useState('')
-    const [isLoading, setIsLoading] = useState(false);
+    const [email, setEmail] = useState('');
+    const { showToast } = useToast();
 
-    const switchMode = (newMode: 'login' | 'signup') => {
-        // setMode(newMode)
-        setErrorMessage('')
-        setSuccessMessage('')
+
+
+
+    const handleLogin = () => {
+        if (!email) {
+            showToast({
+                title: 'Email is required',
+                subTitle: 'Please enter your email address.',
+                variant: 'error',
+                duration: 15000,
+            });
+
+            return;
+        }
+
+        showToast({ title: `Check your email: ${email}`, subTitle: 'Login link is send to this email address . Please check your inbox.', variant: 'error', duration: 1500 })
+    };
+
+    const handleSocileLogin = async () => {
+
     }
     return (
         <div className={cn(
-            'border w-110 px-2 py-4 rounded-lg border-neutral-300 shadow',
-            'bg-linear-to-b from-[#DFF6FE] to-white'
+            ' w-110 px-2 py-4 rounded-lg border-neutral-300 ',
+
         )}>
             <div className='flex items-center flex-col justify-center gap-4'>
                 <Logo type='icon' />
@@ -45,13 +54,13 @@ export const Login = () => {
                         <input
                             type="email"
                             name=""
-                            id=""
-                            className='w-full border-[1.3px] rounded-sm px-2 py-1.5 outline-none border-neutral-200 placeholder:font-medium'
+                            onChange={(e) => setEmail(e.target.value)}
+                            className='w-full border-[1.3px] rounded-sm px-2 py-1.5 outline-none border-neutral-200 placeholder:font-medium font-medium'
                             placeholder='name@example.com'
                         />
                     </div>
 
-                    <PrimaryButton className='w-full rounded-md' childBtnStyleClass='rounded-md py-1'>Sign In with Email</PrimaryButton>
+                    <PrimaryButton onClick={() => handleLogin()} className='w-full rounded-md' childBtnStyleClass='rounded-md py-1'>Sign In with Email</PrimaryButton>
                 </div>
 
                 <div className='relative  w-full'>
@@ -75,6 +84,8 @@ export const Login = () => {
             <div>
 
             </div>
+
+
         </div>
     )
 }

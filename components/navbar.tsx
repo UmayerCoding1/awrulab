@@ -64,7 +64,7 @@ export const Navbar = () => {
         }
     }, [openMovileNav]);
 
-    const notShowNavbarInRoute = ['/dashboard', '/login'];
+    const notShowNavbarInRoute = ['/dashboard'];
 
     if (notShowNavbarInRoute.some((route) => pathname?.startsWith(route))) {
         return null;
