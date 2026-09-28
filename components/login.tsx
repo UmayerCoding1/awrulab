@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { PrimaryButton } from './primary-button'
 import { Toast } from './toast'
 import { useToast } from '@/provider/toster-provider'
-
+import axios from 'axios';
 export const Login = () => {
     const [email, setEmail] = useState('');
     const { showToast } = useToast();
@@ -18,19 +18,33 @@ export const Login = () => {
 
 
 
-    const handleLogin = () => {
-        if (!email) {
+    const handleLogin = async () => {
+        try {
+            if (!email) {
+                showToast({
+                    title: 'Email is required',
+                    subTitle: 'Please enter your email address.',
+                    variant: 'error',
+                    duration: 15000,
+                });
+
+                return;
+            }
+            // console.log(process.env.NEXT_PUBLIC_BACKEND_URL)
+            const res = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/megic-link`, { email });
+            console.log(res.data)
+            if (res.data.success) {
+                showToast({ title: `Check your email`, subTitle: 'Login link is send to this email address . Please check your inbox.', variant: 'success', duration: 1500 })
+            }
+        } catch (error: any) {
+            console.log(error);
             showToast({
-                title: 'Email is required',
-                subTitle: 'Please enter your email address.',
+                title: 'Something went wrong',
+                subTitle: `${error?.message}. Please try again.` || 'Failed to send login link. Please try again.',
                 variant: 'error',
-                duration: 15000,
+                duration: 2000
             });
-
-            return;
         }
-
-        showToast({ title: `Check your email: ${email}`, subTitle: 'Login link is send to this email address . Please check your inbox.', variant: 'error', duration: 1500 })
     };
 
     const handleSocileLogin = async () => {
