@@ -7,6 +7,7 @@ import { LeadsStats } from '@/components/dashboard/leads/leads-stats'
 import { LeadsFilters, LeadsFiltersState } from '@/components/dashboard/leads/leads-filters'
 import { LeadsTable } from '@/components/dashboard/leads/leads-table'
 import { LeadDetails } from '@/components/dashboard/leads/lead-details'
+import { LeadsFiltersAndActions } from '@/components/dashboard/leads/lead-filters-and-action'
 
 const defaultFilters: LeadsFiltersState = {
     search: '',
@@ -50,8 +51,9 @@ export default function LeadsPage() {
     }, [filters])
 
     return (
-        <div className="">
+        <div className="bg-gray-100 dark:bg-neutral-900 h-screen">
             <LeadsHeader onAddLead={() => { }} />
+            <LeadsFiltersAndActions />
             {/* <LeadsStats leads={leadMockData} /> */}
             {/* <LeadsFilters
                 filters={filters}

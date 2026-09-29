@@ -64,7 +64,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
     }
 
     return (
-        <div className='border px-4 py-4 flex items-center justify-between'>
+        <div className='border px-4 py-4 flex items-center justify-between bg-white dark:bg-neutral-800'>
             <div className='flex items-center gap-4'>
                 <ChevronLeft className='w-6 h-6 text-neutral-500 mt-1 cursor-pointer' />
 
