@@ -12,6 +12,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { PrimaryButton } from '@/components/primary-button'
 
 interface LeadsHeaderProps {
     onAddLead: () => void
@@ -42,6 +43,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
         .filter((option) => searchBy.includes(option.value))
         .map((option) => option.label)
         .join(', ')
+
     const handleToggle = (value: SearchBy) => {
         if (value === 'all') {
             setSearchBy(['all'])
@@ -64,46 +66,46 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
     }
 
     return (
-        <div className='border px-4 py-4 flex items-center justify-between bg-white dark:bg-neutral-800'>
-            <div className='flex items-center gap-4'>
-                <ChevronLeft className='w-6 h-6 text-neutral-500 mt-1 cursor-pointer' />
+        <div className='border-b px-4 py-3 flex items-center justify-between bg-white dark:bg-neutral-900'>
+            <div className='flex items-center gap-3'>
+                <ChevronLeft className='w-5 h-5 text-neutral-400 dark:text-neutral-500 cursor-pointer hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors' />
 
-                <h2 className='text-xl font-semibold'>
+                <h2 className='text-md font-semibold text-neutral-900 dark:text-white'>
                     Business partner CRM
                 </h2>
             </div>
 
-            <div className='flex items-center gap-5'>
-                <div className='flex items-center border rounded-full px-2 h-10 gap-2 focus-within:border-primary'>
+            <div className='flex items-center gap-3'>
+                <div className='flex items-center border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 h-9 gap-2 bg-white dark:bg-neutral-900 focus-within:border-neutral-400 dark:focus-within:border-neutral-600 transition-colors'>
                     <Search
                         size={13}
-                        className='text-neutral-500 shrink-0'
+                        className='text-neutral-400 dark:text-neutral-500 shrink-0'
                     />
 
                     <input
                         type='search'
                         value={searchValue}
                         onChange={(e) => setSearchValue(e.target.value)}
-                        className='h-8 w-72 outline-none font-medium placeholder:font-medium text-base placeholder:text-sm'
-                        placeholder={`Search by ${selectedLabels === 'All' ? 'Name, Email, Company, Country' : selectedLabels}`}
+                        className='h-full w-56 outline-none text-xs font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent'
+                        placeholder={`Search by ${selectedLabels === 'All' ? 'name, email…' : selectedLabels}`}
                     />
 
                     <DropdownMenu>
                         <DropdownMenuTrigger >
                             <button
                                 type='button'
-                                className='outline-none cursor-pointer'
+                                className='outline-none cursor-pointer p-0.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors'
                             >
                                 <Settings
                                     size={13}
-                                    className='text-neutral-500'
+                                    className='text-neutral-400 dark:text-neutral-500'
                                 />
                             </button>
                         </DropdownMenuTrigger>
 
                         <DropdownMenuContent
                             className='w-40'
-                            align='start'
+                            align='end'
                         >
                             <DropdownMenuGroup>
                                 <DropdownMenuLabel>
@@ -128,34 +130,31 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                     {avatarList.map((avatar, index) => (
                         <div
                             key={avatar}
-                            className={index !== 0 ? '-ml-4' : ''}
+                            className={index !== 0 ? '-ml-2.5' : ''}
                         >
                             <Image
                                 src={avatar}
                                 alt={`Avatar ${index + 1}`}
                                 width={100}
                                 height={100}
-                                className='w-8 h-8 rounded-full object-cover border-2 border-white dark:border-neutral-700'
+                                className='w-7 h-7 rounded-full object-cover border-2 border-white dark:border-neutral-900'
                             />
                         </div>
                     ))}
 
-                    <div className='w-8 h-8 border rounded-full -ml-4 bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center text-xs font-semibold'>
+                    <div className='w-7 h-7 border border-neutral-200 dark:border-neutral-800 rounded-full -ml-2.5 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] font-semibold text-neutral-600 dark:text-neutral-400'>
                         +4
                     </div>
                 </div>
 
-                <button
-                    type='button'
+                <PrimaryButton
+                    className='text-xs rounded-lg font-medium h-9 min-h-9'
+                    childBtnStyleClass='px-3 rounded-lg py-0'
                     onClick={onAddLead}
-                    className='flex items-center gap-1.5 border px-2 py-1 border-neutral-300 rounded-lg hover:bg-neutral-100 cursor-pointer'
                 >
-                    <Plus size={13} />
-
-                    <span className='text-sm font-medium px-1'>
-                        Add
-                    </span>
-                </button>
+                    <Plus size={13} strokeWidth={2.5} />
+                    Add Lead
+                </PrimaryButton>
             </div>
         </div>
     )
