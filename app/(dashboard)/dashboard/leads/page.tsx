@@ -50,17 +50,17 @@ export default function LeadsPage() {
     }, [filters])
 
     return (
-        <div className="flex-1 p-6 md:p-8 space-y-6 min-w-0">
-            <LeadsHeader onAddLead={() => {}} />
-            <LeadsStats leads={leadMockData} />
-            <LeadsFilters
+        <div className="">
+            <LeadsHeader onAddLead={() => { }} />
+            {/* <LeadsStats leads={leadMockData} /> */}
+            {/* <LeadsFilters
                 filters={filters}
                 onFilterChange={setFilters}
                 availableSources={availableSources}
                 availableServices={availableServices}
-            />
-            <LeadsTable leads={filteredLeads} onViewDetails={setSelectedLead} />
-            <LeadDetails lead={selectedLead} onClose={() => setSelectedLead(null)} />
+            /> */}
+            {/* <LeadsTable leads={filteredLeads} onViewDetails={setSelectedLead} /> */}
+            {/* <LeadDetails lead={selectedLead} onClose={() => setSelectedLead(null)} /> */}
         </div>
     )
 }
