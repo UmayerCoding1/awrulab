@@ -47,10 +47,15 @@ export function LeadsFilters() {
 
     return (
         <div>
-            <div className='flex items-center gap-2 border px-3 py-2 rounded-md bg-white dark:bg-neutral-800 border-neutral-300 dark:border-neutral-700 cursor-pointer hover:bg-neutral-100 hover:dark:bg-neutral-600'>
-                <ListFilter size={13} strokeWidth={3} />
-                <p className='text-sm font-medium'>Filter</p>
-                {totalFilters && <span className=' rounded-full w-5 h-5 font-medium bg-blue-100 flex items-center justify-center text-sm text-black'>{totalFilters}</span>}
+            <div className='flex items-center gap-2 border px-3 py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300'>
+                <ListFilter size={13} strokeWidth={2.5} />
+                <p className='text-xs font-medium'>Filter</p>
+                {totalFilters && (
+                    <span className='rounded-full w-4 h-4 font-medium bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] text-neutral-900 dark:text-white'>
+                        {totalFilters}
+                    </span>
+                )}
+                <ChevronDown size={12} strokeWidth={2.5} />
             </div>
         </div>
     )

@@ -51,7 +51,7 @@ export default function LeadsPage() {
     }, [filters])
 
     return (
-        <div className="bg-gray-100 dark:bg-neutral-900 h-screen">
+        <div className=" h-screen">
             <LeadsHeader onAddLead={() => { }} />
             <LeadsFiltersAndActions />
             {/* <LeadsStats leads={leadMockData} /> */}
