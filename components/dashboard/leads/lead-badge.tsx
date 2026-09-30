@@ -115,9 +115,20 @@ export function PriorityBadge({ priority }: { priority: LeadPriority }) {
     )
 }
 
-export const getScurceBadge = (value: string) => {
-
-    return <span>
-        {value}
-    </span>
+export const getSourceBadge = (value: string) => {
+    const source = value.toLowerCase();
+    return <div className='flex items-center gap-2'>
+        <img src={
+            source === 'linkedin' ? '/assets/icons/linkedin.svg'
+                : source === 'referral' ? '/assets/icons/azure-users.svg'
+                    : source === 'direct' ? '/assets/icons/azure-language.svg'
+                        : source === 'website' ? '/assets/icons/azure-app-services.svg'
+                            : source === 'google map' ? '/assets/icons/google-maps.svg'
+                                : source === 'facebook' ? '/assets/icons/facebook.svg'
+                                    : '/assets/icons/azure-language.svg'
+        } alt={source}
+            className='w-5 h-5'
+        />
+        <span className='text-[9px] font-medium'>{value}</span>
+    </div>
 }

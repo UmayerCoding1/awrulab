@@ -3,7 +3,7 @@
 import React from 'react'
 import { Calendar, ArrowUpDown, Copy } from 'lucide-react'
 import { Lead } from '@/lib/lead-mock-data'
-import { StatusBadge, PriorityBadge, formatBudget, formatDate, getScurceBadge } from './lead-badge'
+import { StatusBadge, PriorityBadge, formatBudget, formatDate, getSourceBadge } from './lead-badge'
 import { LeadActions } from './lead-actions'
 import { Priority } from './priority'
 import Image from 'next/image'
@@ -145,7 +145,8 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 </td>
 
                                 <td className=" py-2 whitespace-nowrap">
-                                    {getScurceBadge(lead.source)}
+                                    {getSourceBadge(lead.source)}
+
                                 </td>
                                 <td className=" py-2 whitespace-nowrap">
                                     <LeadActions lead={lead} onViewDetails={onViewDetails} />
