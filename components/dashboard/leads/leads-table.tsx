@@ -1,10 +1,12 @@
 'use client'
 
 import React from 'react'
-import { Calendar, ArrowUpDown } from 'lucide-react'
+import { Calendar, ArrowUpDown, Copy } from 'lucide-react'
 import { Lead } from '@/lib/lead-mock-data'
-import { StatusBadge, PriorityBadge, formatBudget, formatDate } from './lead-badge'
+import { StatusBadge, PriorityBadge, formatBudget, formatDate, getScurceBadge } from './lead-badge'
 import { LeadActions } from './lead-actions'
+import { Priority } from './priority'
+import Image from 'next/image'
 
 interface LeadsTableProps {
     leads: Lead[]
@@ -17,12 +19,13 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
         "Client Name",
         "Contact",
         "Company",
-        "Budget",
+        "$Budget",
         "Address",
         "Status",
         "Date",
         "Last Contact",
-        "Source"
+        "Source",
+        "Action"
     ]
     if (leads.length === 0) {
         return (
@@ -48,20 +51,20 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
-                            <th className="text-left px-5 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
+                            <th className="text-left px-2  py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
                                 <input type="checkbox" name="" id="" />
                             </th>
                             {tableName.map((TName, inx) => {
                                 return (
                                     <th
                                         key={inx}
-                                        className="text-left  font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap"
+                                        className="text-left px-1 font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap"
                                     >
                                         {TName}
                                     </th>
                                 )
                             })}
-                            {/* <th className="px-4 py-3.5" /> */}
+                            {/* <th className=" py-3.5" /> */}
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
@@ -70,47 +73,62 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 key={lead.id}
                                 className="group hover:bg-neutral-50/70 dark:hover:bg-neutral-800/40 transition-colors"
                             >
-                                <td className="px-5 py-4 whitespace-nowrap">
-                                    <button
-                                        type="button"
-                                        onClick={() => onViewDetails(lead)}
-                                        className="text-left group-hover:text-neutral-900 dark:group-hover:text-white transition-colors"
-                                    >
-                                        <p className="text-sm font-medium text-neutral-900 dark:text-white">
-                                            {lead.name}
-                                        </p>
-                                        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                                            {lead.email}
-                                        </p>
-                                    </button>
+                                <td className="px-2 py-2 whitespace-nowrap flex items-center justify-center">
+                                    <input type="checkbox" name="" id="" />
                                 </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
-                                    <span className="text-sm text-neutral-700 dark:text-neutral-300">
+                                <td className=" py-2 whitespace-nowrap ">
+                                    <Priority status={lead.priority} />
+                                </td>
+                                <td className=" py-2 whitespace-nowrap">
+                                    <div className='flex items-center gap-1'>
+                                        <Image
+                                            src={lead.avatar}
+                                            alt={lead.name}
+                                            width={100}
+                                            height={100}
+                                            className='object-cover w-7 h-7  rounded-full'
+                                        />
+                                        <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                                            {lead.name}
+                                        </span>
+                                    </div>
+                                </td>
+
+                                {/* contact */}
+                                <td className=" py-2 whitespace-nowrap">
+                                    <div className='text-xs text-neutral-600 font-medium'>
+                                        <p>{lead.email}</p>
+                                        <p>{lead.phone}</p>
+                                    </div>
+                                </td>
+
+                                {/* company */}
+                                <td className=" py-2 whitespace-nowrap">
+                                    <span className="text-sm text-neutral-500 dark:text-neutral-400">
                                         {lead.company}
                                     </span>
                                 </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
-                                    <span className="text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded-md font-medium">
-                                        {lead.service}
-                                    </span>
-                                </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
-                                    <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                                        {lead.source}
-                                    </span>
-                                </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
-                                    <StatusBadge status={lead.status} />
-                                </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
-                                    <PriorityBadge priority={lead.priority} />
-                                </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
+
+                                {/* Budget */}
+                                <td className=" py-2 whitespace-nowrap">
                                     <span className="text-sm font-medium text-neutral-900 dark:text-white tabular-nums">
                                         {formatBudget(lead.budget, lead.currency)}
                                     </span>
                                 </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
+
+                                {/* address */}
+                                <td className=" py-2 whitespace-nowrap">
+                                    <div className='flex items-center gap-2'>
+                                        <p className='text-sm font-medium text-neutral-500'>{lead.address.slice(0, 20)}</p>
+                                        <Copy size={13} className='cursor-pointer' />
+                                    </div>
+                                </td>
+
+                                {/* status */}
+                                <td className=" py-2 whitespace-nowrap">
+                                    <StatusBadge status={lead.status} />
+                                </td>
+                                <td className=" py-2 whitespace-nowrap">
                                     {lead.nextFollowUpAt ? (
                                         <span className="inline-flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-400">
                                             <Calendar size={12} className="text-neutral-400 dark:text-neutral-500" />
@@ -120,12 +138,16 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                         <span className="text-xs text-neutral-300 dark:text-neutral-600">—</span>
                                     )}
                                 </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
+                                <td className=" py-2 whitespace-nowrap">
                                     <span className="text-xs text-neutral-500 dark:text-neutral-400">
                                         {formatDate(lead.createdAt)}
                                     </span>
                                 </td>
-                                <td className="px-4 py-4 whitespace-nowrap">
+
+                                <td className=" py-2 whitespace-nowrap">
+                                    {getScurceBadge(lead.source)}
+                                </td>
+                                <td className=" py-2 whitespace-nowrap">
                                     <LeadActions lead={lead} onViewDetails={onViewDetails} />
                                 </td>
                             </tr>

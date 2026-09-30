@@ -2,41 +2,48 @@ import { LeadStatus, LeadPriority } from '@/lib/lead-mock-data'
 import { cn } from '@/lib/utils'
 
 export function getStatusConfig(status: LeadStatus) {
-    const configs: Record<LeadStatus, { label: string; className: string }> = {
+    const configs: Record<LeadStatus, { label: string; className: string, dotClassName: string }> = {
         NEW: {
             label: 'New',
             className:
-                'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border-blue-200/60 dark:border-blue-800/40',
+                ' text-blue-700  dark:text-blue-400 border-blue-200/60 dark:border-blue-800/40',
+            dotClassName: "bg-blue-500 "
         },
         CONTACTED: {
             label: 'Contacted',
             className:
-                'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-200 dark:border-neutral-700',
+                'text-neutral-600  dark:text-neutral-400 border-neutral-200 dark:border-neutral-700',
+            dotClassName: 'bg-neutral-800 '
         },
         QUALIFIED: {
             label: 'Qualified',
             className:
-                'bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-400 border-violet-200/60 dark:border-violet-800/40',
+                ' text-violet-700  dark:text-violet-400 border-violet-200/60 dark:border-violet-800/40',
+            dotClassName: 'bg-violet-700'
         },
         PROPOSAL_SENT: {
             label: 'Proposal',
             className:
-                'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
+                ' text-amber-700  dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40',
+            dotClassName: 'bg-amber-700'
         },
         NEGOTIATION: {
             label: 'Negotiation',
             className:
-                'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400 border-orange-200/60 dark:border-orange-800/40',
+                ' text-orange-700  dark:text-orange-400 border-orange-200/60 dark:border-orange-800/40',
+            dotClassName: 'bg-orange-700'
         },
         WON: {
             label: 'Won',
             className:
-                'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
+                ' text-emerald-700  dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40',
+            dotClassName: 'bg-emerald-700'
         },
         LOST: {
             label: 'Lost',
             className:
-                'bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400 border-red-200/60 dark:border-red-800/40',
+                ' text-red-600  dark:text-red-400 border-red-200/60 dark:border-red-800/40',
+            dotClassName: 'bg-red-600'
         },
     }
     return configs[status]
@@ -85,10 +92,14 @@ export function StatusBadge({ status }: { status: LeadStatus }) {
     return (
         <span
             className={cn(
-                'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide border',
+                'inline-flex items-center px-2 py-0.5 gap-1.5 rounded-md text-xs font-semibold  tracking-wide ',
                 config.className
             )}
         >
+            <span className={cn(
+                'block w-1.5 h-1.5 rounded-full ',
+                config.dotClassName
+            )} />
             {config.label}
         </span>
     )
@@ -102,4 +113,11 @@ export function PriorityBadge({ priority }: { priority: LeadPriority }) {
             {config.label}
         </span>
     )
+}
+
+export const getScurceBadge = (value: string) => {
+
+    return <span>
+        {value}
+    </span>
 }

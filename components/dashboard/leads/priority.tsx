@@ -15,13 +15,13 @@ export const Priority = ({ status }: { status: LeadPriority }) => {
     }[status]
 
     return (
-        <div className='flex h-6 w-6.5 justify-between items-end gap-[0.5px]'>
+        <div className='flex h-5 w-5.5 justify-between items-end gap-[0.5px]'>
             {[1, 2, 3, 4, 5].map((bar) => (
                 <div
                     key={bar}
                     className={`w-1 rounded-t-2xl ${bar <= activeBars
-                            ? activeColor
-                            : 'bg-neutral-200'
+                        ? activeColor
+                        : 'bg-neutral-200'
                         } ${bar === 1
                             ? 'h-1.5'
                             : bar === 2
