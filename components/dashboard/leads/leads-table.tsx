@@ -7,26 +7,29 @@ import { StatusBadge, PriorityBadge, formatBudget, formatDate, getSourceBadge } 
 import { LeadActions } from './lead-actions'
 import { Priority } from './priority'
 import Image from 'next/image'
+import { cn } from '@/lib/utils'
 
 interface LeadsTableProps {
     leads: Lead[]
     onViewDetails: (lead: Lead) => void
 }
 
+const tableColumns = [
+    { label: 'Priority', hideOnMobile: true },
+    { label: 'Client Name', hideOnMobile: false },
+    { label: 'Contact', hideOnMobile: true },
+    { label: 'Company', hideOnMobile: true },
+    { label: '$Budget', hideOnMobile: false },
+    { label: 'Address', hideOnMobile: true },
+    { label: 'Status', hideOnMobile: false },
+    { label: 'Date', hideOnMobile: true },
+    { label: 'Last Contact', hideOnMobile: true },
+    { label: 'Source', hideOnMobile: true },
+    { label: 'Service / Tag', hideOnMobile: true },
+    { label: 'Action', hideOnMobile: false },
+]
+
 export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
-    const tableName = [
-        'Priority',
-        "Client Name",
-        "Contact",
-        "Company",
-        "$Budget",
-        "Address",
-        "Status",
-        "Date",
-        "Last Contact",
-        "Source",
-        "Action"
-    ]
     if (leads.length === 0) {
         return (
             <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
@@ -48,87 +51,77 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
     return (
         <div className="rounded- mt-2 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-sm border-collapse">
                     <thead>
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
-                            <th className="text-left px-2  py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
+                            <th className="text-left px-2 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
                                 <input type="checkbox" name="" id="" />
                             </th>
-                            {tableName.map((TName, inx) => {
-                                return (
-                                    <th
-                                        key={inx}
-                                        className="text-left px-1 font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap"
-                                    >
-                                        {TName}
-                                    </th>
-                                )
-                            })}
-                            {/* <th className=" py-3.5" /> */}
+                            {tableColumns.map((col, inx) => (
+                                <th
+                                    key={inx}
+                                    className={cn(
+                                        'text-left px-1 font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap',
+                                        col.hideOnMobile && 'hidden md:table-cell'
+                                    )}
+                                >
+                                    {col.label}
+                                </th>
+                            ))}
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
                         {leads.map((lead) => (
                             <tr
                                 key={lead.id}
-                                className="group hover:bg-neutral-50/70 dark:hover:bg-neutral-800/40 transition-colors"
+                                className="group transition-colors odd:bg-neutral-200/80 even:bg-white dark:odd:bg-neutral-700 dark:bg-neutral-900"
                             >
-                                <td className="px-2 py-2 whitespace-nowrap flex items-center justify-center">
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <input type="checkbox" name="" id="" />
                                 </td>
-                                <td className=" py-2 whitespace-nowrap ">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <Priority status={lead.priority} />
                                 </td>
-                                <td className=" py-2 whitespace-nowrap">
-                                    <div className='flex items-center gap-1'>
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
+                                    <div className="flex items-center gap-1">
                                         <Image
                                             src={lead.avatar}
                                             alt={lead.name}
                                             width={100}
                                             height={100}
-                                            className='object-cover w-7 h-7  rounded-full'
+                                            className="object-cover w-7 h-7 rounded-full"
                                         />
                                         <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                                             {lead.name}
                                         </span>
                                     </div>
                                 </td>
-
-                                {/* contact */}
-                                <td className=" py-2 whitespace-nowrap">
-                                    <div className='text-xs text-neutral-600 font-medium'>
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
+                                    <div className="text-xs text-neutral-600 dark:text-neutral-300 font-medium">
                                         <p>{lead.email}</p>
                                         <p>{lead.phone}</p>
                                     </div>
                                 </td>
-
-                                {/* company */}
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <span className="text-sm text-neutral-500 dark:text-neutral-400">
                                         {lead.company}
                                     </span>
                                 </td>
-
-                                {/* Budget */}
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <span className="text-sm font-medium text-neutral-900 dark:text-white tabular-nums">
                                         {formatBudget(lead.budget, lead.currency)}
                                     </span>
                                 </td>
-
-                                {/* address */}
-                                <td className=" py-2 whitespace-nowrap">
-                                    <div className='flex items-center gap-2'>
-                                        <p className='text-sm font-medium text-neutral-500'>{lead.address.slice(0, 20)}</p>
-                                        <Copy size={13} className='cursor-pointer' />
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
+                                    <div className="flex items-center gap-2">
+                                        <p className="text-sm font-medium text-neutral-500">{lead.address.slice(0, 20)}</p>
+                                        <Copy size={13} className="cursor-pointer" />
                                     </div>
                                 </td>
-
-                                {/* status */}
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <StatusBadge status={lead.status} />
                                 </td>
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     {lead.nextFollowUpAt ? (
                                         <span className="inline-flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-400">
                                             <Calendar size={12} className="text-neutral-400 dark:text-neutral-500" />
@@ -138,17 +131,18 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                         <span className="text-xs text-neutral-300 dark:text-neutral-600">—</span>
                                     )}
                                 </td>
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <span className="text-xs text-neutral-500 dark:text-neutral-400">
                                         {formatDate(lead.createdAt)}
                                     </span>
                                 </td>
-
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     {getSourceBadge(lead.source)}
-
                                 </td>
-                                <td className=" py-2 whitespace-nowrap">
+                                <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
+                                    {lead.service}
+                                </td>
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <LeadActions lead={lead} onViewDetails={onViewDetails} />
                                 </td>
                             </tr>

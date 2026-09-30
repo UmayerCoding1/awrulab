@@ -5,14 +5,14 @@ import React, { useState } from 'react'
 import { LeadsFilters } from './leads-filters';
 import { PrimaryButton } from '@/components/primary-button';
 
-const chipClass = 'flex items-center gap-2 border px-3 py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors'
+const chipClass = 'shrink-0 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap text-xs font-medium'
 
 export const LeadsFiltersAndActions = () => {
     const [isUpdateData, setIsUpdateData] = useState<boolean>(false);
     const [totalSelectedLeads, setTotalSelectedLeads] = useState<number | null>(0)
     return (
-        <div className='border-b px-4 py-2.5 w-full flex items-center justify-between bg-white dark:bg-neutral-900'>
-            <div className='flex items-center gap-2'>
+        <div className='border-b px-3 sm:px-4 py-2 sm:py-2.5 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-2 overflow-x-auto scrollbar-none bg-white dark:bg-neutral-900 select-none'>
+            <div className='flex items-center gap-1.5 sm:gap-2 shrink-0'>
                 <div className={cn(
                     chipClass,
                     totalSelectedLeads !== null && totalSelectedLeads > 0
@@ -25,9 +25,9 @@ export const LeadsFiltersAndActions = () => {
                         className={cn(totalSelectedLeads !== null && totalSelectedLeads > 0 && 'text-primary')}
                     />
                     {totalSelectedLeads !== null && totalSelectedLeads > 0 && (
-                        <span className='text-xs font-medium'>{totalSelectedLeads}</span>
+                        <span>{totalSelectedLeads}</span>
                     )}
-                    <p className='text-xs font-medium'>Selected</p>
+                    <p>Selected</p>
                 </div>
 
                 <div
@@ -40,32 +40,32 @@ export const LeadsFiltersAndActions = () => {
                     onClick={() => setIsUpdateData((prev) => !prev)}
                 >
                     <RefreshCcw size={13} strokeWidth={2.5} className={cn(isUpdateData && 'animate-spin')} />
-                    <p className='text-xs font-medium'>Update</p>
+                    <p>Update</p>
                 </div>
 
                 <LeadsFilters />
 
                 <div className={cn(chipClass, 'text-neutral-700 dark:text-neutral-300')}>
                     <Grid2X2 size={13} strokeWidth={2} />
-                    <p className='text-xs font-medium'>Columns</p>
+                    <p>Columns</p>
                     <ChevronDown size={12} strokeWidth={2.5} />
                 </div>
             </div>
 
-            <div className='flex items-center gap-2.5'>
-                <PrimaryButton className='text-xs rounded-lg font-medium h-9 min-h-9' childBtnStyleClass='px-3 rounded-lg py-0'>
+            <div className='flex items-center gap-1.5 sm:gap-2.5 shrink-0'>
+                <PrimaryButton className='text-xs rounded-lg font-medium h-8 sm:h-9 min-h-8 sm:min-h-9 shrink-0 whitespace-nowrap' childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'>
                     <Plus size={13} strokeWidth={2.5} />
-                    Add New
+                    <span>Add New</span>
                 </PrimaryButton>
 
-                <PrimaryButton variant='outline' className='text-xs rounded-lg font-medium h-9 min-h-9' childBtnStyleClass='px-3 rounded-lg py-0'>
+                <PrimaryButton variant='outline' className='text-xs rounded-lg font-medium h-8 sm:h-9 min-h-8 sm:min-h-9 shrink-0 whitespace-nowrap' childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'>
                     <Upload size={13} strokeWidth={2} />
-                    Import / Export
+                    <span>Import / Export</span>
                 </PrimaryButton>
 
                 <div className={cn(chipClass, 'text-neutral-700 dark:text-neutral-300')}>
                     <Package size={13} strokeWidth={2} />
-                    <p className='text-xs font-medium'>Bulk Action</p>
+                    <p>Bulk Action</p>
                     <ChevronDown size={12} strokeWidth={2.5} />
                 </div>
             </div>

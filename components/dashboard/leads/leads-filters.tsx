@@ -184,10 +184,10 @@ export function LeadsFilters() {
         <div>
             <div
                 onClick={() => setShowFilterModal(!showFilterModal)}
-                className='flex items-center gap-2 border px-3 py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300'
+                className='shrink-0 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300 whitespace-nowrap text-xs font-medium'
             >
                 <ListFilter size={13} strokeWidth={2.5} />
-                <p className='text-xs font-medium'>Filter</p>
+                <p>Filter</p>
                 {totalFilters > 0 && (
                     <span className='rounded-full w-4 h-4 font-medium bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] text-neutral-900 dark:text-white'>
                         {totalFilters}
@@ -197,15 +197,15 @@ export function LeadsFilters() {
             </div>
 
             {showFilterModal && (
-                <div className="fixed inset-0 z-[99] flex items-center justify-center bg-white/20 backdrop-blur-[3px]">
-                    <div className="w-full max-w-6xl mx-4 py-10">
-                        <div ref={modalRef} className="h-170 w-full rounded-xl bg-white dark:bg-neutral-900 shadow-xl border border-neutral-300 dark:border-neutral-700 flex flex-col">
+                <div className="fixed inset-0 z-[99] flex items-center justify-center bg-white/20 dark:bg-black/50 backdrop-blur-[3px] p-2 sm:p-4">
+                    <div className="w-full max-w-6xl max-h-[92vh] flex flex-col">
+                        <div ref={modalRef} className="h-[88vh] max-h-[700px] w-full rounded-xl bg-white dark:bg-neutral-900 shadow-xl border border-neutral-300 dark:border-neutral-700 flex flex-col overflow-hidden">
 
-                            <div className='border-b border-neutral-100 dark:border-neutral-800 px-5 py-3 flex items-center justify-between shrink-0'>
+                            <div className='border-b border-neutral-100 dark:border-neutral-800 px-4 sm:px-5 py-3 flex items-center justify-between shrink-0'>
                                 <div>
                                     <div className='flex items-center gap-2'>
                                         <ListFilter size={13} strokeWidth={2.5} className='text-neutral-500 dark:text-neutral-400' />
-                                        <p className='text-xl font-semibold text-neutral-900 dark:text-white'>Filters</p>
+                                        <p className='text-lg sm:text-xl font-semibold text-neutral-900 dark:text-white'>Filters</p>
                                     </div>
                                     <p className='text-xs text-neutral-500 dark:text-neutral-400 mt-0.5'>Find right leads with advance filter</p>
                                 </div>
@@ -215,7 +215,7 @@ export function LeadsFilters() {
                                         className='inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors'
                                     >
                                         <Plus size={12} strokeWidth={2.5} />
-                                        Add New
+                                        <span>Add New</span>
                                     </button>
                                     <button
                                         type='button'
@@ -229,7 +229,7 @@ export function LeadsFilters() {
 
                             <div className='flex flex-1 min-h-0 overflow-hidden'>
 
-                                <div className='w-52 shrink-0 border-r border-neutral-100 dark:border-neutral-800 overflow-y-auto py-1.5'>
+                                <div className='w-36 sm:w-52 shrink-0 border-r border-neutral-100 dark:border-neutral-800 overflow-y-auto py-1.5'>
                                     {navItems.map(({ key, label, Icon }) => (
                                         <button
                                             key={key}

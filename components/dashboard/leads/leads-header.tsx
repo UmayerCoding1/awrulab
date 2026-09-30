@@ -66,17 +66,17 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
     }
 
     return (
-        <div className='border-b px-4 py-3 flex items-center justify-between bg-white dark:bg-neutral-900'>
-            <div className='flex items-center gap-3'>
-                <ChevronLeft className='w-5 h-5 text-neutral-400 dark:text-neutral-500 cursor-pointer hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors' />
+        <div className='border-b px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 bg-white dark:bg-neutral-900'>
+            <div className='flex items-center gap-2 sm:gap-3'>
+                <ChevronLeft className='w-5 h-5 text-neutral-400 dark:text-neutral-500 cursor-pointer hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors shrink-0' />
 
-                <h2 className='text-md font-semibold text-neutral-900 dark:text-white'>
+                <h2 className='text-sm sm:text-base font-semibold text-neutral-900 dark:text-white truncate'>
                     Business partner CRM
                 </h2>
             </div>
 
-            <div className='flex items-center gap-3'>
-                <div className='flex items-center border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 h-9 gap-2 bg-white dark:bg-neutral-900 focus-within:border-neutral-400 dark:focus-within:border-neutral-600 transition-colors'>
+            <div className='flex items-center gap-2 sm:gap-3 w-full sm:w-auto'>
+                <div className='flex-1 sm:flex-initial flex items-center border border-neutral-200 dark:border-neutral-800 rounded-lg px-2.5 sm:px-3 h-9 gap-2 bg-white dark:bg-neutral-900 focus-within:border-neutral-400 dark:focus-within:border-neutral-600 transition-colors min-w-0'>
                     <Search
                         size={13}
                         className='text-neutral-400 dark:text-neutral-500 shrink-0'
@@ -86,7 +86,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                         type='search'
                         value={searchValue}
                         onChange={(e) => setSearchValue(e.target.value)}
-                        className='h-full w-56 outline-none text-xs font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent'
+                        className='h-full w-full sm:w-48 md:w-56 outline-none text-xs font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent min-w-0'
                         placeholder={`Search by ${selectedLabels === 'All' ? 'name, email…' : selectedLabels}`}
                     />
 
@@ -94,7 +94,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                         <DropdownMenuTrigger >
                             <button
                                 type='button'
-                                className='outline-none cursor-pointer p-0.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors'
+                                className='outline-none cursor-pointer p-0.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors shrink-0'
                             >
                                 <Settings
                                     size={13}
@@ -126,7 +126,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                     </DropdownMenu>
                 </div>
 
-                <div className='flex items-center cursor-pointer'>
+                <div className='hidden md:flex items-center cursor-pointer shrink-0'>
                     {avatarList.map((avatar, index) => (
                         <div
                             key={avatar}
@@ -148,12 +148,12 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                 </div>
 
                 <PrimaryButton
-                    className='text-xs rounded-lg font-medium h-9 min-h-9'
-                    childBtnStyleClass='px-3 rounded-lg py-0'
+                    className='text-xs rounded-lg font-medium h-9 min-h-9 shrink-0 whitespace-nowrap'
+                    childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'
                     onClick={onAddLead}
                 >
                     <Plus size={13} strokeWidth={2.5} />
-                    Add Lead
+                    <span>Add Lead</span>
                 </PrimaryButton>
             </div>
         </div>
