@@ -52,16 +52,16 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
         <div className="rounded- mt-2 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
-                    <thead>
+                    <thead className='border-collapse bg-neutral-100'>
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
-                            <th className="text-left px-2 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
+                            <th className="text-left px-2 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap border border-neutral-200 ">
                                 <input type="checkbox" name="" id="" />
                             </th>
                             {tableColumns.map((col, inx) => (
                                 <th
                                     key={inx}
                                     className={cn(
-                                        'text-left px-1 font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap',
+                                        'text-left px-1 font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap border border-neutral-200 ',
                                         col.hideOnMobile && 'hidden md:table-cell'
                                     )}
                                 >
@@ -74,7 +74,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                         {leads.map((lead) => (
                             <tr
                                 key={lead.id}
-                                className="group transition-colors odd:bg-neutral-200/80 even:bg-white dark:odd:bg-neutral-700 dark:bg-neutral-900"
+                                className="group transition-colors "
                             >
                                 <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <input type="checkbox" name="" id="" />
