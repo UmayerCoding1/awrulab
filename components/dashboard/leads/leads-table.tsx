@@ -150,11 +150,6 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                     </tbody>
                 </table>
             </div>
-            <div className="px-5 py-3 border-t border-neutral-100 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-800/20">
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Showing {leads.length} lead{leads.length !== 1 ? 's' : ''}
-                </p>
-            </div>
         </div>
     )
 }
