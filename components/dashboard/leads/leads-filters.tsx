@@ -313,7 +313,7 @@ export function LeadsFilters() {
                                     </div>
 
                                     <div className='flex divide-x divide-neutral-100 dark:divide-neutral-800 border-b border-neutral-100 dark:border-neutral-800'>
-                                        <div className='flex-1 p-4'>
+                                        {/* <div className='flex-1 p-4'>
                                             <SectionHeader label='Owner' count={selectedOwners.length} />
                                             <SearchBox value={ownerSearch} onChange={setOwnerSearch} placeholder='Search owner...' />
                                             <div className='flex flex-col gap-0.5'>
@@ -330,7 +330,7 @@ export function LeadsFilters() {
                                                     </CheckboxRow>
                                                 ))}
                                             </div>
-                                        </div>
+                                        </div> */}
 
                                         <div className='flex-1 p-4'>
                                             <SectionHeader label='Country' count={selectedCountries.length} />
@@ -348,7 +348,7 @@ export function LeadsFilters() {
                                             </div>
                                         </div>
 
-                                        <div className='flex-1 p-4'>
+                                        {/* <div className='flex-1 p-4'>
                                             <SectionHeader label='Industry' count={selectedIndustries.length} />
                                             <SearchBox value={industrySearch} onChange={setIndustrySearch} placeholder='Search industry...' />
                                             <div className='flex flex-col gap-0.5'>
@@ -380,10 +380,8 @@ export function LeadsFilters() {
                                                     </CheckboxRow>
                                                 ))}
                                             </div>
-                                        </div>
-                                    </div>
+                                        </div> */}
 
-                                    <div className='flex divide-x divide-neutral-100 dark:divide-neutral-800'>
                                         <div className='flex-1 p-4'>
                                             <SectionHeader label='Date Added' count={dateAdded ? 1 : 0} />
                                             <div className='flex flex-col gap-0.5'>
@@ -417,6 +415,12 @@ export function LeadsFilters() {
                                             </div>
                                         </div>
 
+                                        <div className='flex-1'></div>
+                                    </div>
+
+                                    {/* <div className='flex divide-x divide-neutral-100 dark:divide-neutral-800'>
+
+
                                         <div className='flex-1 p-4'>
                                             <SectionHeader label='Last Contacted' count={lastContacted ? 1 : 0} />
                                             <div className='flex flex-col gap-0.5'>
@@ -449,7 +453,7 @@ export function LeadsFilters() {
                                                 ))}
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> */}
 
                                 </div>
                             </div>

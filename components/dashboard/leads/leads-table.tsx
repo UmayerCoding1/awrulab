@@ -12,6 +12,18 @@ interface LeadsTableProps {
 }
 
 export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
+    const tableName = [
+        'Priority',
+        "Client Name",
+        "Contact",
+        "Company",
+        "Budget",
+        "Address",
+        "Status",
+        "Date",
+        "Last Contact",
+        "Source"
+    ]
     if (leads.length === 0) {
         return (
             <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs">
@@ -31,39 +43,25 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
     }
 
     return (
-        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
+        <div className="rounded- mt-2 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
                             <th className="text-left px-5 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Lead
+                                <input type="checkbox" name="" id="" />
                             </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Company
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Service
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Source
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Status
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Priority
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Budget
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Next Follow-up
-                            </th>
-                            <th className="text-left px-4 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
-                                Created
-                            </th>
-                            <th className="px-4 py-3.5" />
+                            {tableName.map((TName, inx) => {
+                                return (
+                                    <th
+                                        key={inx}
+                                        className="text-left  font-semibold text-neutral-500 dark:text-neutral-400 whitespace-nowrap"
+                                    >
+                                        {TName}
+                                    </th>
+                                )
+                            })}
+                            {/* <th className="px-4 py-3.5" /> */}
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">

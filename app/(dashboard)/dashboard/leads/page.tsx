@@ -1,61 +1,27 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState } from 'react'
 import { leadMockData, Lead } from '@/lib/lead-mock-data'
 import { LeadsHeader } from '@/components/dashboard/leads/leads-header'
-import { LeadsStats } from '@/components/dashboard/leads/leads-stats'
-import { LeadsFilters, } from '@/components/dashboard/leads/leads-filters'
 import { LeadsTable } from '@/components/dashboard/leads/leads-table'
 import { LeadDetails } from '@/components/dashboard/leads/lead-details'
 import { LeadsFiltersAndActions } from '@/components/dashboard/leads/lead-filters-and-action'
 
-
 export default function LeadsPage() {
-    // const [filters, setFilters] = useState<LeadsFiltersState>(defaultFilters)
-    // const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
-
-    // const availableSources = useMemo(
-    //     () => Array.from(new Set(leadMockData.map((l) => l.source))).sort(),
-    //     []
-    // )
-
-    // const availableServices = useMemo(
-    //     () => Array.from(new Set(leadMockData.map((l) => l.service))).sort(),
-    //     []
-    // )
-
-    // const filteredLeads = useMemo(() => {
-    //     return leadMockData.filter((lead) => {
-    //         const searchLower = filters.search.toLowerCase()
-    //         if (
-    //             searchLower &&
-    //             !lead.name.toLowerCase().includes(searchLower) &&
-    //             !lead.email.toLowerCase().includes(searchLower) &&
-    //             !lead.company.toLowerCase().includes(searchLower)
-    //         ) {
-    //             return false
-    //         }
-    //         if (filters.status && lead.status !== filters.status) return false
-    //         if (filters.priority && lead.priority !== filters.priority) return false
-    //         if (filters.source && lead.source !== filters.source) return false
-    //         if (filters.service && lead.service !== filters.service) return false
-    //         return true
-    //     })
-    // }, [filters])
+    const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
 
     return (
-        <div className=" h-screen">
-            <LeadsHeader onAddLead={() => { }} />
-            <LeadsFiltersAndActions />
-            {/* <LeadsStats leads={leadMockData} /> */}
-            {/* <LeadsFilters
-                filters={filters}
-                onFilterChange={setFilters}
-                availableSources={availableSources}
-                availableServices={availableServices}
-            /> */}
-            {/* <LeadsTable leads={filteredLeads} onViewDetails={setSelectedLead} /> */}
-            {/* <LeadDetails lead={selectedLead} onClose={() => setSelectedLead(null)} /> */}
+        <div className="h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
+            <div className="sticky top-0 z-20 shrink-0 bg-white dark:bg-neutral-900">
+                <LeadsHeader onAddLead={() => { }} />
+                <LeadsFiltersAndActions />
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
+                <LeadsTable leads={leadMockData} onViewDetails={setSelectedLead} />
+            </div>
+
+            <LeadDetails lead={selectedLead} onClose={() => setSelectedLead(null)} />
         </div>
     )
 }
