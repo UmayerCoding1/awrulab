@@ -5,9 +5,13 @@ import React, { useState } from 'react'
 import { LeadsFilters } from './leads-filters';
 import { PrimaryButton } from '@/components/primary-button';
 
+interface LeadsFiltersAndActionsProps {
+    showAddLeadsForm?: (shor: boolean) => void;
+}
+
 const chipClass = 'shrink-0 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap text-xs font-medium'
 
-export const LeadsFiltersAndActions = () => {
+export const LeadsFiltersAndActions = ({ showAddLeadsForm }: LeadsFiltersAndActionsProps) => {
     const [isUpdateData, setIsUpdateData] = useState<boolean>(false);
     const [totalSelectedLeads, setTotalSelectedLeads] = useState<number | null>(0)
     return (
@@ -53,7 +57,11 @@ export const LeadsFiltersAndActions = () => {
             </div>
 
             <div className='flex items-center gap-1.5 sm:gap-2.5 shrink-0'>
-                <PrimaryButton className='text-xs rounded-lg font-medium h-8 sm:h-9 min-h-8 sm:min-h-9 shrink-0 whitespace-nowrap' childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'>
+                <PrimaryButton
+                    className='text-xs rounded-lg font-medium h-8 sm:h-9 min-h-8 sm:min-h-9 shrink-0 whitespace-nowrap'
+                    childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'
+                    onClick={() => showAddLeadsForm?.(true)}
+                >
                     <Plus size={13} strokeWidth={2.5} />
                     <span>Add New</span>
                 </PrimaryButton>
