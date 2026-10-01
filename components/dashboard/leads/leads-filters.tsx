@@ -197,7 +197,7 @@ export function LeadsFilters() {
             </div>
 
             {showFilterModal && (
-                <div className="fixed inset-0 z-[99] flex items-center justify-center bg-white/20 dark:bg-black/50 backdrop-blur-[3px] p-2 sm:p-4">
+                <div className="fixed top-0 left-0 w-full h-screen z-99 flex items-center justify-center bg-white/20 dark:bg-black/50 backdrop-blur-[3px] p-2 sm:p-4">
                     <div className="w-full max-w-6xl max-h-[92vh] flex flex-col">
                         <div ref={modalRef} className="h-[88vh] max-h-[700px] w-full rounded-xl bg-white dark:bg-neutral-900 shadow-xl border border-neutral-300 dark:border-neutral-700 flex flex-col overflow-hidden">
 

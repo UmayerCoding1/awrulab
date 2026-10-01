@@ -18,6 +18,7 @@ import { Lead } from '@/lib/lead-mock-data'
 interface LeadsHeaderProps {
     onAddLead: () => void;
     favoriteLeads: Lead[];
+    showModalFn?: (show: boolean) => void;
 }
 
 type SearchBy = 'all' | 'name' | 'email' | 'company' | 'country'
@@ -37,7 +38,7 @@ const searchOptions: { label: string; value: SearchBy }[] = [
 ]
 
 
-export function LeadsHeader({ onAddLead, favoriteLeads }: LeadsHeaderProps) {
+export function LeadsHeader({ onAddLead, favoriteLeads, showModalFn }: LeadsHeaderProps) {
     const [searchValue, setSearchValue] = useState('')
     const [searchBy, setSearchBy] = useState<SearchBy[]>(['all']);
 
@@ -152,7 +153,7 @@ export function LeadsHeader({ onAddLead, favoriteLeads }: LeadsHeaderProps) {
                 <PrimaryButton
                     className='text-xs rounded-lg font-medium h-9 min-h-9 shrink-0 whitespace-nowrap'
                     childBtnStyleClass='px-2.5 sm:px-3 rounded-lg py-0'
-                    onClick={onAddLead}
+                    onClick={() => showModalFn?.(true)}
                 >
                     <Plus size={13} strokeWidth={2.5} />
                     <span>Add Lead</span>
