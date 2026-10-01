@@ -48,6 +48,8 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
         )
     }
 
+
+
     return (
         <div className="rounded- mt-2 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
