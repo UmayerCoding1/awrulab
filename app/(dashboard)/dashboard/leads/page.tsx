@@ -19,12 +19,18 @@ export default function LeadsPage() {
     const paginatedLeads = useMemo(() => {
         const start = (currentPage - 1) * pageSize
         return leadMockData.slice(start, start + pageSize)
-    }, [currentPage, pageSize])
+    }, [currentPage, pageSize]);
+
+    const favoriteLeads = useMemo(() => {
+        return leadMockData.filter((lead) => lead.isFavorite);
+    }, []);
+
+
 
     return (
         <div className="h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
             <div className="sticky top-0 z-20 shrink-0 bg-white dark:bg-neutral-900">
-                <LeadsHeader onAddLead={() => { }} />
+                <LeadsHeader onAddLead={() => { }} favoriteLeads={favoriteLeads} />
                 <LeadsFiltersAndActions />
             </div>
 

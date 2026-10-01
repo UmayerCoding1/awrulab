@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Calendar, ArrowUpDown, Copy } from 'lucide-react'
+import { Calendar, ArrowUpDown, Copy, Star } from 'lucide-react'
 import { Lead } from '@/lib/lead-mock-data'
 import { StatusBadge, PriorityBadge, formatBudget, formatDate, getSourceBadge } from './lead-badge'
 import { LeadActions } from './lead-actions'
@@ -56,6 +56,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
                             <th className="text-left px-2 py-3.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 whitespace-nowrap border border-neutral-200 ">
                                 <input type="checkbox" name="" id="" />
+
                             </th>
                             {tableColumns.map((col, inx) => (
                                 <th
@@ -76,8 +77,12 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 key={lead.id}
                                 className="group transition-colors "
                             >
-                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap flex items-center gap-2">
                                     <input type="checkbox" name="" id="" />
+                                    <Star size={13} className={cn(
+                                        'cursor-pointer     ',
+                                        lead.isFavorite && 'fill-blue-500 stroke-0'
+                                    )} />
                                 </td>
                                 <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <Priority status={lead.priority} />

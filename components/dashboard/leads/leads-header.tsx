@@ -13,9 +13,11 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { PrimaryButton } from '@/components/primary-button'
+import { Lead } from '@/lib/lead-mock-data'
 
 interface LeadsHeaderProps {
-    onAddLead: () => void
+    onAddLead: () => void;
+    favoriteLeads: Lead[];
 }
 
 type SearchBy = 'all' | 'name' | 'email' | 'company' | 'country'
@@ -35,9 +37,9 @@ const searchOptions: { label: string; value: SearchBy }[] = [
 ]
 
 
-export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
+export function LeadsHeader({ onAddLead, favoriteLeads }: LeadsHeaderProps) {
     const [searchValue, setSearchValue] = useState('')
-    const [searchBy, setSearchBy] = useState<SearchBy[]>(['all'])
+    const [searchBy, setSearchBy] = useState<SearchBy[]>(['all']);
 
     const selectedLabels = searchOptions
         .filter((option) => searchBy.includes(option.value))
@@ -127,13 +129,13 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                 </div>
 
                 <div className='hidden md:flex items-center cursor-pointer shrink-0'>
-                    {avatarList.map((avatar, index) => (
+                    {favoriteLeads.slice(0, 5).map((lead: Lead, index) => (
                         <div
-                            key={avatar}
+                            key={lead.id}
                             className={index !== 0 ? '-ml-2.5' : ''}
                         >
                             <Image
-                                src={avatar}
+                                src={lead.avatar}
                                 alt={`Avatar ${index + 1}`}
                                 width={100}
                                 height={100}
@@ -143,7 +145,7 @@ export function LeadsHeader({ onAddLead }: LeadsHeaderProps) {
                     ))}
 
                     <div className='w-7 h-7 border border-neutral-200 dark:border-neutral-800 rounded-full -ml-2.5 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] font-semibold text-neutral-600 dark:text-neutral-400'>
-                        +4
+                        +{(favoriteLeads.length - 5)}
                     </div>
                 </div>
 
