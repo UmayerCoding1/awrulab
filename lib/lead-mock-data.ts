@@ -15,12 +15,12 @@ export interface Lead {
   name: string;
   email: string;
   phone: string;
-  avatar: string;
+  avatar?: string;
   country: string;
   address: string;
-  city: string;
-  zipcode: number;
-  timezone: string;
+  city?: string;
+  zipcode?: number;
+  timezone?: string;
   company: string;
   source: string;
   service: string;
@@ -30,21 +30,19 @@ export interface Lead {
   currency: LeadCurrency;
   message: string;
   notes: string;
-  longitude: number;
-  latitude: number;
+  longitude?: number;
+  latitude?: number;
   assignedTo: string;
   isFavorite: boolean;
-  socileLinks: {
-    facebook: string;
-    instagram: string;
-    twitter: string;
-    linkden: string;
-  };
-  metaDescription: string;
-  lastContactedAt: string | null;
-  nextFollowUpAt: string | null;
-  createdAt: string;
-  updatedAt: string;
+  facebook?: string;
+  instagram?: string;
+  twitter?: string;
+  linkden?: string;
+  metaDescription?: string;
+  lastContactedAt?: string | null;
+  nextFollowUpAt?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export const leadMockData: Lead[] = [
@@ -74,12 +72,12 @@ export const leadMockData: Lead[] = [
     latitude: 37.7909,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/james.thornton",
-      instagram: "https://instagram.com/jthornton_tech",
-      twitter: "https://twitter.com/jthornton_sf",
-      linkden: "https://linkedin.com/in/jamesthornton-tech",
-    },
+
+    facebook: "https://facebook.com/james.thornton",
+    instagram: "https://instagram.com/jthornton_tech",
+    twitter: "https://twitter.com/jthornton_sf",
+    linkden: "https://linkedin.com/in/jamesthornton-tech",
+
     metaDescription: "VP of Engineering at Acme Corp leading digital transformation and real-time collaboration initiatives.",
     lastContactedAt: "2026-09-15T10:30:00Z",
     nextFollowUpAt: "2026-09-25T09:00:00Z",
@@ -112,12 +110,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.2048,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/fatima.alrashidi",
-      instagram: "https://instagram.com/fatima_ventures",
-      twitter: "https://twitter.com/falrashidi_ae",
-      linkden: "https://linkedin.com/in/fatima-al-rashidi",
-    },
+
+    facebook: "https://facebook.com/fatima.alrashidi",
+    instagram: "https://instagram.com/fatima_ventures",
+    twitter: "https://twitter.com/falrashidi_ae",
+    linkden: "https://linkedin.com/in/fatima-al-rashidi",
+
     metaDescription: "Investment Director and Operations Head at Dubai Ventures exploring enterprise AI customer onboarding.",
     lastContactedAt: "2026-09-12T14:00:00Z",
     nextFollowUpAt: "2026-09-22T11:00:00Z",
@@ -150,12 +148,12 @@ export const leadMockData: Lead[] = [
     latitude: 12.9304,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/rahulsharma.techsprint",
-      instagram: "https://instagram.com/rahul_builds",
-      twitter: "https://twitter.com/rahulsharma_dev",
-      linkden: "https://linkedin.com/in/rahul-sharma-techsprint",
-    },
+
+    facebook: "https://facebook.com/rahulsharma.techsprint",
+    instagram: "https://instagram.com/rahul_builds",
+    twitter: "https://twitter.com/rahulsharma_dev",
+    linkden: "https://linkedin.com/in/rahul-sharma-techsprint",
+
     metaDescription: "Operations Lead at TechSprint India seeking automated multi-tool invoice pipelines.",
     lastContactedAt: "2026-09-08T07:30:00Z",
     nextFollowUpAt: "2026-09-24T10:00:00Z",
@@ -188,12 +186,12 @@ export const leadMockData: Lead[] = [
     latitude: 40.7223,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/sarah.coleman.nyc",
-      instagram: "https://instagram.com/sarah_novashop",
-      twitter: "https://twitter.com/scoleman_nyc",
-      linkden: "https://linkedin.com/in/sarahcoleman-ecommerce",
-    },
+
+    facebook: "https://facebook.com/sarah.coleman.nyc",
+    instagram: "https://instagram.com/sarah_novashop",
+    twitter: "https://twitter.com/scoleman_nyc",
+    linkden: "https://linkedin.com/in/sarahcoleman-ecommerce",
+
     metaDescription: "Co-founder & Head of Product at Nova Shop scaling custom headless e-commerce platforms.",
     lastContactedAt: "2026-09-14T16:00:00Z",
     nextFollowUpAt: null,
@@ -226,12 +224,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.7937,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/imran.hossain.bd",
-      instagram: "https://instagram.com/imran_digitalbd",
-      twitter: "https://twitter.com/imranh_bd",
-      linkden: "https://linkedin.com/in/imran-hossain-bd",
-    },
+
+    facebook: "https://facebook.com/imran.hossain.bd",
+    instagram: "https://instagram.com/imran_digitalbd",
+    twitter: "https://twitter.com/imranh_bd",
+    linkden: "https://linkedin.com/in/imran-hossain-bd",
+
     metaDescription: "Managing Director at Digital Bangla looking for corporate web redesign with bilingual capabilities.",
     lastContactedAt: "2026-09-18T12:00:00Z",
     nextFollowUpAt: "2026-09-25T10:00:00Z",
@@ -264,12 +262,12 @@ export const leadMockData: Lead[] = [
     latitude: 35.6628,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/kenji.yamamoto.futurea",
-      instagram: "https://instagram.com/kenji_yamamoto_jp",
-      twitter: "https://twitter.com/kenji_tokyo_tech",
-      linkden: "https://linkedin.com/in/kenji-yamamoto-futurea",
-    },
+
+    facebook: "https://facebook.com/kenji.yamamoto.futurea",
+    instagram: "https://instagram.com/kenji_yamamoto_jp",
+    twitter: "https://twitter.com/kenji_tokyo_tech",
+    linkden: "https://linkedin.com/in/kenji-yamamoto-futurea",
+
     metaDescription: "Chief Analytics Officer at FutureA Inc. commissioning executive real-time PostgreSQL dashboards.",
     lastContactedAt: null,
     nextFollowUpAt: "2026-09-23T09:00:00Z",
@@ -302,12 +300,12 @@ export const leadMockData: Lead[] = [
     latitude: 3.1593,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/aminah.yusof.mytech",
-      instagram: "https://instagram.com/aminah_yusof_kl",
-      twitter: "https://twitter.com/aminah_yusof",
-      linkden: "https://linkedin.com/in/aminah-binte-yusof",
-    },
+
+    facebook: "https://facebook.com/aminah.yusof.mytech",
+    instagram: "https://instagram.com/aminah_yusof_kl",
+    twitter: "https://twitter.com/aminah_yusof",
+    linkden: "https://linkedin.com/in/aminah-binte-yusof",
+
     metaDescription: "Technical Project Lead at MyTech Solutions evaluating CRM and warehouse API integrations.",
     lastContactedAt: "2026-09-10T08:00:00Z",
     nextFollowUpAt: null,
@@ -340,12 +338,12 @@ export const leadMockData: Lead[] = [
     latitude: 19.429,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/carlos.rivera.launchpad",
-      instagram: "https://instagram.com/carlos_rivera_mx",
-      twitter: "https://twitter.com/carlos_launchpad",
-      linkden: "https://linkedin.com/in/carlos-rivera-launchpad",
-    },
+
+    facebook: "https://facebook.com/carlos.rivera.launchpad",
+    instagram: "https://instagram.com/carlos_rivera_mx",
+    twitter: "https://twitter.com/carlos_launchpad",
+    linkden: "https://linkedin.com/in/carlos-rivera-launchpad",
+
     metaDescription: "Product Lead at Launchpad MX integrating RAG-based AI assistants into SaaS software.",
     lastContactedAt: "2026-09-13T15:00:00Z",
     nextFollowUpAt: "2026-09-23T14:00:00Z",
@@ -378,12 +376,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.3384,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/nabila.sultana.sb",
-      instagram: "https://instagram.com/nabila_smartbiz",
-      twitter: "https://twitter.com/nabila_sultana",
-      linkden: "https://linkedin.com/in/nabila-sultana-smartbiz",
-    },
+
+    facebook: "https://facebook.com/nabila.sultana.sb",
+    instagram: "https://instagram.com/nabila_smartbiz",
+    twitter: "https://twitter.com/nabila_sultana",
+    linkden: "https://linkedin.com/in/nabila-sultana-smartbiz",
+
     metaDescription: "COO at SmartBiz BD procuring custom garments export inventory and portal software.",
     lastContactedAt: null,
     nextFollowUpAt: "2026-09-24T11:00:00Z",
@@ -416,12 +414,12 @@ export const leadMockData: Lead[] = [
     latitude: 51.5178,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/oliver.bennett.gs",
-      instagram: "https://instagram.com/oliver_growthstack",
-      twitter: "https://twitter.com/oliver_bennett",
-      linkden: "https://linkedin.com/in/oliver-bennett-growthstack",
-    },
+
+    facebook: "https://facebook.com/oliver.bennett.gs",
+    instagram: "https://instagram.com/oliver_growthstack",
+    twitter: "https://twitter.com/oliver_bennett",
+    linkden: "https://linkedin.com/in/oliver-bennett-growthstack",
+
     metaDescription: "Growth Marketing Director at GrowthStack automating HubSpot behavior-driven nurture sequences.",
     lastContactedAt: "2026-09-19T13:00:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -454,12 +452,12 @@ export const leadMockData: Lead[] = [
     latitude: 19.0668,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/priya.nair.scale",
-      instagram: "https://instagram.com/priya_scaleindia",
-      twitter: "https://twitter.com/priyanair_in",
-      linkden: "https://linkedin.com/in/priya-nair-scaleindia",
-    },
+
+    facebook: "https://facebook.com/priya.nair.scale",
+    instagram: "https://instagram.com/priya_scaleindia",
+    twitter: "https://twitter.com/priyanair_in",
+    linkden: "https://linkedin.com/in/priya-nair-scaleindia",
+
     metaDescription: "Brand Director at Scale India inquiring about custom animated marketing web presence.",
     lastContactedAt: "2026-09-15T09:00:00Z",
     nextFollowUpAt: "2026-09-22T14:00:00Z",
@@ -492,12 +490,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.4984,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/layla.hassan.ed",
-      instagram: "https://instagram.com/layla_emiratesdigital",
-      twitter: "https://twitter.com/laylahassan_ae",
-      linkden: "https://linkedin.com/in/layla-hassan-emiratesdigital",
-    },
+
+    facebook: "https://facebook.com/layla.hassan.ed",
+    instagram: "https://instagram.com/layla_emiratesdigital",
+    twitter: "https://twitter.com/laylahassan_ae",
+    linkden: "https://linkedin.com/in/layla-hassan-emiratesdigital",
+
     metaDescription: "Chief Customer Experience Officer at Emirates Digital deploying enterprise bilingual AI agents.",
     lastContactedAt: "2026-09-16T11:00:00Z",
     nextFollowUpAt: null,
@@ -530,12 +528,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.8759,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/rashed.karim.lbd",
-      instagram: "https://instagram.com/rashed_logisticbd",
-      twitter: "https://twitter.com/rashedkarim_bd",
-      linkden: "https://linkedin.com/in/rashed-karim-logisticbd",
-    },
+
+    facebook: "https://facebook.com/rashed.karim.lbd",
+    instagram: "https://instagram.com/rashed_logisticbd",
+    twitter: "https://twitter.com/rashedkarim_bd",
+    linkden: "https://linkedin.com/in/rashed-karim-logisticbd",
+
     metaDescription: "Fleet Operations Manager at LogisticBD developing GPS tracking and driver scorecard dashboards.",
     lastContactedAt: "2026-09-18T15:00:00Z",
     nextFollowUpAt: "2026-09-23T10:00:00Z",
@@ -568,12 +566,12 @@ export const leadMockData: Lead[] = [
     latitude: 30.2672,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/michael.torres.sb",
-      instagram: "https://instagram.com/mtorres_austin",
-      twitter: "https://twitter.com/mtorres_boost",
-      linkden: "https://linkedin.com/in/michael-torres-startupboost",
-    },
+
+    facebook: "https://facebook.com/michael.torres.sb",
+    instagram: "https://instagram.com/mtorres_austin",
+    twitter: "https://twitter.com/mtorres_boost",
+    linkden: "https://linkedin.com/in/michael-torres-startupboost",
+
     metaDescription: "Founder & CEO at StartupBoost creating multi-tenant SaaS platforms with enterprise white-labeling.",
     lastContactedAt: null,
     nextFollowUpAt: "2026-09-22T13:00:00Z",
@@ -606,12 +604,12 @@ export const leadMockData: Lead[] = [
     latitude: 26.9157,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/ananya.iyer.crafts",
-      instagram: "https://instagram.com/ananya_craftstore",
-      twitter: "https://twitter.com/ananyaiyer_in",
-      linkden: "https://linkedin.com/in/ananya-iyer-craftstore",
-    },
+
+    facebook: "https://facebook.com/ananya.iyer.crafts",
+    instagram: "https://instagram.com/ananya_craftstore",
+    twitter: "https://twitter.com/ananyaiyer_in",
+    linkden: "https://linkedin.com/in/ananya-iyer-craftstore",
+
     metaDescription: "Founder of CraftStore India launching an artisanal e-commerce storefront with order tracking.",
     lastContactedAt: "2026-09-17T10:00:00Z",
     nextFollowUpAt: "2026-09-24T10:00:00Z",
@@ -644,12 +642,12 @@ export const leadMockData: Lead[] = [
     latitude: 59.3293,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/elena.rostova",
-      instagram: "https://instagram.com/elenarostova",
-      twitter: "https://twitter.com/elenarostova",
-      linkden: "https://linkedin.com/in/elena.rostova",
-    },
+
+    facebook: "https://facebook.com/elena.rostova",
+    instagram: "https://instagram.com/elenarostova",
+    twitter: "https://twitter.com/elenarostova",
+    linkden: "https://linkedin.com/in/elena.rostova",
+
     metaDescription: "Chief Product Officer at Nordic Cloud AB overseeing multi-tenant enterprise portal migration.",
     lastContactedAt: "2026-09-19T14:30:00Z",
     nextFollowUpAt: "2026-09-28T10:00:00Z",
@@ -682,12 +680,12 @@ export const leadMockData: Lead[] = [
     latitude: 53.3441,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/liam.oconnor",
-      instagram: "https://instagram.com/liamoconnor",
-      twitter: "https://twitter.com/liamoconnor",
-      linkden: "https://linkedin.com/in/liam.oconnor",
-    },
+
+    facebook: "https://facebook.com/liam.oconnor",
+    instagram: "https://instagram.com/liamoconnor",
+    twitter: "https://twitter.com/liamoconnor",
+    linkden: "https://linkedin.com/in/liam.oconnor",
+
     metaDescription: "Head of Customer Engineering at Celtic Tech Solutions evaluating Level 1 support AI agents.",
     lastContactedAt: "2026-09-18T16:00:00Z",
     nextFollowUpAt: "2026-09-27T11:00:00Z",
@@ -720,12 +718,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.7925,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/tanvir.ahmed",
-      instagram: "https://instagram.com/tanvirahmed",
-      twitter: "https://twitter.com/tanvirahmed",
-      linkden: "https://linkedin.com/in/tanvir.ahmed",
-    },
+
+    facebook: "https://facebook.com/tanvir.ahmed",
+    instagram: "https://instagram.com/tanvirahmed",
+    twitter: "https://twitter.com/tanvirahmed",
+    linkden: "https://linkedin.com/in/tanvir.ahmed",
+
     metaDescription: "CTO at Apex Fintech BD engineering real-time loan underwriting and audit dashboards.",
     lastContactedAt: "2026-09-20T11:00:00Z",
     nextFollowUpAt: "2026-09-26T09:30:00Z",
@@ -758,12 +756,12 @@ export const leadMockData: Lead[] = [
     latitude: 48.8698,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/chloe.dubois",
-      instagram: "https://instagram.com/chloedubois",
-      twitter: "https://twitter.com/chloedubois",
-      linkden: "https://linkedin.com/in/chloe.dubois",
-    },
+
+    facebook: "https://facebook.com/chloe.dubois",
+    instagram: "https://instagram.com/chloedubois",
+    twitter: "https://twitter.com/chloedubois",
+    linkden: "https://linkedin.com/in/chloe.dubois",
+
     metaDescription: "Creative Director at Luxe Atelier Paris launching interactive luxury e-commerce platforms.",
     lastContactedAt: "2026-09-17T15:00:00Z",
     nextFollowUpAt: null,
@@ -796,12 +794,12 @@ export const leadMockData: Lead[] = [
     latitude: 41.8789,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/marcus.vance",
-      instagram: "https://instagram.com/marcusvance",
-      twitter: "https://twitter.com/marcusvance",
-      linkden: "https://linkedin.com/in/marcus.vance",
-    },
+
+    facebook: "https://facebook.com/marcus.vance",
+    instagram: "https://instagram.com/marcusvance",
+    twitter: "https://twitter.com/marcusvance",
+    linkden: "https://linkedin.com/in/marcus.vance",
+
     metaDescription: "VP of Supply Chain at Vanguard Logistics automating freight document processing.",
     lastContactedAt: "2026-09-16T17:00:00Z",
     nextFollowUpAt: "2026-09-24T15:00:00Z",
@@ -834,12 +832,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.7136,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/zainab.alfassi",
-      instagram: "https://instagram.com/zainabalfassi",
-      twitter: "https://twitter.com/zainabalfassi",
-      linkden: "https://linkedin.com/in/zainab.alfassi",
-    },
+
+    facebook: "https://facebook.com/zainab.alfassi",
+    instagram: "https://instagram.com/zainabalfassi",
+    twitter: "https://twitter.com/zainabalfassi",
+    linkden: "https://linkedin.com/in/zainab.alfassi",
+
     metaDescription: "Managing Director at Riyadh Future Tech implementing enterprise tender analysis AI.",
     lastContactedAt: null,
     nextFollowUpAt: "2026-09-25T08:30:00Z",
@@ -872,12 +870,12 @@ export const leadMockData: Lead[] = [
     latitude: 28.6328,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/siddharth.verma",
-      instagram: "https://instagram.com/siddharthverma",
-      twitter: "https://twitter.com/siddharthverma",
-      linkden: "https://linkedin.com/in/siddharth.verma",
-    },
+
+    facebook: "https://facebook.com/siddharth.verma",
+    instagram: "https://instagram.com/siddharthverma",
+    twitter: "https://twitter.com/siddharthverma",
+    linkden: "https://linkedin.com/in/siddharth.verma",
+
     metaDescription: "Lead Developer at Delhi Cloud Labs connecting payment gateways and CRM systems.",
     lastContactedAt: "2026-09-17T09:00:00Z",
     nextFollowUpAt: "2026-09-26T11:00:00Z",
@@ -910,12 +908,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.8949,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/mona.chowdhury",
-      instagram: "https://instagram.com/monachowdhury",
-      twitter: "https://twitter.com/monachowdhury",
-      linkden: "https://linkedin.com/in/mona.chowdhury",
-    },
+
+    facebook: "https://facebook.com/mona.chowdhury",
+    instagram: "https://instagram.com/monachowdhury",
+    twitter: "https://twitter.com/monachowdhury",
+    linkden: "https://linkedin.com/in/mona.chowdhury",
+
     metaDescription: "Founder & CEO at Sylhet Heritage Tea expanding artisanal exports through direct e-commerce.",
     lastContactedAt: "2026-09-19T10:00:00Z",
     nextFollowUpAt: "2026-09-25T14:00:00Z",
@@ -948,12 +946,12 @@ export const leadMockData: Lead[] = [
     latitude: 52.5125,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/jonas.becker",
-      instagram: "https://instagram.com/jonasbecker",
-      twitter: "https://twitter.com/jonasbecker",
-      linkden: "https://linkedin.com/in/jonas.becker",
-    },
+
+    facebook: "https://facebook.com/jonas.becker",
+    instagram: "https://instagram.com/jonasbecker",
+    twitter: "https://twitter.com/jonasbecker",
+    linkden: "https://linkedin.com/in/jonas.becker",
+
     metaDescription: "Co-Founder & VP Product at Berlin Scale Hub building compliant talent recruitment platforms.",
     lastContactedAt: "2026-09-18T14:00:00Z",
     nextFollowUpAt: "2026-09-24T16:00:00Z",
@@ -986,12 +984,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.0425,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/meiling.chen",
-      instagram: "https://instagram.com/meilingchen",
-      twitter: "https://twitter.com/meilingchen",
-      linkden: "https://linkedin.com/in/meiling.chen",
-    },
+
+    facebook: "https://facebook.com/meiling.chen",
+    instagram: "https://instagram.com/meilingchen",
+    twitter: "https://twitter.com/meilingchen",
+    linkden: "https://linkedin.com/in/meiling.chen",
+
     metaDescription: "Hardware Operations Lead at Taipei Tech Matrix scaling telemetry monitoring systems.",
     lastContactedAt: "2026-09-14T08:00:00Z",
     nextFollowUpAt: "2026-09-23T08:00:00Z",
@@ -1024,12 +1022,12 @@ export const leadMockData: Lead[] = [
     latitude: -23.5615,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/lucas.silva",
-      instagram: "https://instagram.com/lucassilva",
-      twitter: "https://twitter.com/lucassilva",
-      linkden: "https://linkedin.com/in/lucas.silva",
-    },
+
+    facebook: "https://facebook.com/lucas.silva",
+    instagram: "https://instagram.com/lucassilva",
+    twitter: "https://twitter.com/lucassilva",
+    linkden: "https://linkedin.com/in/lucas.silva",
+
     metaDescription: "Fintech engineering lead building PIX instant settlement gateways at Paulista Pay.",
     lastContactedAt: "2026-09-04T14:30:00Z",
     nextFollowUpAt: null,
@@ -1062,12 +1060,12 @@ export const leadMockData: Lead[] = [
     latitude: 60.1699,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/astrid.lindholm",
-      instagram: "https://instagram.com/astridlindholm",
-      twitter: "https://twitter.com/astridlindholm",
-      linkden: "https://linkedin.com/in/astrid.lindholm",
-    },
+
+    facebook: "https://facebook.com/astrid.lindholm",
+    instagram: "https://instagram.com/astridlindholm",
+    twitter: "https://twitter.com/astridlindholm",
+    linkden: "https://linkedin.com/in/astrid.lindholm",
+
     metaDescription: "Medical AI researcher building patient triage diagnostic assistants at Nordic HealthTech.",
     lastContactedAt: "2026-09-05T14:30:00Z",
     nextFollowUpAt: "2026-09-09T10:00:00Z",
@@ -1100,12 +1098,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.3223,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/faisal.almansoor",
-      instagram: "https://instagram.com/faisalalmansoor",
-      twitter: "https://twitter.com/faisalalmansoor",
-      linkden: "https://linkedin.com/in/faisal.almansoor",
-    },
+
+    facebook: "https://facebook.com/faisal.almansoor",
+    instagram: "https://instagram.com/faisalalmansoor",
+    twitter: "https://twitter.com/faisalalmansoor",
+    linkden: "https://linkedin.com/in/faisal.almansoor",
+
     metaDescription: "Supply chain director constructing port freight monitoring dashboards at Qetaf Logistics.",
     lastContactedAt: "2026-09-06T14:30:00Z",
     nextFollowUpAt: "2026-09-10T10:00:00Z",
@@ -1138,12 +1136,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.9999,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/mahmudur.rahman",
-      instagram: "https://instagram.com/mahmudurrahman",
-      twitter: "https://twitter.com/mahmudurrahman",
-      linkden: "https://linkedin.com/in/mahmudur.rahman",
-    },
+
+    facebook: "https://facebook.com/mahmudur.rahman",
+    instagram: "https://instagram.com/mahmudurrahman",
+    twitter: "https://twitter.com/mahmudurrahman",
+    linkden: "https://linkedin.com/in/mahmudur.rahman",
+
     metaDescription: "Textile manufacturing VP modernizing ERP barcode production pipelines at Shonar Bangla Garments.",
     lastContactedAt: "2026-09-07T14:30:00Z",
     nextFollowUpAt: "2026-09-11T10:00:00Z",
@@ -1176,12 +1174,12 @@ export const leadMockData: Lead[] = [
     latitude: 48.1633,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/hannah.schmidt",
-      instagram: "https://instagram.com/hannahschmidt",
-      twitter: "https://twitter.com/hannahschmidt",
-      linkden: "https://linkedin.com/in/hannah.schmidt",
-    },
+
+    facebook: "https://facebook.com/hannah.schmidt",
+    instagram: "https://instagram.com/hannahschmidt",
+    twitter: "https://twitter.com/hannahschmidt",
+    linkden: "https://linkedin.com/in/hannah.schmidt",
+
     metaDescription: "Fleet marketing director requesting dynamic EV showroom web presence at Bavaria Mobility.",
     lastContactedAt: "2026-09-08T14:30:00Z",
     nextFollowUpAt: "2026-09-12T10:00:00Z",
@@ -1214,12 +1212,12 @@ export const leadMockData: Lead[] = [
     latitude: 34.7024,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/kenzo.tanaka",
-      instagram: "https://instagram.com/kenzotanaka",
-      twitter: "https://twitter.com/kenzotanaka",
-      linkden: "https://linkedin.com/in/kenzo.tanaka",
-    },
+
+    facebook: "https://facebook.com/kenzo.tanaka",
+    instagram: "https://instagram.com/kenzotanaka",
+    twitter: "https://twitter.com/kenzotanaka",
+    linkden: "https://linkedin.com/in/kenzo.tanaka",
+
     metaDescription: "Industrial robotics head developing automated factory telemetry agents at Osaka Robotics.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -1252,12 +1250,12 @@ export const leadMockData: Lead[] = [
     latitude: 52.3676,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/sophie.van.dijk",
-      instagram: "https://instagram.com/sophievandijk",
-      twitter: "https://twitter.com/sophievandijk",
-      linkden: "https://linkedin.com/in/sophie.van.dijk",
-    },
+
+    facebook: "https://facebook.com/sophie.van.dijk",
+    instagram: "https://instagram.com/sophievandijk",
+    twitter: "https://twitter.com/sophievandijk",
+    linkden: "https://linkedin.com/in/sophie.van.dijk",
+
     metaDescription: "E-commerce director building multi-currency European print storefronts at Amstel Media.",
     lastContactedAt: "2026-09-10T14:30:00Z",
     nextFollowUpAt: "2026-09-14T10:00:00Z",
@@ -1290,12 +1288,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.0374,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/arjun.patel",
-      instagram: "https://instagram.com/arjunpatel",
-      twitter: "https://twitter.com/arjunpatel",
-      linkden: "https://linkedin.com/in/arjun.patel",
-    },
+
+    facebook: "https://facebook.com/arjun.patel",
+    instagram: "https://instagram.com/arjunpatel",
+    twitter: "https://twitter.com/arjunpatel",
+    linkden: "https://linkedin.com/in/arjun.patel",
+
     metaDescription: "Lab operations manager building clinical batch tracking analytics at Gujarat BioTech.",
     lastContactedAt: "2026-09-11T14:30:00Z",
     nextFollowUpAt: null,
@@ -1328,12 +1326,12 @@ export const leadMockData: Lead[] = [
     latitude: 45.4682,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/isabella.rossi",
-      instagram: "https://instagram.com/isabellarossi",
-      twitter: "https://twitter.com/isabellarossi",
-      linkden: "https://linkedin.com/in/isabella.rossi",
-    },
+
+    facebook: "https://facebook.com/isabella.rossi",
+    instagram: "https://instagram.com/isabellarossi",
+    twitter: "https://twitter.com/isabellarossi",
+    linkden: "https://linkedin.com/in/isabella.rossi",
+
     metaDescription: "Design director launching interactive high-fashion showcase portal at Milano Design Lab.",
     lastContactedAt: "2026-09-12T14:30:00Z",
     nextFollowUpAt: "2026-09-16T10:00:00Z",
@@ -1366,12 +1364,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.3636,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/farzana.yasmin",
-      instagram: "https://instagram.com/farzanayasmin",
-      twitter: "https://twitter.com/farzanayasmin",
-      linkden: "https://linkedin.com/in/farzana.yasmin",
-    },
+
+    facebook: "https://facebook.com/farzana.yasmin",
+    instagram: "https://instagram.com/farzanayasmin",
+    twitter: "https://twitter.com/farzanayasmin",
+    linkden: "https://linkedin.com/in/farzana.yasmin",
+
     metaDescription: "Agricultural procurement executive establishing cold storage supply portal at Prime Agro BD.",
     lastContactedAt: "2026-09-13T14:30:00Z",
     nextFollowUpAt: "2026-09-17T10:00:00Z",
@@ -1404,12 +1402,12 @@ export const leadMockData: Lead[] = [
     latitude: 51.5049,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/alexander.wright",
-      instagram: "https://instagram.com/alexanderwright",
-      twitter: "https://twitter.com/alexanderwright",
-      linkden: "https://linkedin.com/in/alexander.wright",
-    },
+
+    facebook: "https://facebook.com/alexander.wright",
+    instagram: "https://instagram.com/alexanderwright",
+    twitter: "https://twitter.com/alexanderwright",
+    linkden: "https://linkedin.com/in/alexander.wright",
+
     metaDescription: "Managing director of algorithmic trading requiring sub-second data interfaces at Thames Quant.",
     lastContactedAt: "2026-09-14T14:30:00Z",
     nextFollowUpAt: "2026-09-18T10:00:00Z",
@@ -1442,12 +1440,12 @@ export const leadMockData: Lead[] = [
     latitude: -22.9691,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/camila.santos",
-      instagram: "https://instagram.com/camilasantos",
-      twitter: "https://twitter.com/camilasantos",
-      linkden: "https://linkedin.com/in/camila.santos",
-    },
+
+    facebook: "https://facebook.com/camila.santos",
+    instagram: "https://instagram.com/camilasantos",
+    twitter: "https://twitter.com/camilasantos",
+    linkden: "https://linkedin.com/in/camila.santos",
+
     metaDescription: "Fashion label founder transitioning boutique inventory to headless Shopify at Carioca Creative.",
     lastContactedAt: "2026-09-15T14:30:00Z",
     nextFollowUpAt: "2026-09-19T10:00:00Z",
@@ -1480,12 +1478,12 @@ export const leadMockData: Lead[] = [
     latitude: 30.0626,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/kareem.elmasry",
-      instagram: "https://instagram.com/kareemelmasry",
-      twitter: "https://twitter.com/kareemelmasry",
-      linkden: "https://linkedin.com/in/kareem.elmasry",
-    },
+
+    facebook: "https://facebook.com/kareem.elmasry",
+    instagram: "https://instagram.com/kareemelmasry",
+    twitter: "https://twitter.com/kareemelmasry",
+    linkden: "https://linkedin.com/in/kareem.elmasry",
+
     metaDescription: "Principal architect bridging legacy core banking with mobile fintech apps at Nile Tech Solutions.",
     lastContactedAt: "2026-09-16T14:30:00Z",
     nextFollowUpAt: "2026-09-20T10:00:00Z",
@@ -1518,12 +1516,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.5804,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/rohan.mukherjee",
-      instagram: "https://instagram.com/rohanmukherjee",
-      twitter: "https://twitter.com/rohanmukherjee",
-      linkden: "https://linkedin.com/in/rohan.mukherjee",
-    },
+
+    facebook: "https://facebook.com/rohan.mukherjee",
+    instagram: "https://instagram.com/rohanmukherjee",
+    twitter: "https://twitter.com/rohanmukherjee",
+    linkden: "https://linkedin.com/in/rohan.mukherjee",
+
     metaDescription: "Tech lead automating cross-platform cloud asset indexing routines at Bengal Digital Labs.",
     lastContactedAt: "2026-09-17T14:30:00Z",
     nextFollowUpAt: null,
@@ -1556,12 +1554,12 @@ export const leadMockData: Lead[] = [
     latitude: 59.9075,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/emma.lindqvist",
-      instagram: "https://instagram.com/emmalindqvist",
-      twitter: "https://twitter.com/emmalindqvist",
-      linkden: "https://linkedin.com/in/emma.lindqvist",
-    },
+
+    facebook: "https://facebook.com/emma.lindqvist",
+    instagram: "https://instagram.com/emmalindqvist",
+    twitter: "https://twitter.com/emmalindqvist",
+    linkden: "https://linkedin.com/in/emma.lindqvist",
+
     metaDescription: "Sustainability director tracking offshore wind turbine yield performance at Oslo CleanEnergy.",
     lastContactedAt: "2026-09-18T14:30:00Z",
     nextFollowUpAt: "2026-09-22T10:00:00Z",
@@ -1594,12 +1592,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.8456,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/tareq.zia",
-      instagram: "https://instagram.com/tareqzia",
-      twitter: "https://twitter.com/tareqzia",
-      linkden: "https://linkedin.com/in/tareq.zia",
-    },
+
+    facebook: "https://facebook.com/tareq.zia",
+    instagram: "https://instagram.com/tareqzia",
+    twitter: "https://twitter.com/tareqzia",
+    linkden: "https://linkedin.com/in/tareq.zia",
+
     metaDescription: "Logistics coordinator digitizing inland river cargo transit operations at Padma Freight.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -1632,12 +1630,12 @@ export const leadMockData: Lead[] = [
     latitude: 46.2044,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/gabriel.laurent",
-      instagram: "https://instagram.com/gabriellaurent",
-      twitter: "https://twitter.com/gabriellaurent",
-      linkden: "https://linkedin.com/in/gabriel.laurent",
-    },
+
+    facebook: "https://facebook.com/gabriel.laurent",
+    instagram: "https://instagram.com/gabriellaurent",
+    twitter: "https://twitter.com/gabriellaurent",
+    linkden: "https://linkedin.com/in/gabriel.laurent",
+
     metaDescription: "Private wealth manager deploying secure portfolio advisory copilot at Geneva Asset Group.",
     lastContactedAt: "2026-09-20T14:30:00Z",
     nextFollowUpAt: "2026-09-24T10:00:00Z",
@@ -1670,12 +1668,12 @@ export const leadMockData: Lead[] = [
     latitude: 34.9858,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/yuki.takahashi",
-      instagram: "https://instagram.com/yukitakahashi",
-      twitter: "https://twitter.com/yukitakahashi",
-      linkden: "https://linkedin.com/in/yuki.takahashi",
-    },
+
+    facebook: "https://facebook.com/yuki.takahashi",
+    instagram: "https://instagram.com/yukitakahashi",
+    twitter: "https://twitter.com/yukitakahashi",
+    linkden: "https://linkedin.com/in/yuki.takahashi",
+
     metaDescription: "Cultural agency curator commissioning multilingual historical tour portal at Kyoto Heritage Tech.",
     lastContactedAt: "2026-09-21T14:30:00Z",
     nextFollowUpAt: "2026-09-25T10:00:00Z",
@@ -1708,12 +1706,12 @@ export const leadMockData: Lead[] = [
     latitude: 47.6042,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/austin.brooks",
-      instagram: "https://instagram.com/austinbrooks",
-      twitter: "https://twitter.com/austinbrooks",
-      linkden: "https://linkedin.com/in/austin.brooks",
-    },
+
+    facebook: "https://facebook.com/austin.brooks",
+    instagram: "https://instagram.com/austinbrooks",
+    twitter: "https://twitter.com/austinbrooks",
+    linkden: "https://linkedin.com/in/austin.brooks",
+
     metaDescription: "Data platforms lead implementing autonomous anomaly mitigation bots at Cascade Analytics.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -1746,12 +1744,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.3713,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/salma.alkuwari",
-      instagram: "https://instagram.com/salmaalkuwari",
-      twitter: "https://twitter.com/salmaalkuwari",
-      linkden: "https://linkedin.com/in/salma.alkuwari",
-    },
+
+    facebook: "https://facebook.com/salma.alkuwari",
+    instagram: "https://instagram.com/salmaalkuwari",
+    twitter: "https://twitter.com/salmaalkuwari",
+    linkden: "https://linkedin.com/in/salma.alkuwari",
+
     metaDescription: "Hospitality executive integrating VIP suite reservations with dining engines at Doha Hospitality.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: null,
@@ -1784,12 +1782,12 @@ export const leadMockData: Lead[] = [
     latitude: 42.3551,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/david.miller",
-      instagram: "https://instagram.com/davidmiller",
-      twitter: "https://twitter.com/davidmiller",
-      linkden: "https://linkedin.com/in/david.miller",
-    },
+
+    facebook: "https://facebook.com/david.miller",
+    instagram: "https://instagram.com/davidmiller",
+    twitter: "https://twitter.com/davidmiller",
+    linkden: "https://linkedin.com/in/david.miller",
+
     metaDescription: "Healthcare informatics director engineering HIPAA-compliant patient portals at Apex Health USA.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -1822,12 +1820,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.4607,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/sharmin.akter",
-      instagram: "https://instagram.com/sharminakter",
-      twitter: "https://twitter.com/sharminakter",
-      linkden: "https://linkedin.com/in/sharmin.akter",
-    },
+
+    facebook: "https://facebook.com/sharmin.akter",
+    instagram: "https://instagram.com/sharminakter",
+    twitter: "https://twitter.com/sharminakter",
+    linkden: "https://linkedin.com/in/sharmin.akter",
+
     metaDescription: "Brand manager showcasing export-grade porcelain catalogs and dealer maps at Meghna Ceramics.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -1860,12 +1858,12 @@ export const leadMockData: Lead[] = [
     latitude: 59.4398,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/nikolai.popov",
-      instagram: "https://instagram.com/nikolaipopov",
-      twitter: "https://twitter.com/nikolaipopov",
-      linkden: "https://linkedin.com/in/nikolai.popov",
-    },
+
+    facebook: "https://facebook.com/nikolai.popov",
+    instagram: "https://instagram.com/nikolaipopov",
+    twitter: "https://twitter.com/nikolaipopov",
+    linkden: "https://linkedin.com/in/nikolai.popov",
+
     metaDescription: "Security researcher syncing threat feed intelligence with SIEM endpoints at Baltic Cyber.",
     lastContactedAt: "2026-09-04T14:30:00Z",
     nextFollowUpAt: null,
@@ -1898,12 +1896,12 @@ export const leadMockData: Lead[] = [
     latitude: 28.4908,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/deepak.chawla",
-      instagram: "https://instagram.com/deepakchawla",
-      twitter: "https://twitter.com/deepakchawla",
-      linkden: "https://linkedin.com/in/deepak.chawla",
-    },
+
+    facebook: "https://facebook.com/deepak.chawla",
+    instagram: "https://instagram.com/deepakchawla",
+    twitter: "https://twitter.com/deepakchawla",
+    linkden: "https://linkedin.com/in/deepak.chawla",
+
     metaDescription: "Fintech product head developing conversational loan pre-qualification RAG at Gurugram FinServ.",
     lastContactedAt: "2026-09-05T14:30:00Z",
     nextFollowUpAt: "2026-09-09T10:00:00Z",
@@ -1936,12 +1934,12 @@ export const leadMockData: Lead[] = [
     latitude: 55.6795,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/freja.nielsen",
-      instagram: "https://instagram.com/frejanielsen",
-      twitter: "https://twitter.com/frejanielsen",
-      linkden: "https://linkedin.com/in/freja.nielsen",
-    },
+
+    facebook: "https://facebook.com/freja.nielsen",
+    instagram: "https://instagram.com/frejanielsen",
+    twitter: "https://twitter.com/frejanielsen",
+    linkden: "https://linkedin.com/in/freja.nielsen",
+
     metaDescription: "Urban climate strategist visualizing municipality solar energy output at Copenhagen Green.",
     lastContactedAt: "2026-09-06T14:30:00Z",
     nextFollowUpAt: "2026-09-10T10:00:00Z",
@@ -1974,12 +1972,12 @@ export const leadMockData: Lead[] = [
     latitude: 29.3785,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/mustafa.albahar",
-      instagram: "https://instagram.com/mustafaalbahar",
-      twitter: "https://twitter.com/mustafaalbahar",
-      linkden: "https://linkedin.com/in/mustafa.albahar",
-    },
+
+    facebook: "https://facebook.com/mustafa.albahar",
+    instagram: "https://instagram.com/mustafaalbahar",
+    twitter: "https://twitter.com/mustafaalbahar",
+    linkden: "https://linkedin.com/in/mustafa.albahar",
+
     metaDescription: "Enterprise solutions architect constructing oilfield asset monitoring app at Kuwait Oasis Tech.",
     lastContactedAt: "2026-09-07T14:30:00Z",
     nextFollowUpAt: "2026-09-11T10:00:00Z",
@@ -2012,12 +2010,12 @@ export const leadMockData: Lead[] = [
     latitude: 17.4483,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/kavita.reddy",
-      instagram: "https://instagram.com/kavitareddy",
-      twitter: "https://twitter.com/kavitareddy",
-      linkden: "https://linkedin.com/in/kavita.reddy",
-    },
+
+    facebook: "https://facebook.com/kavita.reddy",
+    instagram: "https://instagram.com/kavitareddy",
+    twitter: "https://twitter.com/kavitareddy",
+    linkden: "https://linkedin.com/in/kavita.reddy",
+
     metaDescription: "Genomics lab manager automating sample sequence batching workflows at Hyderabad BioLabs.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -2050,12 +2048,12 @@ export const leadMockData: Lead[] = [
     latitude: 40.4489,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/alfonso.gomez",
-      instagram: "https://instagram.com/alfonsogomez",
-      twitter: "https://twitter.com/alfonsogomez",
-      linkden: "https://linkedin.com/in/alfonso.gomez",
-    },
+
+    facebook: "https://facebook.com/alfonso.gomez",
+    instagram: "https://instagram.com/alfonsogomez",
+    twitter: "https://twitter.com/alfonsogomez",
+    linkden: "https://linkedin.com/in/alfonso.gomez",
+
     metaDescription: "Fleet engineering director implementing European cross-border dispatch app at Iberia Logistics.",
     lastContactedAt: "2026-09-09T14:30:00Z",
     nextFollowUpAt: "2026-09-13T10:00:00Z",
@@ -2088,12 +2086,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.701,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/shakil.chowdhury",
-      instagram: "https://instagram.com/shakilchowdhury",
-      twitter: "https://twitter.com/shakilchowdhury",
-      linkden: "https://linkedin.com/in/shakil.chowdhury",
-    },
+
+    facebook: "https://facebook.com/shakil.chowdhury",
+    instagram: "https://instagram.com/shakilchowdhury",
+    twitter: "https://twitter.com/shakilchowdhury",
+    linkden: "https://linkedin.com/in/shakil.chowdhury",
+
     metaDescription: "Port navigation manager commissioning passenger ferry route tracking boards at Barisal Marine.",
     lastContactedAt: "2026-09-10T14:30:00Z",
     nextFollowUpAt: null,
@@ -2126,12 +2124,12 @@ export const leadMockData: Lead[] = [
     latitude: 50.8258,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/charlotte.moreau",
-      instagram: "https://instagram.com/charlottemoreau",
-      twitter: "https://twitter.com/charlottemoreau",
-      linkden: "https://linkedin.com/in/charlotte.moreau",
-    },
+
+    facebook: "https://facebook.com/charlotte.moreau",
+    instagram: "https://instagram.com/charlottemoreau",
+    twitter: "https://twitter.com/charlottemoreau",
+    linkden: "https://linkedin.com/in/charlotte.moreau",
+
     metaDescription: "Clinical trials director deploying automated patient compliance monitoring at Belgique BioPharma.",
     lastContactedAt: "2026-09-11T14:30:00Z",
     nextFollowUpAt: null,
@@ -2164,12 +2162,12 @@ export const leadMockData: Lead[] = [
     latitude: 43.6487,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/benjamin.ross",
-      instagram: "https://instagram.com/benjaminross",
-      twitter: "https://twitter.com/benjaminross",
-      linkden: "https://linkedin.com/in/benjamin.ross",
-    },
+
+    facebook: "https://facebook.com/benjamin.ross",
+    instagram: "https://instagram.com/benjaminross",
+    twitter: "https://twitter.com/benjaminross",
+    linkden: "https://linkedin.com/in/benjamin.ross",
+
     metaDescription: "Fintech portfolio lead designing institutional investor deal rooms at Harbor Capital.",
     lastContactedAt: "2026-09-12T14:30:00Z",
     nextFollowUpAt: "2026-09-16T10:00:00Z",
@@ -2202,12 +2200,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.7533,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/tasnim.ferdous",
-      instagram: "https://instagram.com/tasnimferdous",
-      twitter: "https://twitter.com/tasnimferdous",
-      linkden: "https://linkedin.com/in/tasnim.ferdous",
-    },
+
+    facebook: "https://facebook.com/tasnim.ferdous",
+    instagram: "https://instagram.com/tasnimferdous",
+    twitter: "https://twitter.com/tasnimferdous",
+    linkden: "https://linkedin.com/in/tasnim.ferdous",
+
     metaDescription: "Fair trade textile founder creating global jute handicraft catalog at Dhaka Craft Export.",
     lastContactedAt: "2026-09-13T14:30:00Z",
     nextFollowUpAt: "2026-09-17T10:00:00Z",
@@ -2240,12 +2238,12 @@ export const leadMockData: Lead[] = [
     latitude: 35.1685,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/kenichi.sato",
-      instagram: "https://instagram.com/kenichisato",
-      twitter: "https://twitter.com/kenichisato",
-      linkden: "https://linkedin.com/in/kenichi.sato",
-    },
+
+    facebook: "https://facebook.com/kenichi.sato",
+    instagram: "https://instagram.com/kenichisato",
+    twitter: "https://twitter.com/kenichisato",
+    linkden: "https://linkedin.com/in/kenichi.sato",
+
     metaDescription: "Automotive supplier ops manager linking Kanban triggers with ERP at Nagoya AutoTech.",
     lastContactedAt: "2026-09-14T14:30:00Z",
     nextFollowUpAt: null,
@@ -2278,12 +2276,12 @@ export const leadMockData: Lead[] = [
     latitude: 44.4485,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/simona.dumitru",
-      instagram: "https://instagram.com/simonadumitru",
-      twitter: "https://twitter.com/simonadumitru",
-      linkden: "https://linkedin.com/in/simona.dumitru",
-    },
+
+    facebook: "https://facebook.com/simona.dumitru",
+    instagram: "https://instagram.com/simonadumitru",
+    twitter: "https://twitter.com/simonadumitru",
+    linkden: "https://linkedin.com/in/simona.dumitru",
+
     metaDescription: "Dev agency director revamping international client case study showcase at Transylvania Code.",
     lastContactedAt: "2026-09-15T14:30:00Z",
     nextFollowUpAt: "2026-09-19T10:00:00Z",
@@ -2316,12 +2314,12 @@ export const leadMockData: Lead[] = [
     latitude: 21.5433,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/saud.alghamdi",
-      instagram: "https://instagram.com/saudalghamdi",
-      twitter: "https://twitter.com/saudalghamdi",
-      linkden: "https://linkedin.com/in/saud.alghamdi",
-    },
+
+    facebook: "https://facebook.com/saud.alghamdi",
+    instagram: "https://instagram.com/saudalghamdi",
+    twitter: "https://twitter.com/saudalghamdi",
+    linkden: "https://linkedin.com/in/saud.alghamdi",
+
     metaDescription: "Red Sea logistics officer consolidating container turnaround telemetry at Jeddah Maritime.",
     lastContactedAt: "2026-09-16T14:30:00Z",
     nextFollowUpAt: "2026-09-20T10:00:00Z",
@@ -2354,12 +2352,12 @@ export const leadMockData: Lead[] = [
     latitude: 18.5314,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/pooja.deshmukh",
-      instagram: "https://instagram.com/poojadeshmukh",
-      twitter: "https://twitter.com/poojadeshmukh",
-      linkden: "https://linkedin.com/in/pooja.deshmukh",
-    },
+
+    facebook: "https://facebook.com/pooja.deshmukh",
+    instagram: "https://instagram.com/poojadeshmukh",
+    twitter: "https://twitter.com/poojadeshmukh",
+    linkden: "https://linkedin.com/in/pooja.deshmukh",
+
     metaDescription: "Integration engineer synchronizing Jira Service Management with Salesforce at Pune Scale Systems.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -2392,12 +2390,12 @@ export const leadMockData: Lead[] = [
     latitude: -33.8617,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/liam.davies",
-      instagram: "https://instagram.com/liamdavies",
-      twitter: "https://twitter.com/liamdavies",
-      linkden: "https://linkedin.com/in/liam.davies",
-    },
+
+    facebook: "https://facebook.com/liam.davies",
+    instagram: "https://instagram.com/liamdavies",
+    twitter: "https://twitter.com/liamdavies",
+    linkden: "https://linkedin.com/in/liam.davies",
+
     metaDescription: "Cybersecurity lead designing proactive incident containment bot at Pacific Cyber.",
     lastContactedAt: "2026-09-18T14:30:00Z",
     nextFollowUpAt: "2026-09-22T10:00:00Z",
@@ -2430,12 +2428,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.8465,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/enamul.haque",
-      instagram: "https://instagram.com/enamulhaque",
-      twitter: "https://twitter.com/enamulhaque",
-      linkden: "https://linkedin.com/in/enamul.haque",
-    },
+
+    facebook: "https://facebook.com/enamul.haque",
+    instagram: "https://instagram.com/enamulhaque",
+    twitter: "https://twitter.com/enamulhaque",
+    linkden: "https://linkedin.com/in/enamul.haque",
+
     metaDescription: "Agribusiness director launching hybrid seed ordering and farmer portal at Bogura Agro BD.",
     lastContactedAt: "2026-09-19T14:30:00Z",
     nextFollowUpAt: null,
@@ -2468,12 +2466,12 @@ export const leadMockData: Lead[] = [
     latitude: 45.8131,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/katarina.novak",
-      instagram: "https://instagram.com/katarinanovak",
-      twitter: "https://twitter.com/katarinanovak",
-      linkden: "https://linkedin.com/in/katarina.novak",
-    },
+
+    facebook: "https://facebook.com/katarina.novak",
+    instagram: "https://instagram.com/katarinanovak",
+    twitter: "https://twitter.com/katarinanovak",
+    linkden: "https://linkedin.com/in/katarina.novak",
+
     metaDescription: "Boutique agency founder launching multilingual Adriatic yacht charter store at Zagreb Digital.",
     lastContactedAt: "2026-09-20T14:30:00Z",
     nextFollowUpAt: "2026-09-24T10:00:00Z",
@@ -2506,12 +2504,12 @@ export const leadMockData: Lead[] = [
     latitude: 33.8463,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/ethan.walker",
-      instagram: "https://instagram.com/ethanwalker",
-      twitter: "https://twitter.com/ethanwalker",
-      linkden: "https://linkedin.com/in/ethan.walker",
-    },
+
+    facebook: "https://facebook.com/ethan.walker",
+    instagram: "https://instagram.com/ethanwalker",
+    twitter: "https://twitter.com/ethanwalker",
+    linkden: "https://linkedin.com/in/ethan.walker",
+
     metaDescription: "Supply chain VP building automated carrier rate quote parsing workflow at Atlanta Freight Tech.",
     lastContactedAt: "2026-09-21T14:30:00Z",
     nextFollowUpAt: "2026-09-25T10:00:00Z",
@@ -2544,12 +2542,12 @@ export const leadMockData: Lead[] = [
     latitude: 35.6595,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/rina.takahashi",
-      instagram: "https://instagram.com/rinatakahashi",
-      twitter: "https://twitter.com/rinatakahashi",
-      linkden: "https://linkedin.com/in/rina.takahashi",
-    },
+
+    facebook: "https://facebook.com/rina.takahashi",
+    instagram: "https://instagram.com/rinatakahashi",
+    twitter: "https://twitter.com/rinatakahashi",
+    linkden: "https://linkedin.com/in/rina.takahashi",
+
     metaDescription: "Digital producer launching interactive live-streaming creator community at Shibuya Media.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -2582,12 +2580,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.3275,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/sayedul.islam",
-      instagram: "https://instagram.com/sayedulislam",
-      twitter: "https://twitter.com/sayedulislam",
-      linkden: "https://linkedin.com/in/sayedul.islam",
-    },
+
+    facebook: "https://facebook.com/sayedul.islam",
+    instagram: "https://instagram.com/sayedulislam",
+    twitter: "https://twitter.com/sayedulislam",
+    linkden: "https://linkedin.com/in/sayedul.islam",
+
     metaDescription: "Harbor operations director consolidating tugboat fleet and berth queue at Karnafuli Shipping.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -2620,12 +2618,12 @@ export const leadMockData: Lead[] = [
     latitude: 45.0664,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/matteo.bianchi",
-      instagram: "https://instagram.com/matteobianchi",
-      twitter: "https://twitter.com/matteobianchi",
-      linkden: "https://linkedin.com/in/matteo.bianchi",
-    },
+
+    facebook: "https://facebook.com/matteo.bianchi",
+    instagram: "https://instagram.com/matteobianchi",
+    twitter: "https://twitter.com/matteobianchi",
+    linkden: "https://linkedin.com/in/matteo.bianchi",
+
     metaDescription: "EV charging network director building driver support virtual assistant at Turin Mobility.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -2658,12 +2656,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.5697,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/ananya.banerjee",
-      instagram: "https://instagram.com/ananyabanerjee",
-      twitter: "https://twitter.com/ananyabanerjee",
-      linkden: "https://linkedin.com/in/ananya.banerjee",
-    },
+
+    facebook: "https://facebook.com/ananya.banerjee",
+    instagram: "https://instagram.com/ananyabanerjee",
+    twitter: "https://twitter.com/ananyabanerjee",
+    linkden: "https://linkedin.com/in/ananya.banerjee",
+
     metaDescription: "Industrial hardware manufacturer setting up product specifications index at Howrah Tech Works.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -2696,12 +2694,12 @@ export const leadMockData: Lead[] = [
     latitude: 56.1572,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/henrik.vestergaard",
-      instagram: "https://instagram.com/henrikvestergaard",
-      twitter: "https://twitter.com/henrikvestergaard",
-      linkden: "https://linkedin.com/in/henrik.vestergaard",
-    },
+
+    facebook: "https://facebook.com/henrik.vestergaard",
+    instagram: "https://instagram.com/henrikvestergaard",
+    twitter: "https://twitter.com/henrikvestergaard",
+    linkden: "https://linkedin.com/in/henrik.vestergaard",
+
     metaDescription: "Wind farm engineering manager constructing sub-station health dashboards at Aarhus Wind Power.",
     lastContactedAt: "2026-09-04T14:30:00Z",
     nextFollowUpAt: null,
@@ -2734,12 +2732,12 @@ export const leadMockData: Lead[] = [
     latitude: 26.4344,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/nasser.alsubaie",
-      instagram: "https://instagram.com/nasseralsubaie",
-      twitter: "https://twitter.com/nasseralsubaie",
-      linkden: "https://linkedin.com/in/nasser.alsubaie",
-    },
+
+    facebook: "https://facebook.com/nasser.alsubaie",
+    instagram: "https://instagram.com/nasseralsubaie",
+    twitter: "https://twitter.com/nasseralsubaie",
+    linkden: "https://linkedin.com/in/nasser.alsubaie",
+
     metaDescription: "Refinery safety lead connecting hazardous material alerts to mobile teams at Dammam Petro.",
     lastContactedAt: "2026-09-05T14:30:00Z",
     nextFollowUpAt: "2026-09-09T10:00:00Z",
@@ -2772,12 +2770,12 @@ export const leadMockData: Lead[] = [
     latitude: 4.6782,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/lucia.morales",
-      instagram: "https://instagram.com/luciamorales",
-      twitter: "https://twitter.com/luciamorales",
-      linkden: "https://linkedin.com/in/lucia.morales",
-    },
+
+    facebook: "https://facebook.com/lucia.morales",
+    instagram: "https://instagram.com/luciamorales",
+    twitter: "https://twitter.com/luciamorales",
+    linkden: "https://linkedin.com/in/lucia.morales",
+
     metaDescription: "Lead systems engineer connecting ERP billing to local electronic invoice DIAN at Bogota Cloud.",
     lastContactedAt: "2026-09-06T14:30:00Z",
     nextFollowUpAt: "2026-09-10T10:00:00Z",
@@ -2810,12 +2808,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.8696,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/morshed.alam",
-      instagram: "https://instagram.com/morshedalam",
-      twitter: "https://twitter.com/morshedalam",
-      linkden: "https://linkedin.com/in/morshed.alam",
-    },
+
+    facebook: "https://facebook.com/morshed.alam",
+    instagram: "https://instagram.com/morshedalam",
+    twitter: "https://twitter.com/morshedalam",
+    linkden: "https://linkedin.com/in/morshed.alam",
+
     metaDescription: "Renewable energy manager developing residential rooftop solar quotes site at Noakhali Solar BD.",
     lastContactedAt: "2026-09-07T14:30:00Z",
     nextFollowUpAt: "2026-09-11T10:00:00Z",
@@ -2848,12 +2846,12 @@ export const leadMockData: Lead[] = [
     latitude: 48.2017,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/theresa.huber",
-      instagram: "https://instagram.com/theresahuber",
-      twitter: "https://twitter.com/theresahuber",
-      linkden: "https://linkedin.com/in/theresa.huber",
-    },
+
+    facebook: "https://facebook.com/theresa.huber",
+    instagram: "https://instagram.com/theresahuber",
+    twitter: "https://twitter.com/theresahuber",
+    linkden: "https://linkedin.com/in/theresa.huber",
+
     metaDescription: "Quantitative research head engineering sentiment analysis pipeline agent at Vienna Quant Lab.",
     lastContactedAt: "2026-09-08T14:30:00Z",
     nextFollowUpAt: "2026-09-12T10:00:00Z",
@@ -2886,12 +2884,12 @@ export const leadMockData: Lead[] = [
     latitude: -36.8443,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/jack.wilson",
-      instagram: "https://instagram.com/jackwilson",
-      twitter: "https://twitter.com/jackwilson",
-      linkden: "https://linkedin.com/in/jack.wilson",
-    },
+
+    facebook: "https://facebook.com/jack.wilson",
+    instagram: "https://instagram.com/jackwilson",
+    twitter: "https://twitter.com/jackwilson",
+    linkden: "https://linkedin.com/in/jack.wilson",
+
     metaDescription: "DevOps engineer building multi-region Kubernetes cluster telemetry at Auckland Cloud Works.",
     lastContactedAt: "2026-09-09T14:30:00Z",
     nextFollowUpAt: "2026-09-13T10:00:00Z",
@@ -2924,12 +2922,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.7314,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/zubair.siddique",
-      instagram: "https://instagram.com/zubairsiddique",
-      twitter: "https://twitter.com/zubairsiddique",
-      linkden: "https://linkedin.com/in/zubair.siddique",
-    },
+
+    facebook: "https://facebook.com/zubair.siddique",
+    instagram: "https://instagram.com/zubairsiddique",
+    twitter: "https://twitter.com/zubairsiddique",
+    linkden: "https://linkedin.com/in/zubair.siddique",
+
     metaDescription: "Fintech CTO engineering cross-border remittance remittance tracker at Dhaka FinTech.",
     lastContactedAt: "2026-09-10T14:30:00Z",
     nextFollowUpAt: null,
@@ -2962,12 +2960,12 @@ export const leadMockData: Lead[] = [
     latitude: 45.7578,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/claire.dupont",
-      instagram: "https://instagram.com/clairedupont",
-      twitter: "https://twitter.com/clairedupont",
-      linkden: "https://linkedin.com/in/claire.dupont",
-    },
+
+    facebook: "https://facebook.com/claire.dupont",
+    instagram: "https://instagram.com/clairedupont",
+    twitter: "https://twitter.com/clairedupont",
+    linkden: "https://linkedin.com/in/claire.dupont",
+
     metaDescription: "Medical devices coordinator implementing multilingual clinician assistant at Lyon MedTech.",
     lastContactedAt: "2026-09-11T14:30:00Z",
     nextFollowUpAt: "2026-09-15T10:00:00Z",
@@ -3000,12 +2998,12 @@ export const leadMockData: Lead[] = [
     latitude: 30.7398,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/vikram.malhotra",
-      instagram: "https://instagram.com/vikrammalhotra",
-      twitter: "https://twitter.com/vikrammalhotra",
-      linkden: "https://linkedin.com/in/vikram.malhotra",
-    },
+
+    facebook: "https://facebook.com/vikram.malhotra",
+    instagram: "https://instagram.com/vikrammalhotra",
+    twitter: "https://twitter.com/vikrammalhotra",
+    linkden: "https://linkedin.com/in/vikram.malhotra",
+
     metaDescription: "Farming cooperative tech lead automating soil sensor report distributions at Chandigarh AgriTech.",
     lastContactedAt: "2026-09-12T14:30:00Z",
     nextFollowUpAt: "2026-09-16T10:00:00Z",
@@ -3038,12 +3036,12 @@ export const leadMockData: Lead[] = [
     latitude: 57.7089,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/mikael.holst",
-      instagram: "https://instagram.com/mikaelholst",
-      twitter: "https://twitter.com/mikaelholst",
-      linkden: "https://linkedin.com/in/mikael.holst",
-    },
+
+    facebook: "https://facebook.com/mikael.holst",
+    instagram: "https://instagram.com/mikaelholst",
+    twitter: "https://twitter.com/mikaelholst",
+    linkden: "https://linkedin.com/in/mikael.holst",
+
     metaDescription: "Vessel tracking director evaluating port emissions analytics at Gothenburg Maritime.",
     lastContactedAt: "2026-09-13T14:30:00Z",
     nextFollowUpAt: "2026-09-17T10:00:00Z",
@@ -3076,12 +3074,12 @@ export const leadMockData: Lead[] = [
     latitude: 34.0151,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/fatima.noor",
-      instagram: "https://instagram.com/fatimanoor",
-      twitter: "https://twitter.com/fatimanoor",
-      linkden: "https://linkedin.com/in/fatima.noor",
-    },
+
+    facebook: "https://facebook.com/fatima.noor",
+    instagram: "https://instagram.com/fatimanoor",
+    twitter: "https://twitter.com/fatimanoor",
+    linkden: "https://linkedin.com/in/fatima.noor",
+
     metaDescription: "Textile exporter setting up global wholesale garment catalog at Peshawar Textile Hub.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -3114,12 +3112,12 @@ export const leadMockData: Lead[] = [
     latitude: 39.7508,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/bradley.cooper",
-      instagram: "https://instagram.com/bradleycooper",
-      twitter: "https://twitter.com/bradleycooper",
-      linkden: "https://linkedin.com/in/bradley.cooper",
-    },
+
+    facebook: "https://facebook.com/bradley.cooper",
+    instagram: "https://instagram.com/bradleycooper",
+    twitter: "https://twitter.com/bradleycooper",
+    linkden: "https://linkedin.com/in/bradley.cooper",
+
     metaDescription: "SaaS co-founder building field service technician dispatch software at Denver Mountain SaaS.",
     lastContactedAt: "2026-09-15T14:30:00Z",
     nextFollowUpAt: "2026-09-19T10:00:00Z",
@@ -3152,12 +3150,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.9048,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/rahmatullah.kazi",
-      instagram: "https://instagram.com/rahmatullahkazi",
-      twitter: "https://twitter.com/rahmatullahkazi",
-      linkden: "https://linkedin.com/in/rahmatullah.kazi",
-    },
+
+    facebook: "https://facebook.com/rahmatullah.kazi",
+    instagram: "https://instagram.com/rahmatullahkazi",
+    twitter: "https://twitter.com/rahmatullahkazi",
+    linkden: "https://linkedin.com/in/rahmatullah.kazi",
+
     metaDescription: "Mill general manager launching corporate paper supply portal at Kushtia Paper BD.",
     lastContactedAt: "2026-09-16T14:30:00Z",
     nextFollowUpAt: null,
@@ -3190,12 +3188,12 @@ export const leadMockData: Lead[] = [
     latitude: 38.7205,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/helena.silva",
-      instagram: "https://instagram.com/helenasilva",
-      twitter: "https://twitter.com/helenasilva",
-      linkden: "https://linkedin.com/in/helena.silva",
-    },
+
+    facebook: "https://facebook.com/helena.silva",
+    instagram: "https://instagram.com/helenasilva",
+    twitter: "https://twitter.com/helenasilva",
+    linkden: "https://linkedin.com/in/helena.silva",
+
     metaDescription: "Banking API architect connecting PSD2 open banking feeds at Lisboa FinLab.",
     lastContactedAt: "2026-09-17T14:30:00Z",
     nextFollowUpAt: "2026-09-21T10:00:00Z",
@@ -3228,12 +3226,12 @@ export const leadMockData: Lead[] = [
     latitude: 33.5902,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/daiki.ito",
-      instagram: "https://instagram.com/daikiito",
-      twitter: "https://twitter.com/daikiito",
-      linkden: "https://linkedin.com/in/daiki.ito",
-    },
+
+    facebook: "https://facebook.com/daiki.ito",
+    instagram: "https://instagram.com/daikiito",
+    twitter: "https://twitter.com/daikiito",
+    linkden: "https://linkedin.com/in/daiki.ito",
+
     metaDescription: "Game producer developing automated in-game NPC dialogue orchestrator at Fukuoka Gaming.",
     lastContactedAt: "2026-09-18T14:30:00Z",
     nextFollowUpAt: "2026-09-22T10:00:00Z",
@@ -3266,12 +3264,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.3283,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/tariq.alhamad",
-      instagram: "https://instagram.com/tariqalhamad",
-      twitter: "https://twitter.com/tariqalhamad",
-      linkden: "https://linkedin.com/in/tariq.alhamad",
-    },
+
+    facebook: "https://facebook.com/tariq.alhamad",
+    instagram: "https://instagram.com/tariqalhamad",
+    twitter: "https://twitter.com/tariqalhamad",
+    linkden: "https://linkedin.com/in/tariq.alhamad",
+
     metaDescription: "Air cargo ops lead connecting customs clearance webhooks with ERP at Sharjah Logistics.",
     lastContactedAt: "2026-09-19T14:30:00Z",
     nextFollowUpAt: "2026-09-23T10:00:00Z",
@@ -3304,12 +3302,12 @@ export const leadMockData: Lead[] = [
     latitude: 42.3624,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/nathaniel.ward",
-      instagram: "https://instagram.com/nathanielward",
-      twitter: "https://twitter.com/nathanielward",
-      linkden: "https://linkedin.com/in/nathaniel.ward",
-    },
+
+    facebook: "https://facebook.com/nathaniel.ward",
+    instagram: "https://instagram.com/nathanielward",
+    twitter: "https://twitter.com/nathanielward",
+    linkden: "https://linkedin.com/in/nathaniel.ward",
+
     metaDescription: "Biotech analytics head commissioning CRISPR experiment collaboration portal at Boston BioAnalytics.",
     lastContactedAt: "2026-09-20T14:30:00Z",
     nextFollowUpAt: null,
@@ -3342,12 +3340,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.2513,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/habibur.rahman",
-      instagram: "https://instagram.com/habiburrahman",
-      twitter: "https://twitter.com/habiburrahman",
-      linkden: "https://linkedin.com/in/habibur.rahman",
-    },
+
+    facebook: "https://facebook.com/habibur.rahman",
+    instagram: "https://instagram.com/habiburrahman",
+    twitter: "https://twitter.com/habiburrahman",
+    linkden: "https://linkedin.com/in/habibur.rahman",
+
     metaDescription: "Heritage weaver federation head launching direct handloom artisan sales at Tangail Saree Emporium.",
     lastContactedAt: "2026-09-21T14:30:00Z",
     nextFollowUpAt: "2026-09-25T10:00:00Z",
@@ -3380,12 +3378,12 @@ export const leadMockData: Lead[] = [
     latitude: 50.0815,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/olga.ivanova",
-      instagram: "https://instagram.com/olgaivanova",
-      twitter: "https://twitter.com/olgaivanova",
-      linkden: "https://linkedin.com/in/olga.ivanova",
-    },
+
+    facebook: "https://facebook.com/olga.ivanova",
+    instagram: "https://instagram.com/olgaivanova",
+    twitter: "https://twitter.com/olgaivanova",
+    linkden: "https://linkedin.com/in/olga.ivanova",
+
     metaDescription: "Risk management director tracking foreign exchange currency exposure at Prague FinHub.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -3418,12 +3416,12 @@ export const leadMockData: Lead[] = [
     latitude: 20.0059,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/sneha.kulkarni",
-      instagram: "https://instagram.com/snehakulkarni",
-      twitter: "https://twitter.com/snehakulkarni",
-      linkden: "https://linkedin.com/in/sneha.kulkarni",
-    },
+
+    facebook: "https://facebook.com/sneha.kulkarni",
+    instagram: "https://instagram.com/snehakulkarni",
+    twitter: "https://twitter.com/snehakulkarni",
+    linkden: "https://linkedin.com/in/sneha.kulkarni",
+
     metaDescription: "Winery marketing director launching tasting club memberships and booking at Nashik Wine Ventures.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -3456,12 +3454,12 @@ export const leadMockData: Lead[] = [
     latitude: 60.3971,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/lars.olsen",
-      instagram: "https://instagram.com/larsolsen",
-      twitter: "https://twitter.com/larsolsen",
-      linkden: "https://linkedin.com/in/lars.olsen",
-    },
+
+    facebook: "https://facebook.com/lars.olsen",
+    instagram: "https://instagram.com/larsolsen",
+    twitter: "https://twitter.com/larsolsen",
+    linkden: "https://linkedin.com/in/lars.olsen",
+
     metaDescription: "Maritime safety officer deploying shipboard maintenance troubleshooting AI at Bergen Shipping Tech.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -3494,12 +3492,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.3592,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/nasreen.jahan",
-      instagram: "https://instagram.com/nasreenjahan",
-      twitter: "https://twitter.com/nasreenjahan",
-      linkden: "https://linkedin.com/in/nasreen.jahan",
-    },
+
+    facebook: "https://facebook.com/nasreen.jahan",
+    instagram: "https://instagram.com/nasreenjahan",
+    twitter: "https://twitter.com/nasreenjahan",
+    linkden: "https://linkedin.com/in/nasreen.jahan",
+
     metaDescription: "Tea auction director building live online tea broker bidding engine at Chittagong Tea Board.",
     lastContactedAt: "2026-09-22T14:30:00Z",
     nextFollowUpAt: "2026-09-26T10:00:00Z",
@@ -3532,12 +3530,12 @@ export const leadMockData: Lead[] = [
     latitude: 44.8524,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/guillaume.martin",
-      instagram: "https://instagram.com/guillaumemartin",
-      twitter: "https://twitter.com/guillaumemartin",
-      linkden: "https://linkedin.com/in/guillaume.martin",
-    },
+
+    facebook: "https://facebook.com/guillaume.martin",
+    instagram: "https://instagram.com/guillaumemartin",
+    twitter: "https://twitter.com/guillaumemartin",
+    linkden: "https://linkedin.com/in/guillaume.martin",
+
     metaDescription: "Traceability tech lead connecting RFID barrel sensors to consumer app at Bordeaux Wine Chain.",
     lastContactedAt: "2026-09-04T14:30:00Z",
     nextFollowUpAt: null,
@@ -3570,12 +3568,12 @@ export const leadMockData: Lead[] = [
     latitude: 26.2361,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/alia.mansoor",
-      instagram: "https://instagram.com/aliamansoor",
-      twitter: "https://twitter.com/aliamansoor",
-      linkden: "https://linkedin.com/in/alia.mansoor",
-    },
+
+    facebook: "https://facebook.com/alia.mansoor",
+    instagram: "https://instagram.com/aliamansoor",
+    twitter: "https://twitter.com/aliamansoor",
+    linkden: "https://linkedin.com/in/alia.mansoor",
+
     metaDescription: "Compliance director implementing automated anti-money laundering triage bot at Manama Fintech.",
     lastContactedAt: null,
     nextFollowUpAt: null,
@@ -3608,12 +3606,12 @@ export const leadMockData: Lead[] = [
     latitude: 53.5438,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/sebastian.meyer",
-      instagram: "https://instagram.com/sebastianmeyer",
-      twitter: "https://twitter.com/sebastianmeyer",
-      linkden: "https://linkedin.com/in/sebastian.meyer",
-    },
+
+    facebook: "https://facebook.com/sebastian.meyer",
+    instagram: "https://instagram.com/sebastianmeyer",
+    twitter: "https://twitter.com/sebastianmeyer",
+    linkden: "https://linkedin.com/in/sebastian.meyer",
+
     metaDescription: "Cargo operations lead syncing container gate scanners with rail scheduling at Hamburg Port Logistics.",
     lastContactedAt: "2026-09-06T14:30:00Z",
     nextFollowUpAt: "2026-09-10T10:00:00Z",
@@ -3646,12 +3644,12 @@ export const leadMockData: Lead[] = [
     latitude: 31.5102,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/babar.azam",
-      instagram: "https://instagram.com/babarazam",
-      twitter: "https://twitter.com/babarazam",
-      linkden: "https://linkedin.com/in/babar.azam",
-    },
+
+    facebook: "https://facebook.com/babar.azam",
+    instagram: "https://instagram.com/babarazam",
+    twitter: "https://twitter.com/babarazam",
+    linkden: "https://linkedin.com/in/babar.azam",
+
     metaDescription: "Software house COO requesting high-conversion marketing agency portal at Lahore IT Matrix.",
     lastContactedAt: "2026-09-07T14:30:00Z",
     nextFollowUpAt: "2026-09-11T10:00:00Z",
@@ -3684,12 +3682,12 @@ export const leadMockData: Lead[] = [
     latitude: 33.5092,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/rachel.adams",
-      instagram: "https://instagram.com/racheladams",
-      twitter: "https://twitter.com/racheladams",
-      linkden: "https://linkedin.com/in/rachel.adams",
-    },
+
+    facebook: "https://facebook.com/rachel.adams",
+    instagram: "https://instagram.com/racheladams",
+    twitter: "https://twitter.com/racheladams",
+    linkden: "https://linkedin.com/in/rachel.adams",
+
     metaDescription: "Telehealth clinical director creating remote patient vital monitoring app at Phoenix Health Tech.",
     lastContactedAt: "2026-09-08T14:30:00Z",
     nextFollowUpAt: "2026-09-12T10:00:00Z",
@@ -3722,12 +3720,12 @@ export const leadMockData: Lead[] = [
     latitude: 24.0064,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/mahfuzur.rahman",
-      instagram: "https://instagram.com/mahfuzurrahman",
-      twitter: "https://twitter.com/mahfuzurrahman",
-      linkden: "https://linkedin.com/in/mahfuzur.rahman",
-    },
+
+    facebook: "https://facebook.com/mahfuzur.rahman",
+    instagram: "https://instagram.com/mahfuzurrahman",
+    twitter: "https://twitter.com/mahfuzurrahman",
+    linkden: "https://linkedin.com/in/mahfuzur.rahman",
+
     metaDescription: "Dairy cooperative VP organizing daily chilled milk collection logistics at Pabna Milk Products.",
     lastContactedAt: "2026-09-09T14:30:00Z",
     nextFollowUpAt: null,
@@ -3760,12 +3758,12 @@ export const leadMockData: Lead[] = [
     latitude: 52.2297,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/katarzyna.wisniewska",
-      instagram: "https://instagram.com/katarzynawisniewska",
-      twitter: "https://twitter.com/katarzynawisniewska",
-      linkden: "https://linkedin.com/in/katarzyna.wisniewska",
-    },
+
+    facebook: "https://facebook.com/katarzyna.wisniewska",
+    instagram: "https://instagram.com/katarzynawisniewska",
+    twitter: "https://twitter.com/katarzynawisniewska",
+    linkden: "https://linkedin.com/in/katarzyna.wisniewska",
+
     metaDescription: "Enterprise AI consultant developing internal HR onboarding assistant at Warsaw Cloud Labs.",
     lastContactedAt: "2026-09-10T14:30:00Z",
     nextFollowUpAt: "2026-09-14T10:00:00Z",
@@ -3798,12 +3796,12 @@ export const leadMockData: Lead[] = [
     latitude: 22.4988,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/gaurav.sen",
-      instagram: "https://instagram.com/gauravsen",
-      twitter: "https://twitter.com/gauravsen",
-      linkden: "https://linkedin.com/in/gaurav.sen",
-    },
+
+    facebook: "https://facebook.com/gaurav.sen",
+    instagram: "https://instagram.com/gauravsen",
+    twitter: "https://twitter.com/gauravsen",
+    linkden: "https://linkedin.com/in/gaurav.sen",
+
     metaDescription: "Backend developer connecting Razorpay subscriptions to AWS Cognito at Kolkata Cloud Studio.",
     lastContactedAt: "2026-09-11T14:30:00Z",
     nextFollowUpAt: "2026-09-15T10:00:00Z",
@@ -3836,12 +3834,12 @@ export const leadMockData: Lead[] = [
     latitude: 55.3855,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/soren.moller",
-      instagram: "https://instagram.com/sorenmoller",
-      twitter: "https://twitter.com/sorenmoller",
-      linkden: "https://linkedin.com/in/soren.moller",
-    },
+
+    facebook: "https://facebook.com/soren.moller",
+    instagram: "https://instagram.com/sorenmoller",
+    twitter: "https://twitter.com/sorenmoller",
+    linkden: "https://linkedin.com/in/soren.moller",
+
     metaDescription: "Autonomous robotics engineer tracking warehouse cobot battery cycles at Odense Robotics Tech.",
     lastContactedAt: "2026-09-12T14:30:00Z",
     nextFollowUpAt: "2026-09-16T10:00:00Z",
@@ -3874,12 +3872,12 @@ export const leadMockData: Lead[] = [
     latitude: 25.7439,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/taslima.khatun",
-      instagram: "https://instagram.com/taslimakhatun",
-      twitter: "https://twitter.com/taslimakhatun",
-      linkden: "https://linkedin.com/in/taslima.khatun",
-    },
+
+    facebook: "https://facebook.com/taslima.khatun",
+    instagram: "https://instagram.com/taslimakhatun",
+    twitter: "https://twitter.com/taslimakhatun",
+    linkden: "https://linkedin.com/in/taslima.khatun",
+
     metaDescription: "Shatranji mat weavers guild president showcasing traditional floor coverings at Rangpur Craft Center.",
     lastContactedAt: "2026-09-13T14:30:00Z",
     nextFollowUpAt: null,
@@ -3912,12 +3910,12 @@ export const leadMockData: Lead[] = [
     latitude: 44.5005,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/marco.bellini",
-      instagram: "https://instagram.com/marcobellini",
-      twitter: "https://twitter.com/marcobellini",
-      linkden: "https://linkedin.com/in/marco.bellini",
-    },
+
+    facebook: "https://facebook.com/marco.bellini",
+    instagram: "https://instagram.com/marcobellini",
+    twitter: "https://twitter.com/marcobellini",
+    linkden: "https://linkedin.com/in/marco.bellini",
+
     metaDescription: "Motor valley engineering lead automating CAD design tolerance validation at Bologna Auto Engineering.",
     lastContactedAt: "2026-09-14T14:30:00Z",
     nextFollowUpAt: null,
@@ -3950,12 +3948,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.626,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/youssef.alhaddad",
-      instagram: "https://instagram.com/youssefalhaddad",
-      twitter: "https://twitter.com/youssefalhaddad",
-      linkden: "https://linkedin.com/in/youssef.alhaddad",
-    },
+
+    facebook: "https://facebook.com/youssef.alhaddad",
+    instagram: "https://instagram.com/youssefalhaddad",
+    twitter: "https://twitter.com/youssefalhaddad",
+    linkden: "https://linkedin.com/in/youssef.alhaddad",
+
     metaDescription: "Omani shipping controller automating bunker fuel billing and receipts at Muscat Marine Logistics.",
     lastContactedAt: "2026-09-15T14:30:00Z",
     nextFollowUpAt: "2026-09-19T10:00:00Z",
@@ -3988,12 +3986,12 @@ export const leadMockData: Lead[] = [
     latitude: 55.9542,
     assignedTo: "Awru",
     isFavorite: false,
-    socileLinks: {
-      facebook: "https://facebook.com/liam.stewart",
-      instagram: "https://instagram.com/liamstewart",
-      twitter: "https://twitter.com/liamstewart",
-      linkden: "https://linkedin.com/in/liam.stewart",
-    },
+
+    facebook: "https://facebook.com/liam.stewart",
+    instagram: "https://instagram.com/liamstewart",
+    twitter: "https://twitter.com/liamstewart",
+    linkden: "https://linkedin.com/in/liam.stewart",
+
     metaDescription: "Head of WealthTech constructing tax-efficient pension rebalancing engine at Edinburgh FinTech.",
     lastContactedAt: "2026-09-16T14:30:00Z",
     nextFollowUpAt: "2026-09-20T10:00:00Z",
@@ -4026,12 +4024,12 @@ export const leadMockData: Lead[] = [
     latitude: 23.901,
     assignedTo: "Awru",
     isFavorite: true,
-    socileLinks: {
-      facebook: "https://facebook.com/sayem.mahmud",
-      instagram: "https://instagram.com/sayemmahmud",
-      twitter: "https://twitter.com/sayemmahmud",
-      linkden: "https://linkedin.com/in/sayem.mahmud",
-    },
+
+    facebook: "https://facebook.com/sayem.mahmud",
+    instagram: "https://instagram.com/sayemmahmud",
+    twitter: "https://twitter.com/sayemmahmud",
+    linkden: "https://linkedin.com/in/sayem.mahmud",
+
     metaDescription: "Apparel factory executive director building digital cutting room supervisor at Gazipur Knitwear BD.",
     lastContactedAt: "2026-09-17T14:30:00Z",
     nextFollowUpAt: "2026-09-21T10:00:00Z",
