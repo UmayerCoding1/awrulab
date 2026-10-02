@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {
     User,
     Mail,
@@ -17,6 +17,16 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { LeadFormInput } from './add-leads'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+import { getSourceBadge } from './lead-badge'
 
 interface ContactTabProps {
     formData: LeadFormInput
@@ -24,28 +34,29 @@ interface ContactTabProps {
     handleChange: (field: keyof LeadFormInput, value: any) => void
 }
 
-const serviceOptions = [
-    'Web Application',
-    'AI Agent',
-    'Automation',
-    'E-commerce',
-    'Web Development',
-    'Custom Dashboard',
-    'API Integration',
-    'AI Assistant',
-    'Mobile App',
-    'SaaS Development',
+const localServiceOptions = [
+
+    { label: "Web Application", value: "web-application" },
+    { label: "AI Agent", value: "ai-agent" },
+    { label: "Automation", value: "automation" },
+    { label: "E-commerce", value: "e-commerce" },
+    { label: "Web Development", value: "web-development" },
+    { label: "Custom Dashboard", value: "custom-dashboard" },
+    { label: "API Integration", value: "api-integration" },
+    { label: "AI Assistant", value: "ai-assistant" },
+    { label: "Mobile App", value: "mobile-app" },
+    { label: "SaaS Development", value: "saas-development" },
 ]
 
-const sourceOptions = [
-    'LinkedIn',
-    'Website',
-    'Referral',
-    'Direct',
-    'Google Map',
-    'Facebook',
-    'Twitter',
-    'Conference',
+const localSourceOptions = [
+    { label: "LinkedIn", value: "linkedin" },
+    { label: "Website", value: "website" },
+    { label: "Referral", value: "referral" },
+    { label: "Direct", value: "direct" },
+    { label: "Google Map", value: "google-map" },
+    { label: "Facebook", value: "facebook" },
+    { label: "X", value: "x" },
+    { label: "Conference", value: "conference" },
 ]
 
 export const BasicInformation = ({
@@ -54,6 +65,54 @@ export const BasicInformation = ({
     handleChange,
 
 }: ContactTabProps) => {
+    const [serviceOptions, setServiceOptions] = useState(localServiceOptions);
+    const [sourceOptions, setSourceOptions] = useState(localSourceOptions);
+
+    const [selectedSource, setSelectedSource] = useState('')
+
+
+    useEffect(() => {
+        const storedServiceOptions = localStorage.getItem('serviceOptions');
+        const storedSourceOptions = localStorage.getItem('sourceOptions');
+        if (!storedServiceOptions) {
+            localStorage.setItem('serviceOptions', JSON.stringify(localServiceOptions));
+        }
+        if (!storedSourceOptions) {
+            localStorage.setItem('sourceOptions', JSON.stringify(localSourceOptions));
+        }
+    })
+
+    useEffect(() => {
+        const storedServiceOptions = localStorage.getItem('serviceOptions');
+        const storedSourceOptions = localStorage.getItem('sourceOptions');
+
+
+
+        if (storedServiceOptions) {
+            try {
+                const parsedServiceOptions = JSON.parse(storedServiceOptions)
+
+                if (Array.isArray(parsedServiceOptions)) {
+                    setServiceOptions(parsedServiceOptions)
+                }
+            } catch {
+                setServiceOptions(localServiceOptions)
+            }
+        }
+        if (storedSourceOptions) {
+            try {
+                const parsedSourceOptions = JSON.parse(storedSourceOptions)
+
+                if (Array.isArray(parsedSourceOptions)) {
+                    setSourceOptions(parsedSourceOptions)
+                }
+            } catch {
+                setSourceOptions(localSourceOptions)
+            }
+        }
+    }, []);
+
+    console.log('errors', errors)
     return (
         <div className="w-fll bg-white shadow rounded-lg border border-neutral-200  px-6 py-4 space-y-4">
             <div className='flex items-start gap-2 sm:gap-3  px-2 py-1'>
@@ -134,7 +193,7 @@ export const BasicInformation = ({
 
                     <div>
                         <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                            Company / Organization
+                            Company / Organization <span className="text-red-500">*</span>
                         </label>
                         <div className="relative">
                             <Building2 size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
@@ -150,43 +209,78 @@ export const BasicInformation = ({
 
                     <div>
                         <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                            Requested Service
+                            Service <span className="text-red-500">*</span>
                         </label>
-                        <div className="relative">
-                            <Tag size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-                            <select
-                                value={formData.service}
-                                onChange={(e) => handleChange('service', e.target.value)}
-                                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white outline-none focus:border-primary transition-colors cursor-pointer"
+                        <div className="relative flex items-center border px-2 rounded-lg">
+                            <Tag
+                                size={14}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 z-10 pointer-events-none"
+                            />
+                            <Select items={serviceOptions}>
+                                <SelectTrigger className={'border-none shadow-none w-full pl-9'}>
+                                    <SelectValue placeholder={'Select a service'} />
+                                </SelectTrigger>
+
+                                <SelectContent>
+                                    <SelectGroup>
+                                        {serviceOptions.map((item) => (
+                                            <SelectItem key={item.value} value={item.value}>
+                                                {item.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+
+                        </div>
+                    </div>
+                    <div>
+                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                            Lead Source <span className="text-red-500">*</span>
+                        </label>
+                        <div className="relative flex items-center border px-2 rounded-lg">
+                            {!selectedSource && <Globe
+                                size={14}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 z-10 pointer-events-none"
+                            />}
+                            <Select
+                                items={sourceOptions}
+                                value={selectedSource}
+                                onValueChange={(value) => {
+                                    // console.log(value)
+                                    setSelectedSource(value ?? '')
+                                }}
                             >
-                                {serviceOptions.map((opt) => (
-                                    <option key={opt} value={opt}>
-                                        {opt}
-                                    </option>
-                                ))}
-                            </select>
+                                <SelectTrigger className={cn(
+                                    'border-none shadow-none w-full',
+                                    !selectedSource && 'pl-9'
+                                )}>
+                                    {selectedSource ? (
+                                        getSourceBadge(
+                                            sourceOptions.find(
+                                                (item) => item.value === selectedSource
+                                            )?.label || ''
+                                        )
+                                    ) : (
+                                        <SelectValue placeholder='Select a source' />
+                                    )}
+                                </SelectTrigger>
+
+                                <SelectContent>
+                                    <SelectGroup>
+                                        {sourceOptions.map((item) => (
+                                            <SelectItem key={item.value} value={item.value}>
+                                                {getSourceBadge(item.label, false)} {item.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+
                         </div>
                     </div>
 
-                    <div>
-                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                            Lead Source
-                        </label>
-                        <div className="relative">
-                            <Globe size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-                            <select
-                                value={formData.source}
-                                onChange={(e) => handleChange('source', e.target.value)}
-                                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white outline-none focus:border-primary transition-colors cursor-pointer"
-                            >
-                                {sourceOptions.map((opt) => (
-                                    <option key={opt} value={opt}>
-                                        {opt}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                    </div>
+
                 </div>
             </div>
 

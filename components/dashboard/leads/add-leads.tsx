@@ -28,6 +28,7 @@ import { DealTab } from './tabs/deal-tab'
 import { LocationTab } from './tabs/location-tab'
 import { SocialTab } from './tabs/social-tab'
 import { NotesTab } from './tabs/notes-tab'
+import { useToast } from '@/provider/toster-provider'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -159,7 +160,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const [isDragging, setIsDragging] = useState(false)
     const [avatarInputMode, setAvatarInputMode] = useState<'upload' | 'preset' | 'url'>('upload')
     const fileInputRef = useRef<HTMLInputElement>(null)
-
+    const { showToast } = useToast();
     const currentTabIndex = tabs.findIndex((t) => t.id === activeTab)
 
     const handleChange = (field: keyof LeadFormInput, value: any) => {
@@ -222,14 +223,17 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
         const newErrors: { name?: string; email?: string } = {}
-
-        if (!formData.name.trim()) {
-            newErrors.name = 'Name is required'
+        console.log(formData.name === '');
+        if (formData.name.trim() === '') {
+            showToast({ title: 'Name is required', subTitle: 'Please provide your name.', duration: 1500, variant: 'error' })
+            return;
         }
         if (!formData.email.trim()) {
-            newErrors.email = 'Email is required'
+            showToast({ title: 'Email is required', subTitle: 'Please provide your email.', duration: 1500, variant: 'error' });
+            return
         } else if (!formData.email.includes('@')) {
-            newErrors.email = 'Please enter a valid email'
+            showToast({ title: 'Please enter a valid email', subTitle: 'Your email are not valid . Please provide a valid email.', duration: 1500, variant: 'error' });
+            return
         }
 
         const newLead: Lead = {
@@ -291,10 +295,8 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
 
             <div className='w-full h-[calc(100vh-105px)] flex gap-2 '>
                 <div className='flex-1 h-full  flex flex-col'>
-                    <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2'>
-
-
-
+                    <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2 flex flex-col gap-4'>
+                        <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
                         <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
                     </div>
 
@@ -311,25 +313,12 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                         </Button>
 
                         <div className="flex items-center gap-2">
-                            {currentTabIndex > 0 && (
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={handlePrevTab}
-                                    className="text-xs gap-1"
-                                >
-                                    <ArrowLeft size={13} />
-                                    Back
-                                </Button>
-                            )}
-
-
 
                             <PrimaryButton
                                 type="submit"
                                 className="text-xs rounded-md font-medium h-9 min-h-9"
                                 childBtnStyleClass="px-4 py-0 rounded-md"
+                                onClick={handleSubmit}
                             >
                                 <Save size={13} />
                                 {isSubmitted ? (

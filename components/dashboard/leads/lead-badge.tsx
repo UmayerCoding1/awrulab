@@ -1,5 +1,11 @@
 import { LeadStatus, LeadPriority } from '@/lib/lead-mock-data'
-import { cn } from '@/lib/utils'
+import { cn } from '@/lib/utils';
+
+
+interface SourceBadgeProps {
+    value: string;
+    isShowValue?: boolean
+}
 
 export function getStatusConfig(status: LeadStatus) {
     const configs: Record<LeadStatus, { label: string; className: string, dotClassName: string }> = {
@@ -115,7 +121,7 @@ export function PriorityBadge({ priority }: { priority: LeadPriority }) {
     )
 }
 
-export const getSourceBadge = (value: string) => {
+export const getSourceBadge = (value: string, isShowValue = true) => {
     const source = value.toLowerCase();
     return <div className='flex items-center gap-2'>
         <img src={
@@ -125,10 +131,11 @@ export const getSourceBadge = (value: string) => {
                         : source === 'website' ? '/assets/icons/azure-app-services.svg'
                             : source === 'google map' ? '/assets/icons/google-maps.svg'
                                 : source === 'facebook' ? '/assets/icons/facebook.svg'
-                                    : '/assets/icons/azure-language.svg'
+                                    : source === 'x' ? '/assets/icons/x.svg'
+                                        : '/assets/icons/azure-language.svg'
         } alt={source}
             className='w-5 h-5'
         />
-        <span className='text-[9px] font-medium'>{value}</span>
+        {isShowValue && <span className='text-[9px] font-medium'>{value}</span>}
     </div>
 }
