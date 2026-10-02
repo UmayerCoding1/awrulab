@@ -136,7 +136,7 @@ export function LeadsHeader({ onAddLead, favoriteLeads, showModalFn }: LeadsHead
                             className={index !== 0 ? '-ml-2.5' : ''}
                         >
                             <Image
-                                src={lead.avatar}
+                                src={lead.avatar || ''}
                                 alt={`Avatar ${index + 1}`}
                                 width={100}
                                 height={100}

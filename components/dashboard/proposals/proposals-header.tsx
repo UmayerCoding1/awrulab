@@ -117,7 +117,7 @@ export function ProposalsHeader({ favoriteLeads, showModalFn }: ProposalsHeaderP
                     {favoriteLeads.slice(0, 5).map((lead: Lead, index) => (
                         <div key={lead.id} className={index !== 0 ? '-ml-2.5' : ''}>
                             <Image
-                                src={lead.avatar}
+                                src={lead?.avatar || ''}
                                 alt={`Avatar ${index + 1}`}
                                 width={100}
                                 height={100}

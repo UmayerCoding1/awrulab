@@ -92,7 +92,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <div className="flex items-center gap-1">
                                         <Image
-                                            src={lead.avatar}
+                                            src={lead.avatar || ''}
                                             alt={lead.name}
                                             width={100}
                                             height={100}
@@ -140,7 +140,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 </td>
                                 <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
                                     <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                                        {formatDate(lead.createdAt)}
+                                        {formatDate(lead?.createdAt || '')}
                                     </span>
                                 </td>
                                 <td className="hidden md:table-cell px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">

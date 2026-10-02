@@ -7,14 +7,15 @@ import { LeadsTable } from '@/components/dashboard/leads/leads-table'
 import { LeadDetails } from '@/components/dashboard/leads/lead-details'
 import { LeadsFiltersAndActions } from '@/components/dashboard/leads/lead-filters-and-action'
 import { LeadsPagination } from '@/components/dashboard/leads/leads-pagination'
-import { AddLeads } from '@/components/dashboard/leads/add-leads'
+import { useRouter } from 'next/navigation'
+
 
 export default function LeadsPage() {
     const [leads, setLeads] = useState<Lead[]>(leadMockData)
     const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(15);
-    const [isShowAddLeadsForm, setIsShowLeadsForm] = useState<boolean>(false);
+    const router = useRouter();
 
     const totalItems = leads.length
     const totalPages = Math.ceil(totalItems / pageSize) || 1
@@ -29,7 +30,7 @@ export default function LeadsPage() {
     }, [leads]);
 
     const toggleShowAddLeadsModal = () => {
-        setIsShowLeadsForm(!isShowAddLeadsForm);
+        router.push('/dashboard/leads/add')
     }
 
     const handleAddLead = (newLead: Lead) => {
@@ -58,11 +59,9 @@ export default function LeadsPage() {
                 />
             </div>
 
-            <LeadDetails lead={selectedLead} onClose={() => setSelectedLead(null)} />
+            <LeadDetails />
 
-            <Activity mode={isShowAddLeadsForm ? 'visible' : 'hidden'}>
-                <AddLeads showModalFn={toggleShowAddLeadsModal} onAddLead={handleAddLead} />
-            </Activity>
+
         </div>
     )
 }

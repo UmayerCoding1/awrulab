@@ -13,12 +13,17 @@ import {
     MapPin,
     Share2,
     MessageSquare,
+    RefreshCcw,
+    Save,
+    Mail,
+    Phone,
+    Building2,
 } from 'lucide-react'
 import { Lead, LeadCurrency, LeadPriority, LeadStatus } from '@/lib/lead-mock-data'
 import { Button } from '@/components/ui/button'
 import { PrimaryButton } from '@/components/primary-button'
 import { cn } from '@/lib/utils'
-import { ContactTab } from './tabs/contact-tab'
+import { BasicInformation } from './basic-information'
 import { DealTab } from './tabs/deal-tab'
 import { LocationTab } from './tabs/location-tab'
 import { SocialTab } from './tabs/social-tab'
@@ -39,7 +44,7 @@ export interface LeadFormInput {
     city?: string;
     zipcode?: number | string;
     timezone?: string;
-    company?: string;
+    company: string;
     source?: string;
     service?: string;
     status?: LeadStatus;
@@ -61,7 +66,7 @@ export interface LeadFormInput {
     nextFollowUpAt?: string | null;
 }
 
-type TabType = 'contact' | 'deal' | 'location' | 'social' | 'notes'
+type TabType = 'Besic Info' | 'deal' | 'location' | 'social' | 'notes'
 
 interface TabItem {
     id: TabType;
@@ -72,7 +77,7 @@ interface TabItem {
 
 const tabs: TabItem[] = [
     {
-        id: 'contact',
+        id: 'Besic Info',
         label: 'Contact & Profile',
         description: 'Name, email, phone & avatar',
         icon: User,
@@ -148,7 +153,7 @@ const initialFormData: LeadFormInput = {
 
 export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const [formData, setFormData] = useState<LeadFormInput>(initialFormData)
-    const [activeTab, setActiveTab] = useState<TabType>('contact')
+    const [activeTab, setActiveTab] = useState<TabType>('Besic Info')
     const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
     const [isSubmitted, setIsSubmitted] = useState(false)
     const [isDragging, setIsDragging] = useState(false)
@@ -269,223 +274,81 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-hidden bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div
-                className="fixed inset-0"
-                onClick={() => showModalFn?.()}
-            />
+        <div className='space-y-4 '>
 
-            <div className="relative w-full max-w-4xl h-[620px] max-h-[92vh] bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden flex flex-col z-10 animate-in zoom-in-95 duration-200">
-                <div className="px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between bg-white dark:bg-neutral-900 shrink-0">
-                    <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary">
-                            <Sparkles size={16} />
-                        </div>
-                        <div>
-                            <h2 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white leading-tight">
-                                Create New Lead
-                            </h2>
-                            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                                Register lead details and requirements into your CRM pipeline
-                            </p>
-                        </div>
-                    </div>
 
-                    <div className="flex items-center gap-2">
-                        <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400">
-                            Step {currentTabIndex + 1} of {tabs.length}
-                        </span>
-                        <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            onClick={() => showModalFn?.()}
-                            className="rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-                        >
-                            <X size={16} />
-                        </Button>
-                    </div>
-                </div>
-
-                <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-                    <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-950/40 p-3 flex flex-col justify-between shrink-0 overflow-y-auto">
-                        <nav className="flex md:flex-col gap-1 overflow-x-auto md:overflow-x-visible pb-1 md:pb-0 scrollbar-none">
-                            {tabs.map((tab, idx) => {
-                                const IconComponent = tab.icon
-                                const isActive = activeTab === tab.id
-                                const isPast = idx < currentTabIndex
-
-                                return (
-                                    <button
-                                        key={tab.id}
-                                        type="button"
-                                        onClick={() => setActiveTab(tab.id)}
-                                        className={cn(
-                                            'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition-all shrink-0 md:shrink select-none',
-                                            isActive
-                                                ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs border border-neutral-200 dark:border-neutral-700'
-                                                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
-                                        )}
-                                    >
-                                        <div
-                                            className={cn(
-                                                'w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors',
-                                                isActive
-                                                    ? 'bg-primary text-white shadow-xs'
-                                                    : isPast
-                                                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                                        : 'bg-neutral-200/70 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400'
-                                            )}
-                                        >
-                                            {isPast ? <Check size={13} strokeWidth={2.5} /> : <IconComponent size={13} />}
-                                        </div>
-
-                                        <div className="min-w-0 flex-1 hidden md:block">
-                                            <p className="text-xs font-semibold truncate leading-tight">
-                                                {tab.label}
-                                            </p>
-                                            <p className="text-[10px] text-neutral-400 dark:text-neutral-500 truncate leading-normal">
-                                                {tab.description}
-                                            </p>
-                                        </div>
-
-                                        {isActive && (
-                                            <ChevronRight size={13} className="text-neutral-400 hidden md:block shrink-0" />
-                                        )}
-                                    </button>
-                                )
-                            })}
-                        </nav>
-
-                        <div className="hidden md:block mt-3 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 shadow-xs">
-                            <div className="flex items-center gap-2 mb-2">
-                                <div className="w-8 h-8 rounded-full overflow-hidden border border-neutral-200 dark:border-neutral-700 shrink-0 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
-                                    {formData.avatar ? (
-                                        <img src={formData.avatar} alt="Preview" className="w-full h-full object-cover" />
-                                    ) : (
-                                        <User size={16} className="text-neutral-400" />
-                                    )}
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                    <p className="text-xs font-semibold text-neutral-900 dark:text-white truncate">
-                                        {formData.name || 'New Prospect'}
-                                    </p>
-                                    <p className="text-[10px] text-neutral-500 dark:text-neutral-400 truncate">
-                                        {formData.company || 'Company name'}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="flex items-center justify-between text-[10px] pt-1.5 border-t border-neutral-100 dark:border-neutral-800">
-                                <span className="text-neutral-500">Stage: <strong className="text-neutral-800 dark:text-neutral-200">{formData.status}</strong></span>
-                                <span className="text-neutral-500">Budget: <strong className="text-neutral-800 dark:text-neutral-200">{formData.budget ? `${formData.budget} ${formData.currency}` : '—'}</strong></span>
-                            </div>
-                        </div>
-                    </aside>
-
-                    <form onSubmit={handleSubmit} className="flex-1 min-w-0 flex flex-col justify-between overflow-hidden">
-                        <div className="flex-1 min-h-0 overflow-y-auto p-5 md:p-6 space-y-4">
-                            {activeTab === 'contact' && (
-                                <ContactTab
-                                    formData={formData}
-                                    errors={errors}
-                                    avatarInputMode={avatarInputMode}
-                                    setAvatarInputMode={setAvatarInputMode}
-                                    isDragging={isDragging}
-                                    fileInputRef={fileInputRef}
-                                    handleChange={handleChange}
-                                    handleFileInputChange={handleFileInputChange}
-                                    handleDragOver={handleDragOver}
-                                    handleDragLeave={handleDragLeave}
-                                    handleDrop={handleDrop}
-                                    defaultAvatarPresets={defaultAvatarPresets}
-                                />
-                            )}
-
-                            {activeTab === 'deal' && (
-                                <DealTab
-                                    formData={formData}
-                                    handleChange={handleChange}
-                                />
-                            )}
-
-                            {activeTab === 'location' && (
-                                <LocationTab
-                                    formData={formData}
-                                    handleChange={handleChange}
-                                />
-                            )}
-
-                            {activeTab === 'social' && (
-                                <SocialTab
-                                    formData={formData}
-                                    handleChange={handleChange}
-                                />
-                            )}
-
-                            {activeTab === 'notes' && (
-                                <NotesTab
-                                    formData={formData}
-                                    handleChange={handleChange}
-                                />
-                            )}
-                        </div>
-
-                        <div className="px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 shrink-0">
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={resetForm}
-                                className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-                            >
-                                Reset Form
-                            </Button>
-
-                            <div className="flex items-center gap-2">
-                                {currentTabIndex > 0 && (
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={handlePrevTab}
-                                        className="text-xs gap-1"
-                                    >
-                                        <ArrowLeft size={13} />
-                                        Back
-                                    </Button>
-                                )}
-
-                                {currentTabIndex < tabs.length - 1 ? (
-                                    <Button
-                                        type="button"
-                                        variant="secondary"
-                                        size="sm"
-                                        onClick={handleNextTab}
-                                        className="text-xs gap-1"
-                                    >
-                                        Next
-                                        <ArrowRight size={13} />
-                                    </Button>
-                                ) : null}
-
-                                <PrimaryButton
-                                    type="submit"
-                                    className="text-xs rounded-lg font-medium h-9 min-h-9"
-                                    childBtnStyleClass="px-4 py-0"
-                                >
-                                    {isSubmitted ? (
-                                        <>
-                                            <Check size={14} strokeWidth={2.5} />
-                                            <span>Saved!</span>
-                                        </>
-                                    ) : (
-                                        <span>Create Lead</span>
-                                    )}
-                                </PrimaryButton>
-                            </div>
-                        </div>
-                    </form>
+            <div className='flex items-start gap-2 sm:gap-3 border-b px-2 py-1'>
+                <ArrowLeft
+                    onClick={() => window.history.back()}
+                    className='w-5 h-5 text-neutral-400 dark:text-neutral-500 cursor-pointer hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors shrink-0 mt-1' />
+                <div>
+                    <h2 className='text-sm sm:text-lg font-bold text-neutral-900 dark:text-white truncate'>
+                        Add New Lead
+                    </h2>
+                    <p className='text-sm  font-medium text-neutral-500'>Fill in details below to add new lead to your CRM</p>
                 </div>
             </div>
+
+            <div className='w-full h-[calc(100vh-105px)] flex gap-2 '>
+                <div className='flex-1 h-full  flex flex-col'>
+                    <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2'>
+
+
+
+                        <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
+                    </div>
+
+                    <div className='px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 shrink-0 w-full h-16'>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={resetForm}
+                            className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                        >
+                            <RefreshCcw />
+                            Reset Form
+                        </Button>
+
+                        <div className="flex items-center gap-2">
+                            {currentTabIndex > 0 && (
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={handlePrevTab}
+                                    className="text-xs gap-1"
+                                >
+                                    <ArrowLeft size={13} />
+                                    Back
+                                </Button>
+                            )}
+
+
+
+                            <PrimaryButton
+                                type="submit"
+                                className="text-xs rounded-md font-medium h-9 min-h-9"
+                                childBtnStyleClass="px-4 py-0 rounded-md"
+                            >
+                                <Save size={13} />
+                                {isSubmitted ? (
+                                    <>
+                                        <Check size={14} strokeWidth={2.5} />
+                                        <span>Saved!</span>
+                                    </>
+                                ) : (
+                                    <span>Save Lead</span>
+                                )}
+                            </PrimaryButton>
+                        </div>
+                    </div>
+                </div>
+                <div className="w-100 h-full bg-red-50 shrink-0 px-2 py-2">s</div>
+            </div>
+
+
+
         </div>
     )
 }
