@@ -31,16 +31,29 @@ export async function GET(req: NextRequest) {
             );
         }
         const data = await response.json();
-        console.log(data.data.redirectUrl)
 
-        if (!data.data.redirectUrl) {
+        const accessToken = data.data.accessToken;
+        const redirectUrl = data.data.redirectUrl;
+
+        if (!accessToken || !redirectUrl) {
             return NextResponse.redirect(
                 new URL("/login", req.url)
             );
         }
 
+        const nextResponse = NextResponse.redirect(
+            new URL(redirectUrl, req.url)
+        );
 
-        return NextResponse.redirect(data.data.redirectUrl);
+        nextResponse.cookies.set("accessToken", accessToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 60 * 10,
+            path: "/",
+        });
+
+        return nextResponse;
     } catch (error) {
         console.log(error);
         return NextResponse.redirect(
