@@ -1,141 +1,75 @@
 # AwruLab
 
-AwruLab is a modern digital agency and workspace platform built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **TypeScript**. It features a high-conversion marketing showcase and a multi-workspace administrative dashboard system.
+AwruLab is an all-in-one digital agency and workspace platform designed to streamline client acquisition, delivery operations, and business management. It combines a high-impact marketing front with a modular, multi-workspace administrative dashboard.
 
 ---
 
-## Highlights & Features
+## Key Features
 
-### 🌟 Marketing Platform
-- **Hero & Value Proposition**: Engaging typography, call-to-actions, and interactive components.
-- **Partner Showcase**: Infinite marquee featuring trusted brands and partner companies.
-- **Service & Project Portfolios**: Interactive project showcases and feature cards highlighting capabilities.
-- **Testimonials & Inside Look**: Client feedback carousels and detailed feature breakdowns.
-- **Theme Support**: Seamless light and dark mode toggling powered by `next-themes`.
+### 🌟 Marketing & Client Showcase
+- **Hero & Value Proposition**: Dynamic interactive presentation with intuitive calls to action.
+- **Partner & Brand Marquee**: Continuous showcase of trusted client brands and partners.
+- **Services & Offerings**: Comprehensive breakdown of agency capabilities and service tiers.
+- **Project Portfolios**: Interactive project showcases highlighting case studies and deliverables.
+- **Client Testimonials**: Verified feedback and reviews from partners and clients.
+- **"What's Inside" Breakdown**: Deep dive into core features, architecture highlights, and value propositions.
+- **Theme Experience**: Seamless light and dark mode toggling.
 
-### ⚡ Dashboard & Workspace System
-- **Multi-Workspace Switcher**: Persistent workspace state management (`awrulab` and `careeros`) powered by Zustand.
-- **Categorized Sidebar Navigation**: Collapsible desktop sidebar and mobile drawer navigation with structured groups:
-  - **Main**: Workspace overview & analytics
-  - **Sales**: Leads pipeline, proposals, clients, services
-  - **Delivery**: Projects, tasks, automations, AI agents, file manager, support
-  - **Store**: User directory, design templates, orders
-  - **Finance**: Invoices, payments, subscription management
-  - **System**: Messages, analytics, settings
-- **Leads Management (`/dashboard/leads`)**:
-  - Metric counters and conversion statistics
-  - Real-time search and multi-criteria filtering (status, source, value)
-  - Interactive table view with custom status badges
-  - Detailed slide-over drawer for lead profiles and activity history
-
----
-
-## Tech Stack
-
-| Layer | Technology | Details |
-|---|---|---|
-| **Framework** | [Next.js](https://nextjs.org) 16.3.1 | App Router, Server & Client Components |
-| **Library** | [React](https://react.dev) 19.2.8 | Latest React features and concurrency |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com) v4 | Fast, zero-config styling engine |
-| **State Management** | [Zustand](https://zustand-demo.pmnd.rs) 5 | Lightweight persistent workspace storage |
-| **Animation** | [Motion](https://motion.dev) 13 | Fluid micro-interactions and transitions |
-| **UI Primitives** | Base UI & Radix | Accessible primitive components |
-| **Icons** | [Lucide React](https://lucide.dev) | Crisp, scalable iconography |
-| **Theme** | [next-themes](https://github.com/pacocoursey/next-themes) | Theme provider with dark mode support |
-| **Language** | [TypeScript](https://www.typescriptlang.org) 5 | End-to-end type safety |
-| **Package Manager** | [pnpm](https://pnpm.io) 10.33.0 | Fast, disk space efficient package manager |
-
----
-
-## Project Structure
-
-```
-awrulab/
-├── app/
-│   ├── (dashboard)/             # Authenticated dashboard route group
-│   │   ├── dashboard/           # Overview, leads, and workspace views
-│   │   └── layout.tsx           # Dashboard shell with responsive sidebar & navbar
-│   ├── favicon.ico              # Application favicon
-│   ├── globals.css              # Global styles and Tailwind v4 theme configuration
-│   ├── layout.tsx               # Root application layout and providers
-│   └── page.tsx                 # Public marketing homepage
-├── components/
-│   ├── card/                    # Custom presentation cards
-│   ├── dashboard/               # Dashboard widgets, navbar, sidebar, and lead tables
-│   ├── icons/                   # Custom SVG icons and brand assets
-│   ├── ui/                      # Base reusable interface components
-│   ├── hero.tsx                 # Homepage hero section
-│   ├── navbar.tsx               # Global public navigation bar
-│   ├── project.tsx              # Project showcase section
-│   ├── service.tsx              # Services list section
-│   ├── Testimonials.tsx         # Customer reviews and testimonials
-│   ├── theme-toggle.tsx         # Dark/light theme switcher button
-│   └── trusted-company.tsx      # Infinite scrolling company logos
-├── lib/
-│   ├── lead-mock-data.ts        # Mock dataset for leads CRM
-│   ├── mock-data.ts             # Workspace dataset
-│   ├── route-data.ts            # Route definitions and dashboard navigation mapping
-│   ├── technologies.tsx         # Technology badge definitions
-│   └── utils.ts                 # Shared utility functions (e.g. cn)
-├── provider/
-│   └── theme-provider.tsx       # NextThemes provider wrapper
-├── public/                      # Static assets and media files
-├── store/
-│   └── Workspace.store.ts       # Zustand store with persistent workspace selection
-├── next.config.ts               # Next.js build configuration
-├── package.json                 # Project dependencies and script runner
-├── postcss.config.mjs           # PostCSS Tailwind plugin config
-└── tsconfig.json                # TypeScript compiler configuration
-```
-
----
-
-## Prerequisites
-
-- **Node.js**: `v18.18.0` or higher (Node 20+ recommended)
-- **pnpm**: `v10.33.0` (install via `npm install -g pnpm@10.33.0` or corepack)
+### ⚡ Dashboard & Workspace Management
+- **Multi-Workspace Switcher**: Instant switching and state synchronization between multiple organizational workspaces.
+- **Categorized Navigation**: Modular navigation covering core business pillars:
+  - **Main**: Real-time overview metrics and central dashboard hub.
+  - **Sales**: Pipeline tracking, leads CRM, proposals, clients directory, and service catalogs.
+  - **Delivery**: Project tracking, task lists, workflow automations, AI agent interfaces, file management, and support desk.
+  - **Store**: User management, design template catalogs, and order management.
+  - **Finance**: Invoices, payment processing, and recurring subscription tracking.
+  - **System**: Direct messaging, business analytics, and workspace settings.
+- **Leads & Pipeline CRM**:
+  - Key performance indicators and conversion metrics.
+  - Real-time search and multi-parameter filtering (status, source, estimated deal value).
+  - Data table with custom status tags and quick actions.
+  - Comprehensive slide-over profile drawer for detailed lead management and activity logging.
+- **Proposals & Projects Hub**: Centralized view for managing client bids, scopes of work, and ongoing delivery status.
 
 ---
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/your-username/awrulab.git
 cd awrulab
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 ```bash
 pnpm install
 ```
 
-### 3. Run development server
+### 3. Run the Development Server
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. The app supports hot module reloading during development.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
 ---
 
-## Available Scripts
+## Available Commands
 
-| Script | Command | Purpose |
-|---|---|---|
-| `dev` | `pnpm dev` | Starts local development server on port 3000 |
-| `build` | `pnpm build` | Compiles optimized production bundle |
-| `start` | `pnpm start` | Runs the production build locally |
-| `lint` | `pnpm lint` | Runs ESLint checks across the codebase |
+| Command | Description |
+|---|---|
+| `pnpm dev` | Starts the local development server |
+| `pnpm build` | Compiles and optimizes for production |
+| `pnpm start` | Runs the production build locally |
+| `pnpm lint` | Runs code quality and lint checks |
 
 ---
 
 ## Deployment
 
-The application is optimized for deployment on the [Vercel Platform](https://vercel.com).
+The application is configured for deployment on modern cloud hosting providers such as Vercel.
 
-1. Push your changes to your Git repository (GitHub / GitLab / Bitbucket).
-2. Import the project into Vercel.
-3. Vercel automatically detects Next.js, configures caching, and handles the deployment.
-
-For custom servers or Docker environments, run `pnpm build` and launch with `pnpm start` or export via standalone Next.js server configuration.
+1. Push your changes to your Git repository.
+2. Link the repository to your hosting platform.
+3. Configure environment variables if necessary and trigger deployment.
