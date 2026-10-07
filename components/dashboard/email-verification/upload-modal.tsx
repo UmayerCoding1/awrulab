@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { PrimaryButton } from '@/components/primary-button'
 import { cn } from '@/lib/utils'
 import { useToast } from '@/provider/toster-provider'
+import Image from 'next/image'
 
 interface UploadModalProps {
     isOpen: boolean
@@ -199,163 +200,57 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
     if (!isOpen) return null
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed  inset-0 z-50 flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" onClick={onClose} />
             <div
                 ref={modalRef}
-                className="relative w-full max-w-lg bg-white dark:bg-neutral-900 rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden max-h-[85vh]"
+                className="relative w-full max-w-lg bg-white dark:bg-neutral-900 rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden max-h-[85vh] p-10"
             >
-                <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
-                    <div>
-                        <h2 className="text-sm font-bold text-neutral-900 dark:text-white">Upload Emails to Google Sheets</h2>
-                        <p className="text-xs text-neutral-500 mt-0.5">Upload a CSV file with email data</p>
+                <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    className="space-y-6"
+                >
+                    <div className="flex items-center justify-center py-10">
+                        {/* <Image
+                            src="/assets/icons/Layered_Excel_File_Icon.png"
+                            alt="Layered Excel File Icon"
+                            width={500}
+                            height={500}
+                            className="w-60 h-60"
+                        /> */}
                     </div>
-                    <button
-                        onClick={onClose}
-                        className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                    >
-                        <X size={16} />
-                    </button>
-                </div>
 
-                <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide p-5">
-                    {!file ? (
-                        <div
-                            onDragOver={handleDragOver}
-                            onDragLeave={handleDragLeave}
-                            onDrop={handleDrop}
-                            onClick={() => fileInputRef.current?.click()}
-                            className={cn(
-                                'border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all',
-                                isDragging
-                                    ? 'border-primary bg-primary/5'
-                                    : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600'
-                            )}
-                        >
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept=".csv,.xlsx,.xls"
-                                onChange={handleFileInputChange}
-                                className="hidden"
-                            />
-                            <div className="flex flex-col items-center gap-3">
-                                <div className="p-3 rounded-full bg-neutral-100 dark:bg-neutral-800">
-                                    <Upload size={24} className="text-neutral-500 dark:text-neutral-400" />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-neutral-900 dark:text-white">
-                                        Drop your CSV file here or click to browse
-                                    </p>
-                                    <p className="text-xs text-neutral-500 mt-1">Supports CSV, XLSX, XLS</p>
-                                </div>
-                            </div>
+                    <div className="flex items-center gap-4 justify-center flex-col">
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept=".csv,.xlsx,.xls"
+                            onChange={handleFileInputChange}
+                            className="hidden"
+                        />
+
+                        <h2 className="text-2xl font-semibold">
+                            Upload Files
+                        </h2>
+
+                        <div className="text-center">
+                            <p className="max-w-xl mx-auto">
+                                Drag and drop your file here, or{" "}
+                                <span
+                                    onClick={() => fileInputRef.current?.click()}
+                                    className="text-primary font-medium cursor-pointer hover:underline"
+                                >
+                                    click to select.
+                                </span>{" "}
+                                Support formats: .xlsx, .xls, .csv
+                            </p>
                         </div>
-                    ) : (
-                        <div className="space-y-4">
-                            <div className="flex items-start gap-3 p-3 rounded-lg bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-700">
-                                <div className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-800 shrink-0">
-                                    <FileSpreadsheet size={20} className="text-neutral-600 dark:text-neutral-400" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-medium text-neutral-900 dark:text-white truncate">{file.name}</p>
-                                    <p className="text-xs text-neutral-500 mt-0.5">
-                                        {formatFileSize(file.size)} · {file.rows.length - 1} email{file.rows.length - 1 !== 1 ? 's' : ''}
-                                    </p>
-                                </div>
-                                {!isUploading && (
-                                    <button
-                                        onClick={() => setFile(null)}
-                                        className="p-1.5 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors shrink-0"
-                                    >
-                                        <X size={14} />
-                                    </button>
-                                )}
-                            </div>
-
-                            <div className="space-y-2">
-                                <div className="flex items-center justify-between">
-                                    <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">Preview</p>
-                                    <button
-                                        onClick={() => setExpanded(!expanded)}
-                                        className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 transition-colors"
-                                    >
-                                        {expanded ? 'Collapse' : 'Expand'}
-                                        <ChevronDown size={12} className={cn('transition-transform', expanded && 'rotate-180')} />
-                                    </button>
-                                </div>
-                                <div className={cn('rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden', !expanded && 'max-h-32 overflow-hidden')}>
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full text-xs">
-                                            <thead>
-                                                <tr className="bg-neutral-50 dark:bg-neutral-800/50">
-                                                    {file.rows[0].map((header, i) => (
-                                                        <th key={i} className="px-3 py-2 text-left font-medium text-neutral-600 dark:text-neutral-400 whitespace-nowrap">
-                                                            {header}
-                                                        </th>
-                                                    ))}
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {file.rows.slice(1, 6).map((row, i) => (
-                                                    <tr key={i} className="border-t border-neutral-100 dark:border-neutral-800">
-                                                        {row.map((cell, j) => (
-                                                            <td key={j} className="px-3 py-2 text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
-                                                                {cell}
-                                                            </td>
-                                                        ))}
-                                                    </tr>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    {file.rows.length > 6 && (
-                                        <div className="px-3 py-2 text-center text-xs text-neutral-500 border-t border-neutral-100 dark:border-neutral-800">
-                                            Showing 5 of {file.rows.length - 1} rows
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-
-                            {isUploading && (
-                                <div className="space-y-2">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-xs text-neutral-500">Uploading...</span>
-                                        <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">{uploadProgress}%</span>
-                                    </div>
-                                    <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
-                                        <div
-                                            className="h-full rounded-full bg-primary transition-all duration-300"
-                                            style={{ width: `${uploadProgress}%` }}
-                                        />
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
+                    </div>
                 </div>
 
-                <div className="shrink-0 px-5 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={onClose}
-                        disabled={isUploading}
-                        className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-                    >
-                        Cancel
-                    </Button>
-                    {file && !isUploading && (
-                        <PrimaryButton
-                            onClick={handleUpload}
-                            className="text-xs rounded-md font-medium h-9 min-h-9"
-                            childBtnStyleClass="px-4 py-0 rounded-md"
-                        >
-                            <Upload size={13} />
-                            Upload to Google Sheets
-                        </PrimaryButton>
-                    )}
-                </div>
+
             </div>
         </div>
     )

@@ -10,9 +10,9 @@ export default function DashboardLayout({
 }) {
     return (
         <DashboardProvider>
-            <div className="flex min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
+            <div className="flex min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body">
                 <Sidebar />
-                <div className="flex-1 min-w-0 flex flex-col">
+                <div className="flex-1 min-w-0 flex flex-col ">
                     <DashboardNavbar />
                     <main className="flex-1 min-w-0 flex flex-col">
                         {children}
