@@ -21,7 +21,10 @@ import * as XLSX from 'xlsx'
 const MotionImage = motion(Image)
 interface UploadModalProps {
     isOpen: boolean
-    onClose: () => void
+    onClose: () => void,
+    setSheetFiledsNames: React.Dispatch<SetStateAction<string[]>>;
+    setSheetData: React.Dispatch<SetStateAction<string[]>>;
+    handleSheetUpload: () => void;
 }
 
 interface UploadedFile {
@@ -34,13 +37,12 @@ const SAMPLE_CSV = `name,email,company,status
 John Doe,john@example.com,Awru,Pending
 Jane Smith,jane@example.com,TechCorp,Verified`
 
-export function UploadModal({ isOpen, onClose }: UploadModalProps) {
+export function UploadModal({ isOpen, onClose, setSheetFiledsNames, setSheetData, handleSheetUpload }: UploadModalProps) {
     const [file, setFile] = useState<UploadedFile | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null);
     const modalRef = useRef<HTMLDivElement>(null);
     const { showToast } = useToast();
-    const [sheetFiledsName, setSheetFiledsNames] = useState([]);
-    const [sheetData, setSheetData] = useState([]);
+
 
 
     const [isSheetUpload, setIsSheetUpload] = useState<boolean>(false);
@@ -125,10 +127,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     }
 
-    const handleSheetUpload = async () => {
-        console.log('sheet filed names:', sheetFiledsName);
-        console.log('sheet data:', sheetData);
-    }
+
 
 
 

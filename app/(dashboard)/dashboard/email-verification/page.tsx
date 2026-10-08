@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button'
 import { PrimaryButton } from '@/components/primary-button'
 import { cn } from '@/lib/utils'
 import { UploadModal } from '@/components/dashboard/email-verification/upload-modal'
+import { useToast } from '@/provider/toster-provider'
+import axios from 'axios'
 
 interface EmailEntry {
     id: string
@@ -48,7 +50,11 @@ const statusConfig = {
 export default function EmailVerificationPage() {
     const [emails] = useState<EmailEntry[]>(mockEmails)
     const [searchQuery, setSearchQuery] = useState('')
-    const [isUploadModalOpen, setIsUploadModalOpen] = useState(false)
+    const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+    const [sheetFiledsName, setSheetFiledsNames] = useState<string[]>([]);
+    const [sheetData, setSheetData] = useState<string[]>([]);
+    const [leadStatus, setLeadStatus] = useState<string | null>(null);
+    const { showToast } = useToast();
 
     const filteredEmails = emails.filter(
         (email) =>
@@ -62,6 +68,29 @@ export default function EmailVerificationPage() {
         verified: emails.filter((e) => e.status === 'Verified').length,
         pending: emails.filter((e) => e.status === 'Pending').length,
         failed: emails.filter((e) => e.status === 'Failed').length,
+    }
+
+    const handleSheetUpload = async () => {
+        try {
+            const emailIndex = sheetFiledsName.findIndex(
+                (field) => field.trim().toLowerCase() === 'email'
+            );
+            if (emailIndex < 0) {
+                return showToast({
+                    title: 'In this sheet email filed are not found.',
+                    subTitle: 'Please check your sheet and reupload',
+                    duration: 2000,
+                    variant: 'error'
+                })
+            }
+            const emails = sheetData.map((row) => row[emailIndex]);
+            console.log(process.env.NEXT_PUBLIC_BACKEND_URL)
+            const { data } = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/email/check-valid`, { emails }, { withCredentials: true });
+            console.log(data);
+        } catch (error) {
+            console.log(error)
+        }
+
     }
 
     return (
@@ -98,89 +127,27 @@ export default function EmailVerificationPage() {
                 </div>
             </div>
 
-            <div className="shrink-0 px-6 py-3 bg-neutral-50 dark:bg-neutral-900/50">
-                <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                        <div className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                            <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">Total:</span>
-                            <span className="text-xs font-bold text-neutral-900 dark:text-white">{stats.total}</span>
-                        </div>
-                        <div className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                            <span className="text-xs font-medium text-green-700 dark:text-green-400">Verified:</span>
-                            <span className="text-xs font-bold text-green-900 dark:text-green-300">{stats.verified}</span>
-                        </div>
-                        <div className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                            <span className="text-xs font-medium text-yellow-700 dark:text-yellow-400">Pending:</span>
-                            <span className="text-xs font-bold text-yellow-900 dark:text-yellow-300">{stats.pending}</span>
-                        </div>
-                        <div className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                            <span className="text-xs font-medium text-red-700 dark:text-red-400">Failed:</span>
-                            <span className="text-xs font-bold text-red-900 dark:text-red-300">{stats.failed}</span>
-                        </div>
-                    </div>
-                    <div className="relative">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-                        <input
-                            type="text"
-                            placeholder="Search emails..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="pl-9 pr-4 py-1.5 text-xs rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all w-64"
-                        />
-                    </div>
-                </div>
-            </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-6 py-4">
                 <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
                     <table className="w-full text-xs">
                         <thead>
                             <tr className="bg-neutral-50 dark:bg-neutral-800/50 border-b border-neutral-200 dark:border-neutral-700">
-                                <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Name</th>
-                                <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Email</th>
-                                <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Company</th>
                                 <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Status</th>
-                                <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Date</th>
-                                <th className="px-4 py-3 text-right font-semibold text-neutral-600 dark:text-neutral-400">Actions</th>
+                                {sheetFiledsName.map((name, inx) => <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">{name}</th>)}
+
                             </tr>
                         </thead>
                         <tbody>
-                            {filteredEmails.map((email) => {
-                                const config = statusConfig[email.status]
-                                const StatusIcon = config.icon
-                                return (
-                                    <tr
-                                        key={email.id}
-                                        className="border-b border-neutral-100 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/30 transition-colors"
-                                    >
-                                        <td className="px-4 py-3">
-                                            <span className="font-medium text-neutral-900 dark:text-white">{email.name}</span>
+                            {sheetData.map((data: any, inx) => {
+                                return <tr key={inx}>
+                                    <td className="px-3 py-2">{leadStatus === null ? 'Process' : leadStatus}</td>
+                                    {data.map((value: any, index: number) => (
+                                        <td key={index} className="px-3 py-2">
+                                            {value}
                                         </td>
-                                        <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">{email.email}</td>
-                                        <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">{email.company}</td>
-                                        <td className="px-4 py-3">
-                                            <span
-                                                className={cn(
-                                                    'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium border',
-                                                    config.bg,
-                                                    config.text,
-                                                    config.border
-                                                )}
-                                            >
-                                                <StatusIcon size={10} />
-                                                {email.status}
-                                            </span>
-                                        </td>
-                                        <td className="px-4 py-3 text-neutral-500">{email.date}</td>
-                                        <td className="px-4 py-3">
-                                            <div className="flex items-center justify-end">
-                                                <button className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
-                                                    <MoreVertical size={14} />
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                )
+                                    ))}
+                                </tr>
                             })}
                         </tbody>
                     </table>
@@ -196,6 +163,9 @@ export default function EmailVerificationPage() {
             <UploadModal
                 isOpen={isUploadModalOpen}
                 onClose={() => setIsUploadModalOpen(false)}
+                setSheetFiledsNames={setSheetFiledsNames}
+                setSheetData={setSheetData}
+                handleSheetUpload={handleSheetUpload}
             />
         </div>
     )
