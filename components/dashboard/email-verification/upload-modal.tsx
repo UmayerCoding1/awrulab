@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, SetStateAction } from 'react'
 import {
     Upload,
     X,
@@ -15,7 +15,10 @@ import { PrimaryButton } from '@/components/primary-button'
 import { cn } from '@/lib/utils'
 import { useToast } from '@/provider/toster-provider'
 import Image from 'next/image'
+import { motion, useMotionValue, useTransform } from 'motion/react'
+import * as XLSX from 'xlsx'
 
+const MotionImage = motion(Image)
 interface UploadModalProps {
     isOpen: boolean
     onClose: () => void
@@ -33,19 +36,21 @@ Jane Smith,jane@example.com,TechCorp,Verified`
 
 export function UploadModal({ isOpen, onClose }: UploadModalProps) {
     const [file, setFile] = useState<UploadedFile | null>(null)
-    const [isDragging, setIsDragging] = useState(false)
-    const [isUploading, setIsUploading] = useState(false)
-    const [uploadProgress, setUploadProgress] = useState(0)
-    const [expanded, setExpanded] = useState(false)
-    const [columnMap, setColumnMap] = useState({
-        name: 0,
-        email: 1,
-        company: 2,
-        status: 3,
-    })
-    const fileInputRef = useRef<HTMLInputElement>(null)
-    const modalRef = useRef<HTMLDivElement>(null)
-    const { showToast } = useToast()
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const modalRef = useRef<HTMLDivElement>(null);
+    const { showToast } = useToast();
+    const [sheetFiledsName, setSheetFiledsNames] = useState([]);
+    const [sheetData, setSheetData] = useState([]);
+
+
+    const [isSheetUpload, setIsSheetUpload] = useState<boolean>(false);
+    const [isSheetUploadSuccessfull, setIsSheetUploadSuccessfull] = useState(isSheetUpload ? false : true);
+
+
+    const x = useMotionValue(0)
+
+    const motionImageOpacity = useTransform(x, [0, 90], [1, 0])
+    const cardImageOpacity = useTransform(x, [0, 120], [0, 1])
 
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -66,136 +71,66 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
     useEffect(() => {
         if (!isOpen) {
             setFile(null)
-            setUploadProgress(0)
-            setIsUploading(false)
-            setExpanded(false)
+
         }
     }, [isOpen])
 
-    const parseCSV = (text: string): string[][] => {
-        const lines = text.split(/\r?\n/).filter((line) => line.trim() !== '')
-        return lines.map((line) => {
-            const result: string[] = []
-            let current = ''
-            let inQuotes = false
-            for (let i = 0; i < line.length; i++) {
-                const char = line[i]
-                if (char === '"') {
-                    inQuotes = !inQuotes
-                } else if (char === ',' && !inQuotes) {
-                    result.push(current.trim())
-                    current = ''
-                } else {
-                    current += char
-                }
-            }
-            result.push(current.trim())
-            return result
-        })
-    }
-
-    const handleFile = (file: File) => {
+    const handleFile = async (file: File) => {
         if (!file) return
-        const reader = new FileReader()
-        reader.onload = (e) => {
-            const text = e.target?.result as string
-            if (text) {
-                const rows = parseCSV(text)
-                setFile({
-                    name: file.name,
-                    size: file.size,
-                    rows,
-                })
-            }
+        try {
+            const buffer = await file.arrayBuffer()
+            const workbook = XLSX.read(buffer, { type: 'array' })
+            const sheetName = workbook.SheetNames[0]
+            const worksheet = workbook.Sheets[sheetName]
+            const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1, raw: false, defval: '' })
+            const formattedRows: string[][] = rows.map((row) =>
+                Array.isArray(row) ? row.map((cell) => String(cell ?? '')) : []
+            )
+            setFile({
+                name: file.name,
+                size: file.size,
+                rows: formattedRows,
+            })
+        } catch (error) {
+            console.error('Failed to parse file:', error)
         }
-        reader.readAsText(file)
     }
 
-    const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFile = e.target.files?.[0]
         if (selectedFile) {
-            handleFile(selectedFile)
-        }
-    }
+            try {
+                const buffer = await selectedFile.arrayBuffer()
+                const workbook = XLSX.read(buffer, { type: 'array' })
+                const sheetName = workbook.SheetNames[0]
+                const worksheet = workbook.Sheets[sheetName]
+                const sheetData: SetStateAction<never[]> = XLSX.utils.sheet_to_json(worksheet, { header: 1 })
 
-    const handleDragOver = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(true)
-    }
-
-    const handleDragLeave = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(false)
-    }
-
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(false)
-        const droppedFile = e.dataTransfer.files?.[0]
-        if (droppedFile && (droppedFile.name.endsWith('.csv') || droppedFile.name.endsWith('.xlsx') || droppedFile.name.endsWith('.xls'))) {
-            handleFile(droppedFile)
-        } else {
-            showToast({ title: 'Invalid file type', subTitle: 'Please upload a CSV or Excel file.', duration: 3000, variant: 'error' })
-        }
-    }
-
-    const handleUpload = async () => {
-        if (!file) return
-
-        setIsUploading(true)
-        setUploadProgress(0)
-
-        try {
-            const headers = file.rows[0]
-            const dataRows = file.rows.slice(1).filter((row) => row.some((cell) => cell.trim() !== ''))
-
-            const payload = dataRows.map((row) => ({
-                name: row[columnMap.name] || '',
-                email: row[columnMap.email] || '',
-                company: row[columnMap.company] || '',
-                status: row[columnMap.status] || 'Pending',
-            }))
-
-            const totalRows = payload.length
-            let processedRows = 0
-
-            for (const row of payload) {
-                try {
-                    const response = await fetch('/api/email-verification/upload', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(row),
-                    })
-
-                    if (!response.ok) {
-                        throw new Error('Upload failed')
-                    }
-                } catch {
-                    console.error('Failed to upload row:', row)
-                }
-
-                processedRows++
-                setUploadProgress(Math.round((processedRows / totalRows) * 100))
+                setSheetFiledsNames(sheetData[0]);
+                setSheetData(sheetData.slice(1))
+            } catch (error) {
+                console.error('Failed to read sheet data:', error)
             }
-
-            showToast({ title: 'Upload complete', subTitle: `${processedRows} email${processedRows > 1 ? 's' : ''} sent to Google Sheets.`, duration: 3000, variant: 'success' })
-            setFile(null)
-            onClose()
-        } catch {
-            showToast({ title: 'Upload failed', subTitle: 'Please try again.', duration: 3000, variant: 'error' })
-        } finally {
-            setIsUploading(false)
-            setUploadProgress(0)
+            handleFile(selectedFile)
+            setIsSheetUpload(true)
+            setIsSheetUploadSuccessfull(false)
         }
     }
+
+
 
     const formatFileSize = (bytes: number) => {
         if (bytes < 1024) return bytes + ' B'
         if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     }
+
+    const handleSheetUpload = async () => {
+        console.log('sheet filed names:', sheetFiledsName);
+        console.log('sheet data:', sheetData);
+    }
+
+
 
     if (!isOpen) return null
 
@@ -204,22 +139,81 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
             <div className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity" onClick={onClose} />
             <div
                 ref={modalRef}
-                className="relative w-full max-w-lg bg-white dark:bg-neutral-900 rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden max-h-[85vh] p-10"
+                className="relative w-full max-w-lg bg-white dark:bg-neutral-900 rounded-xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden max-h-[85vh] "
             >
                 <div
-                    onDragOver={handleDragOver}
-                    onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}
-                    className="space-y-6"
+                    className="space-y-6 p-10"
                 >
-                    <div className="flex items-center justify-center py-10">
-                        {/* <Image
+                    <div className="flex flex-col items-center justify-center py-10">
+                        {!isSheetUpload && <Image
                             src="/assets/icons/Layered_Excel_File_Icon.png"
                             alt="Layered Excel File Icon"
                             width={500}
                             height={500}
                             className="w-60 h-60"
-                        /> */}
+                        />}
+
+                        {isSheetUpload && < MotionImage
+                            initial={{
+                                opacity: 0,
+                                x: -10
+                            }}
+                            animate={
+                                isSheetUploadSuccessfull
+                                    ? {
+                                        opacity: 0,
+                                        x: 100,
+                                    }
+                                    : {
+                                        opacity: [0, 1, 1, 0],
+                                        x: [0, 20, 70, 100],
+                                    }
+                            }
+                            transition={
+                                isSheetUploadSuccessfull
+                                    ? {
+                                        duration: 0.3,
+                                    }
+                                    : {
+                                        duration: 1,
+                                        repeat: Infinity,
+                                        ease: 'easeInOut',
+                                    }
+                            }
+                            style={{
+                                x,
+                                opacity: motionImageOpacity,
+                            }}
+                            src="/assets/icons/Layered_Excel_File_Icon.png"
+                            alt="Layered Excel File Icon"
+                            width={500}
+                            height={500}
+                            className="w-34 h-34 rotate-90"
+                        />}
+
+                        {isSheetUpload && <div className="relative w-48 h-34">
+                            <div className="absolute right-0 -top-3 z-10 w-20 h-10 rounded-2xl rounded-b-none bg-[#87D5DD] flex justify-center gap-2 pt-1">
+                                <div className="w-4 h-1 bg-neutral-500/50 rounded-full" />
+                                <div className="w-4 h-1 bg-neutral-500/50 rounded-full" />
+                            </div>
+
+                            <div className="relative z-20 w-48 h-34 bg-[#87D5DD] shadow-lg shadow-[#87D5DD] rounded-lg rounded-tr-none" />
+                            <motion.div
+                                style={{
+                                    opacity: cardImageOpacity,
+                                }}
+                                className="absolute z-30 bottom-0 left-[20%]"
+                            >
+                                <Image
+                                    src="/assets/icons/Layered_Excel_File_Icon.png"
+                                    alt="Layered Excel File Icon"
+                                    width={500}
+                                    height={500}
+                                    className="w-34 h-34 rotate-90"
+                                />
+                            </motion.div>
+                            <div className="absolute left-0 bottom-0 z-40 w-48 h-28 rounded-b-lg bg-[#87D5DD] border-t-2 border-neutral-200" />
+                        </div>}
                     </div>
 
                     <div className="flex items-center gap-4 justify-center flex-col">
@@ -237,7 +231,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
 
                         <div className="text-center">
                             <p className="max-w-xl mx-auto">
-                                Drag and drop your file here, or{" "}
+
                                 <span
                                     onClick={() => fileInputRef.current?.click()}
                                     className="text-primary font-medium cursor-pointer hover:underline"
@@ -250,6 +244,23 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                     </div>
                 </div>
 
+                <div className='w-full mt-4 borde-t flex items-center justify-between border-t p-2 group'>
+                    <PrimaryButton
+                        variant='outline'
+                        className='h-10 min-h-10 rounded-md'
+                        onClick={onClose}
+                    >
+                        Clear
+                    </PrimaryButton>
+                    <PrimaryButton
+                        className='h-10 min-h-10 rounded-md'
+                        childBtnStyleClass='rounded-md'
+                        onClick={() => handleSheetUpload()}
+                    >
+                        <img src="/assets/icons/Layered_Excel_File_Icon.png" alt="" className='w-4 h-4 group-hover:animate-pulse' />
+                        Upload Sheet
+                    </PrimaryButton>
+                </div>
 
             </div>
         </div>
