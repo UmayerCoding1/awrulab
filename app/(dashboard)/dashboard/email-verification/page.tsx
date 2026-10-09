@@ -78,7 +78,7 @@ export default function EmailVerificationPage() {
             if (emailIndex < 0) {
                 return showToast({
                     title: 'In this sheet email filed are not found.',
-                    subTitle: 'Please check your sheet and reupload',
+                    subTitle: 'Please check your sheet and reupload. ',
                     duration: 2000,
                     variant: 'error'
                 })

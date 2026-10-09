@@ -1,33 +1,18 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import {
-    X,
     User,
-    Sparkles,
-    Check,
     Briefcase,
-    ChevronRight,
-    ArrowRight,
     ArrowLeft,
     MapPin,
     Share2,
     MessageSquare,
     RefreshCcw,
-    Save,
-    Mail,
-    Phone,
-    Building2,
 } from 'lucide-react'
 import { Lead, LeadCurrency, LeadPriority, LeadStatus } from '@/lib/lead-mock-data'
 import { Button } from '@/components/ui/button'
-import { PrimaryButton } from '@/components/primary-button'
-import { cn } from '@/lib/utils'
 import { BasicInformation } from './basic-information'
-import { DealTab } from './tabs/deal-tab'
-import { LocationTab } from './tabs/location-tab'
-import { SocialTab } from './tabs/social-tab'
-import { NotesTab } from './tabs/notes-tab'
 import { useToast } from '@/provider/toster-provider'
 
 export interface AddLeadsProps {
@@ -154,16 +139,11 @@ const initialFormData: LeadFormInput = {
 
 export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const [formData, setFormData] = useState<LeadFormInput>(initialFormData)
-    const [activeTab, setActiveTab] = useState<TabType>('Besic Info')
     const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
-    const [isSubmitted, setIsSubmitted] = useState(false)
-    const [isDragging, setIsDragging] = useState(false)
-    const [avatarInputMode, setAvatarInputMode] = useState<'upload' | 'preset' | 'url'>('upload')
-    const fileInputRef = useRef<HTMLInputElement>(null)
-    const { showToast } = useToast();
-    const currentTabIndex = tabs.findIndex((t) => t.id === activeTab)
 
-    const handleChange = (field: keyof LeadFormInput, value: any) => {
+    const { showToast } = useToast();
+
+    const handleChange = (field: keyof LeadFormInput, value: string | number | boolean | null | undefined) => {
         setFormData((prev) => ({ ...prev, [field]: value }))
         if (errors[field as keyof typeof errors]) {
             setErrors((prev) => ({ ...prev, [field]: undefined }))
@@ -182,43 +162,6 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
         reader.readAsDataURL(file)
     }
 
-    const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0]
-        if (file) {
-            handleFile(file)
-        }
-    }
-
-    const handleDragOver = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(true)
-    }
-
-    const handleDragLeave = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(false)
-    }
-
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault()
-        setIsDragging(false)
-        const file = e.dataTransfer.files?.[0]
-        if (file) {
-            handleFile(file)
-        }
-    }
-
-    const handleNextTab = () => {
-        if (currentTabIndex < tabs.length - 1) {
-            setActiveTab(tabs[currentTabIndex + 1].id)
-        }
-    }
-
-    const handlePrevTab = () => {
-        if (currentTabIndex > 0) {
-            setActiveTab(tabs[currentTabIndex - 1].id)
-        }
-    }
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
@@ -312,25 +255,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                             Reset Form
                         </Button>
 
-                        <div className="flex items-center gap-2">
-
-                            <PrimaryButton
-                                type="submit"
-                                className="text-xs rounded-md font-medium h-9 min-h-9"
-                                childBtnStyleClass="px-4 py-0 rounded-md"
-                                onClick={handleSubmit}
-                            >
-                                <Save size={13} />
-                                {isSubmitted ? (
-                                    <>
-                                        <Check size={14} strokeWidth={2.5} />
-                                        <span>Saved!</span>
-                                    </>
-                                ) : (
-                                    <span>Save Lead</span>
-                                )}
-                            </PrimaryButton>
-                        </div>
+                        
                     </div>
                 </div>
                 <div className="w-100 h-full bg-red-50 shrink-0 px-2 py-2">s</div>
