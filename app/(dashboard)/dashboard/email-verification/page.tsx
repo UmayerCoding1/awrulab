@@ -128,13 +128,14 @@ export default function EmailVerificationPage() {
             </div>
 
 
+
             <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-6 py-4">
                 <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
                     <table className="w-full text-xs">
                         <thead>
                             <tr className="bg-neutral-50 dark:bg-neutral-800/50 border-b border-neutral-200 dark:border-neutral-700">
                                 <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">Status</th>
-                                {sheetFiledsName.map((name, inx) => <th className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">{name}</th>)}
+                                {sheetFiledsName.map((name, inx) => <th key={inx} className="px-4 py-3 text-left font-semibold text-neutral-600 dark:text-neutral-400">{name}</th>)}
 
                             </tr>
                         </thead>

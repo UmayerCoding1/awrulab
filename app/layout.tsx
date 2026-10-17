@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
+import { Inter, Manrope, JetBrains_Mono ,Italianno} from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { LayoutWaper } from "@/components/layout-waper";
@@ -11,6 +11,11 @@ const manrope = Manrope({
   subsets: ['latin'],
   variable: '--font-heading',
   weight: ['500', '600', '700', '800']
+});
+const italianno = Italianno({
+  subsets: ['latin'],
+  variable: '--font-italianno',
+  weight: ['400']
 });
 
 const jetbrains = JetBrains_Mono({
@@ -41,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("antialiased", "font-sans", inter.variable, manrope.variable, jetbrains.variable)}
+      className={cn("antialiased", "font-sans", inter.variable, manrope.variable, jetbrains.variable , italianno.variable)}
     >
       <LayoutWaper>
         <body >
