@@ -8,13 +8,13 @@ import { TechnologyIconMarque } from "./TechnologyIconMarque";
 
 export const Hero = () => {
   return (
-    <div className="w-full h-[65vh] md:h-[75vh] lg:h-[90vh] ">
+    <div className="w-full h-[65vh] md:h-[45vh] lg:h-[90vh] ">
       <div className="w-full h-full md:flex flex-col  items-center justify-center space-y-8">
         <div className="space-y-12 md:space-y-6 flex flex-col items-center">
           <CustomarBages />
 
           <div className="flex flex-col items-center relative">
-            <h1 className="text-center text-5xl md:text-7xl font-heading font-semibold tracking-tight  text-balance">
+            <h1 className="tracking-tight bg-gradient-to-b from-neutral-800 via-neutral-700 to-neutral-700 bg-clip-text text-transparent dark:from-neutral-800 dark:via-white dark:to-white relative z-20 mx-auto max-w-7xl py-6 text-center text-4xl font-semibold [text-shadow:0px_1px_3px_rgba(27,37,80,0.14)] md:text-4xl lg:text-7xl">
               We build what your <br className="hidden md:block" /> business
               needs <ServiceCard /> to grow faster
             </h1>
@@ -52,7 +52,7 @@ const CustomarBages = () => {
     "/assets/avatar/female-3.jpg",
   ];
   return (
-    <div className="flex items-center  gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold shadow-sm max-w-sm mx-auto">
+    <div className="flex items-center  gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold shadow-sm max-w-md mx-auto">
       <div className="flex items-center -space-x-2">
         {customarImages.map((image, index) => (
           <Image
@@ -102,7 +102,7 @@ const ServiceCard = () => {
       }}
       transition={{ duration: 0.5, delay: 0.3 }}
       onAnimationComplete={() => setIsIntroFinished(true)}
-      className="inline-flex flex-col text-sm tracking-normal mx-2 relative top-2 border dark:border-neutral-300 bg-neutral-100 dark:bg-neutral-900"
+      className="inline-flex flex-col text-sm tracking-normal mx-2 relative md:top-2 border dark:border-neutral-300 bg-neutral-100 dark:bg-neutral-900"
     >
       <div className="relative overflow-hidden  w-[150px] h-[40px]">
         <AnimatePresence mode="wait">
@@ -124,9 +124,9 @@ const ServiceCard = () => {
               duration: 0.4,
               ease: "easeInOut",
             }}
-            className="absolute top-2 left-0 w-full px-2 py-1  text-2xl font-bold text-neutral-900 dark:text-neutral-100"
+            className="absolute top-2 left-0 w-full px-2 py-1 text-xl md:text-2xl font-bold text-neutral-900 dark:text-neutral-100"
           >
-            <p>{services[activeIndex]}</p>
+            <p className=" dark:text-green-50">{services[activeIndex]}</p>
           </motion.span>
         </AnimatePresence>
         <span className="block bg-neutral-800 dark:bg-neutral-200 w-1.5 h-1.5 absolute top-0 left-0" />
