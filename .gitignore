@@ -44,4 +44,4 @@ test
 SITE_TEXT.txt
 commit-message.md
 .vscode
-lead.data.json
+# lead.data.json
