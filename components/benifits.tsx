@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import React, { useState } from "react";
+import { LifetimeSupport } from "./lifetime-support";
 
 export const Benifits = () => {
   const [activeTab, setActiveTab] = useState("Monthly");
@@ -77,8 +78,8 @@ export const Benifits = () => {
 
       <div className="w-full flex flex-col gap-5">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
-          <div className="relative rounded-[28px] bg-gradient-to-br from-[#EEF2FC] via-[#E9EFFB] to-[#DFE8FA] border border-blue-200/50 p-7 sm:p-9 overflow-hidden flex flex-col justify-between min-h-[100px] ">
-            <div className="absolute inset-0 bg-[radial-gradient(circle,#2563eb,transparent_1px)] [background-size:30px_30px]" />
+          <div className="relative rounded-[28px] bg-gradient-to-br from-[#EEF2FC] via-[#E9EFFB] to-[#DFE8FA] border border-blue-200/50 p-7 sm:p-9 overflow-hidden flex flex-col justify-between h-120">
+            <div className="absolute inset-0 bg-[radial-gradient(circle,#2563eb,transparent_1px)] opacity-15 [background-size:30px_30px]" />
             <div className="space-y-6 z-10">
               <div>
                 <h3 className="text-2xl font-bold text-neutral-900 tracking-tight">
@@ -123,18 +124,19 @@ export const Benifits = () => {
               </div>
             </div>
 
-            <div className="absolute -bottom-40 -right-40 pointer-events-none select-none">
+            <div className="absolute -bottom-24 -right-24 pointer-events-none select-none">
               <Image
                 src="/assets/payment-cards.png"
                 alt="Payment cards"
                 width={500}
                 height={500}
-                className="   right-0 top-0 x-99"
+                className="w-full h-auto object-contain"
+                priority
               />
             </div>
           </div>
 
-          <div className="relative rounded-[28px] bg-gradient-to-b from-[#E7F0FD] to-[#DCE8FC] border border-blue-200/50 p-7 sm:p-9 overflow-hidden flex flex-col justify-between min-h-120 relative">
+          <div className="relative rounded-[28px] bg-gradient-to-b from-[#E7F0FD] to-[#DCE8FC] border border-blue-200/50 p-7 sm:p-9 overflow-hidden flex flex-col justify-between h-120">
             <div className="z-10">
               <h3 className="text-2xl font-bold text-neutral-900 tracking-tight">
                 Unlimited Revisions
@@ -151,33 +153,92 @@ export const Benifits = () => {
                 alt="Unlimited Revisions Feedback"
                 width={640}
                 height={437}
-                className="w-full h-auto object-cover object-bottom absolute right-0 bottom-0"
+                className="w-full h-auto object-cover object-bottom"
               />
             </div>
           </div>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-5 w-full">
-          <div className="relative rounded-[28px] bg-[#6731e8] border border-purple-500/30 p-7 sm:p-9 overflow-hidden flex  justify-between  h-120 w-full shrink-0">
-            <div className="flex inset-0 bg-[radial-gradient(circle,#2563eb,transparent_1px)] bg-size-[30px_30px]" />
-            <div className="z-10">
-              <h3 className="text-2xl font-bold text-white tracking-tight">
-                Lifetime Support
-              </h3>
-              <p className="text-sm font-normal text-white/80 mt-2 leading-relaxed">
-                Enjoy unlimited revisions and lifetime support, ensuring your
-                satisfaction at every stage.
-              </p>
+          <LifetimeSupport className="lg:w-[35%] shrink-0" />
+
+          <div className="relative rounded-[28px] bg-gradient-to-br from-[#EEF4FD] via-[#E4EDFC] to-[#D9E6FA] border border-blue-200/50 p-6 sm:p-8 overflow-hidden h-120 w-full lg:w-[65%] flex flex-col md:flex-row justify-between items-start gap-6">
+            <div className="absolute -bottom-24 right-10 md:right-28 w-[640px] h-[640px] pointer-events-none select-none">
+              <div className="absolute inset-0 rounded-full border border-blue-200/50" />
+              <div className="absolute inset-16 rounded-full border border-blue-200/40" />
+              <div className="absolute inset-32 rounded-full border border-blue-200/40" />
+              <div className="absolute inset-48 rounded-full border border-blue-200/40" />
             </div>
 
-            <div className=" sm:-mb-9 mt-4 pointer-events-none select-none">
-              <Image
-                src="/assets/box-3.jpg"
-                alt="Lifetime Support"
-                width={200}
-                height={275}
-                className="w-full h-auto object-center  "
-              />
+            {radarAvatars.map((item, index) => (
+              <div
+                key={index}
+                className={`absolute ${item.className} rounded-full p-[2px] bg-gradient-to-b from-indigo-500 via-purple-500 to-indigo-600 shadow-[0_0_14px_rgba(99,102,241,0.5)] z-0 pointer-events-none`}
+              >
+                <div className="relative w-full h-full rounded-full overflow-hidden">
+                  <Image
+                    src={item.avatar}
+                    alt="Team member"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+
+            <div className="relative bg-white rounded-2xl shadow-[0_12px_32px_rgba(15,23,42,0.06)] border border-slate-100 p-4 sm:p-5 w-full max-w-[310px] z-10 shrink-0">
+              <h4 className="text-sm font-bold text-neutral-800 mb-3">
+                Diverse Skill Set
+              </h4>
+              <div className="flex flex-col gap-3">
+                {skillSet.map((member) => (
+                  <div
+                    key={member.name}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-neutral-100">
+                        <Image
+                          src={member.avatar}
+                          alt={member.name}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-neutral-800 leading-tight">
+                          {member.name}
+                        </p>
+                        <p className="text-[10px] text-neutral-400 leading-tight mt-0.5">
+                          {member.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      {member.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2 py-0.5 rounded text-[9px] font-medium text-sky-600 bg-sky-50 border border-sky-100/90 leading-none whitespace-nowrap"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-10 max-w-[230px] pt-2 self-start">
+              <h3 className="text-xl font-bold text-neutral-900 tracking-tight leading-snug">
+                Hand-Picked Resources
+              </h3>
+              <p className="text-xs text-neutral-500 mt-2.5 font-normal leading-relaxed">
+                Explore a wide array of thoughtfully curated resources that
+                showcase the rich diversity and unique perspective from various
+                regions
+              </p>
             </div>
           </div>
         </div>
