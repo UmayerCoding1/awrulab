@@ -1,5 +1,6 @@
 import { Benifits } from "@/components/benifits";
 import { Comparison } from "@/components/comparison";
+import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { Project } from "@/components/project";
 import { Service } from "@/components/service";
@@ -20,9 +21,9 @@ export default function Home() {
       <WhatsInside />
       <Benifits />
       <Comparison />
-
-      <div className="h-screen"></div>
+      <Faq />
     </main>
   );
 }
+
 
