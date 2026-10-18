@@ -88,13 +88,39 @@ export const Comparison = () => {
   ];
 
   return (
-    <section className="relative w-full  px-4 py-20 flex flex-col items-center bg-[#080808]">
+    <section className="relative w-full  px-4 py-20 flex flex-col items-center bg-[#080808] overflow-hidden">
       <div className="max-w6xl mx-auto flex flex-col items-center">
         <motion.div
-          initial={{ x: 0 }}
-          animate={{ x: 1000 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
+          initial={{ x: 0, opacity: 0.5, scale: 0.8 }}
+          animate={{
+            x: [0, 200, 0],
+            opacity: [0.1, 0.5, 0.1],
+            scale: [0.8, 1.2, 0.8],
+          }}
+          transition={{
+            duration: 8,
+            ease: "easeInOut",
+            repeat: Infinity,
+            repeatType: "reverse",
+          }}
           className="absolute top-40 left-10 w-80 h-60 bg-primary blur-2xl "
+        ></motion.div>
+
+        <motion.div
+          initial={{ x: 0, opacity: 0.5, scale: 0.8 }}
+          animate={{
+            x: [0, -200, 0],
+            y: [0, 100, 0],
+            opacity: [0.1, 0.5, 0.3],
+            scale: [0.8, 1.2, 0.8],
+          }}
+          transition={{
+            duration: 8,
+            ease: "easeInOut",
+            repeat: Infinity,
+            repeatType: "reverse",
+          }}
+          className="absolute top-40 right-10 w-80 h-60 bg-primary blur-2xl "
         ></motion.div>
         {/* <motion.div
           initial={{ x: -200 }}
