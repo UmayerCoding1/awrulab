@@ -1,5 +1,6 @@
 import { Benifits } from "@/components/benifits";
 import { Comparison } from "@/components/comparison";
+import { Contact } from "@/components/contact";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { Project } from "@/components/project";
@@ -22,8 +23,8 @@ export default function Home() {
       <Benifits />
       <Comparison />
       <Faq />
+      <Contact />
+      <div className="h-screen"> </div>
     </main>
   );
 }
-
-
