@@ -1,0 +1,68 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AvailabilityConfig {
+  id              String           @id @default(uuid())
+  meetingDuration Int              @default(30)
+  timezone        String           @default("Asia/Dhaka")
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  schedules       WeeklySchedule[]
+}
+
+model WeeklySchedule {
+  id           String             @id @default(uuid())
+  configId     String
+  config       AvailabilityConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  dayOfWeek    String
+  isEnabled    Boolean            @default(true)
+  intervals    TimeInterval[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@unique([configId, dayOfWeek])
+}
+
+model TimeInterval {
+  id         String          @id @default(uuid())
+  scheduleId String?
+  schedule   WeeklySchedule? @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  overrideId String?
+  override   DateOverride?   @relation(fields: [overrideId], references: [id], onDelete: Cascade)
+  startTime  String
+  endTime    String
+}
+
+model DateOverride {
+  id            String         @id @default(uuid())
+  date          String         @unique
+  isUnavailable Boolean        @default(true)
+  reason        String?
+  intervals     TimeInterval[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Booking {
+  id               String   @id @default(uuid())
+  clientName       String
+  clientEmail      String
+  date             String
+  startTime        String
+  endTime          String
+  startDateTimeUtc DateTime
+  endDateTimeUtc   DateTime
+  timezone         String   @default("Asia/Dhaka")
+  status           String   @default("CONFIRMED")
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([date, status])
+}
