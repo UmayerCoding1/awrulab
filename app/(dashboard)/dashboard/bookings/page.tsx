@@ -27,11 +27,13 @@ export default function BookingsManagementPage() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [statusFilter, setStatusFilter] = useState<"ALL" | BookingStatus>("ALL");
-  const [viewMode, setViewMode] = useState<"table" | "calendar">("table");
-  const [selectedCalendarDate, setSelectedCalendarDate] = useState<Date | undefined>(
-    new Date()
+  const [statusFilter, setStatusFilter] = useState<"ALL" | BookingStatus>(
+    "ALL",
   );
+  const [viewMode, setViewMode] = useState<"table" | "calendar">("table");
+  const [selectedCalendarDate, setSelectedCalendarDate] = useState<
+    Date | undefined
+  >(new Date());
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 
   const fetchBookings = async () => {
@@ -61,10 +63,11 @@ export default function BookingsManagementPage() {
         body: JSON.stringify({ id, status: newStatus }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to update booking status");
+      if (!res.ok)
+        throw new Error(data.error || "Failed to update booking status");
 
       setBookings((prev) =>
-        prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b))
+        prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b)),
       );
     } catch (err: any) {
       setErrorMessage(err.message || "Failed to update status");
@@ -105,7 +108,7 @@ export default function BookingsManagementPage() {
 
   const bookedDatesSet = useMemo(() => {
     return new Set(
-      bookings.filter((b) => b.status === "CONFIRMED").map((b) => b.date)
+      bookings.filter((b) => b.status === "CONFIRMED").map((b) => b.date),
     );
   }, [bookings]);
 
@@ -118,7 +121,8 @@ export default function BookingsManagementPage() {
             Bookings Management
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            View upcoming client meetings, inspect booked slots, and confirm or cancel reservations.
+            View upcoming client meetings, inspect booked slots, and confirm or
+            cancel reservations.
           </p>
         </div>
 
@@ -131,7 +135,7 @@ export default function BookingsManagementPage() {
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
                 viewMode === "table"
                   ? "bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200"
+                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200",
               )}
             >
               <List className="size-3.5" />
@@ -144,7 +148,7 @@ export default function BookingsManagementPage() {
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
                 viewMode === "calendar"
                   ? "bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200"
+                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200",
               )}
             >
               <CalendarDays className="size-3.5" />
@@ -157,7 +161,9 @@ export default function BookingsManagementPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-neutral-500">Total Bookings</p>
+            <p className="text-xs font-medium text-neutral-500">
+              Total Bookings
+            </p>
             <h3 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-1">
               {stats.total}
             </h3>
@@ -169,7 +175,9 @@ export default function BookingsManagementPage() {
 
         <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-neutral-500">Confirmed Slots</p>
+            <p className="text-xs font-medium text-neutral-500">
+              Confirmed Slots
+            </p>
             <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
               {stats.confirmed}
             </h3>
@@ -223,10 +231,12 @@ export default function BookingsManagementPage() {
                     "px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors",
                     statusFilter === status
                       ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white"
-                      : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+                      : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800",
                   )}
                 >
-                  {status === "ALL" ? "All Bookings" : status.charAt(0) + status.slice(1).toLowerCase()}
+                  {status === "ALL"
+                    ? "All Bookings"
+                    : status.charAt(0) + status.slice(1).toLowerCase()}
                 </button>
               ))}
             </div>
@@ -293,7 +303,7 @@ export default function BookingsManagementPage() {
                               "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider",
                               booking.status === "CONFIRMED"
                                 ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800"
-                                : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700"
+                                : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700",
                             )}
                           >
                             <span
@@ -301,7 +311,7 @@ export default function BookingsManagementPage() {
                                 "size-1.5 rounded-full",
                                 booking.status === "CONFIRMED"
                                   ? "bg-emerald-500"
-                                  : "bg-neutral-400"
+                                  : "bg-neutral-400",
                               )}
                             />
                             {booking.status}
@@ -419,7 +429,7 @@ export default function BookingsManagementPage() {
                             "px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase",
                             b.status === "CONFIRMED"
                               ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
-                              : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                              : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400",
                           )}
                         >
                           {b.status}

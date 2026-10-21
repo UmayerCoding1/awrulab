@@ -24,7 +24,6 @@ export default function Home() {
       <Comparison />
       <Faq />
       <Contact />
-      <div className="h-screen"> </div>
     </main>
   );
 }
