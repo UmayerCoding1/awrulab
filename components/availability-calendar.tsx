@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GeneratedSlot, Booking } from "@/moke-data/booking-data";
+import { PrimaryButton } from "./primary-button";
 
 export interface AvailabilityCalendarProps {
   onBookingComplete?: (booking: Booking) => void;
@@ -51,7 +52,9 @@ export function AvailabilityCalendar({
   const [clientName, setClientName] = useState<string>("");
   const [clientEmail, setClientEmail] = useState<string>("");
   const [clientNotes, setClientNotes] = useState<string>("");
-  const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
+  const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(
+    null,
+  );
 
   const formatDateString = (date: Date): string => {
     const y = date.getFullYear();
@@ -124,7 +127,11 @@ export function AvailabilityCalendar({
   const isDateDisabled = (date: Date): boolean => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const target = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+    );
 
     if (target < today) return true;
     return !isDateAvailable(date);
@@ -199,7 +206,7 @@ export function AvailabilityCalendar({
     <div
       className={cn(
         "w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden",
-        className
+        className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between border-b border-neutral-100 dark:border-neutral-800 px-6 py-4 bg-neutral-50/70 dark:bg-neutral-900/50">
@@ -240,7 +247,8 @@ export function AvailabilityCalendar({
               Meeting Confirmed!
             </h4>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              A calendar invitation has been reserved for you. We look forward to talking with you.
+              A calendar invitation has been reserved for you. We look forward
+              to talking with you.
             </p>
           </div>
 
@@ -369,7 +377,8 @@ export function AvailabilityCalendar({
                   <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-neutral-400 dark:text-neutral-600 space-y-2">
                     <CalendarIcon className="size-8 stroke-[1.5]" />
                     <p className="text-xs font-medium">
-                      Select an available date on the calendar to see available time slots.
+                      Select an available date on the calendar to see available
+                      time slots.
                     </p>
                   </div>
                 ) : isLoadingSlots ? (
@@ -402,8 +411,8 @@ export function AvailabilityCalendar({
                             isSelected
                               ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white shadow-xs"
                               : slot.available
-                              ? "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
-                              : "bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-100 dark:border-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed line-through"
+                                ? "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                                : "bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-100 dark:border-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed line-through",
                           )}
                         >
                           <span className="flex items-center gap-2">
@@ -423,15 +432,14 @@ export function AvailabilityCalendar({
                 )}
 
                 <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 mt-auto">
-                  <Button
-                    type="button"
+                  <PrimaryButton
                     disabled={!selectedSlot}
                     onClick={() => setStep("details")}
                     className="w-full flex items-center justify-center gap-2 h-10 font-medium"
                   >
                     <span>Continue to Details</span>
                     <ChevronRight className="size-4" />
-                  </Button>
+                  </PrimaryButton>
                 </div>
               </div>
             ) : (
@@ -473,7 +481,10 @@ export function AvailabilityCalendar({
 
                   <div className="space-y-3">
                     <div className="space-y-1">
-                      <Label htmlFor="clientName" className="text-xs font-medium">
+                      <Label
+                        htmlFor="clientName"
+                        className="text-xs font-medium"
+                      >
                         Your Name *
                       </Label>
                       <div className="relative">
@@ -491,7 +502,10 @@ export function AvailabilityCalendar({
                     </div>
 
                     <div className="space-y-1">
-                      <Label htmlFor="clientEmail" className="text-xs font-medium">
+                      <Label
+                        htmlFor="clientEmail"
+                        className="text-xs font-medium"
+                      >
                         Your Email *
                       </Label>
                       <div className="relative">
@@ -509,7 +523,10 @@ export function AvailabilityCalendar({
                     </div>
 
                     <div className="space-y-1">
-                      <Label htmlFor="clientNotes" className="text-xs font-medium">
+                      <Label
+                        htmlFor="clientNotes"
+                        className="text-xs font-medium"
+                      >
                         Project Topic / Notes (Optional)
                       </Label>
                       <div className="relative">

@@ -88,7 +88,7 @@ export const Comparison = () => {
   ];
 
   return (
-    <section className="relative w-full  px-4 py-20 flex flex-col items-center bg-[#080808] overflow-hidden">
+    <section className="relative w-full  px-4 py-20 flex flex-col items-center bg-[#080808] dark:bg-black overflow-hidden">
       <div className="max-w6xl mx-auto flex flex-col items-center">
         <motion.div
           initial={{ x: 0, opacity: 0.5, scale: 0.8 }}

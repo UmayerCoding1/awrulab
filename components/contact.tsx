@@ -23,7 +23,7 @@ export const Contact = () => {
     { label: "Template", value: "template" },
   ];
   return (
-    <div className="bg-neutral-50 p-4 max-h-screen">
+    <div className="bg-neutral-50 dark:bg-neutral-900 p-4 max-h-screen">
       <div className="max-w-5xl mx-auto w-full  ">
         <div className="flex flex-col gap-2 items-center">
           <h2 className="text-3xl font-semibold tracking-tight  ">
