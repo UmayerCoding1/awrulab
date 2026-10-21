@@ -107,12 +107,19 @@ export const Footer = () => {
     },
   ];
 
+  const isHomePage = pathname === "/";
+  console.log(isHomePage);
   return (
     <footer className="w-full bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 border-t border-neutral-200 dark:border-neutral-800 transition-colors duration-300 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-primary/5 blur-[140px] pointer-events-none rounded-full" />
 
       <Container className="px-4 pt-16 pb-12 relative z-10">
-        <div className="rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/50 backdrop-blur-sm p-8 md:p-12 mb-16 shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-none">
+        <div
+          className={cn(
+            "rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/50 backdrop-blur-sm p-8 md:p-12 mb-16 shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-none",
+            !isHomePage && "hidden ",
+          )}
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
@@ -120,15 +127,21 @@ export const Footer = () => {
                 <span>Next-Gen Digital Solutions</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-                Ready to accelerate your business with AI & modern web engineering?
+                Ready to accelerate your business with AI & modern web
+                engineering?
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
-                From high-performing web platforms to intelligent autonomous agents and automated pipelines, we build software that drives real growth.
+                From high-performing web platforms to intelligent autonomous
+                agents and automated pipelines, we build software that drives
+                real growth.
               </p>
             </div>
 
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
+              <form
+                onSubmit={handleSubscribe}
+                className="flex flex-col sm:flex-row gap-2"
+              >
                 <div className="relative flex-1">
                   <Mail
                     size={16}
@@ -167,7 +180,9 @@ export const Footer = () => {
             <div className="space-y-4">
               <Logo className="inline-block" />
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm">
-                AwruLab is a digital agency and workspace platform combining high-impact client acquisitions, autonomous AI systems, and delivery operations into one seamless ecosystem.
+                AwruLab is a digital agency and workspace platform combining
+                high-impact client acquisitions, autonomous AI systems, and
+                delivery operations into one seamless ecosystem.
               </p>
             </div>
 
@@ -190,14 +205,20 @@ export const Footer = () => {
                   onClick={handleCopyEmail}
                   className="group inline-flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-primary dark:hover:text-primary transition-colors cursor-pointer"
                 >
-                  <Mail size={14} className="text-neutral-400 group-hover:text-primary transition-colors" />
+                  <Mail
+                    size={14}
+                    className="text-neutral-400 group-hover:text-primary transition-colors"
+                  />
                   <span>hello@awrulab.com</span>
                   {copied ? (
                     <span className="inline-flex items-center gap-1 text-[11px] text-emerald-500 font-medium">
                       <Check size={12} /> Copied
                     </span>
                   ) : (
-                    <Copy size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Copy
+                      size={12}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                    />
                   )}
                 </button>
               </div>
@@ -292,15 +313,17 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="relative py-12 flex items-center justify-center overflow-hidden pointer-events-none select-none">
-          <span className="font-heading font-extrabold text-[15vw] sm:text-[14vw] md:text-[13vw] leading-none tracking-tighter text-neutral-950/[0.04] dark:text-white/[0.03] uppercase">
+        <div className="relative py-2 flex items-center justify-center overflow-hidden pointer-events-none select-none">
+          <span className="font-heading font-extrabold text-[15vw] sm:text-[14vw] md:text-[12vw] leading-none tracking-tighter text-neutral-950/[0.04] dark:text-white/[0.03] uppercase">
             AWRULAB
           </span>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs text-neutral-500 dark:text-neutral-400">
           <div className="flex flex-wrap items-center gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} AwruLab Inc. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()} AwruLab Inc. All rights reserved.
+            </span>
             <span className="hidden sm:inline">•</span>
             <span>Crafted for high-performing modern teams.</span>
           </div>
