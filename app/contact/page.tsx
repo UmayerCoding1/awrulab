@@ -150,7 +150,10 @@ export default function ContactPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="service">Service you need</Label>
-                <Select onValueChange={setSelectedService} value={selectedService}>
+                <Select
+                  onValueChange={(val) => setSelectedService(val ?? "")}
+                  value={selectedService}
+                >
                   <SelectTrigger id="service" className="w-full h-10">
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>

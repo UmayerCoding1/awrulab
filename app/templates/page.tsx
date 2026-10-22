@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from "motion/react";
 import ClarityHero from "@/components/ClarityHero";
 import { Container } from "@/components/container";
 import { PrimaryButton } from "@/components/primary-button";
+import { TemplateCard } from "@/components/card/template-card";
 import {
   templatesData,
   templateCategories,
@@ -142,75 +143,7 @@ export default function TemplatesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featuredTemplates.slice(0, 3).map((template) => (
-              <div
-                key={template.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/60 overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 hover:shadow-xl dark:hover:shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                  <Image
-                    src={template.image}
-                    alt={template.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {template.badge && (
-                    <div className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-white shadow-md">
-                      {template.badge}
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                        {template.category}
-                      </span>
-                      <span className="text-sm font-bold text-neutral-900 dark:text-white">
-                        {template.price}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
-                      {template.title}
-                    </h3>
-
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
-                      {template.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4 pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
-                    <div className="flex flex-wrap gap-1.5">
-                      {template.tech.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Link
-                        href="/contact"
-                        className="flex-1 text-center py-2 px-3 rounded-lg text-xs font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 transition-opacity"
-                      >
-                        Get Template
-                      </Link>
-                      <Link
-                        href="/contact"
-                        className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                        aria-label="Preview Template"
-                      >
-                        <ExternalLink size={15} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <TemplateCard key={template.id} template={template} />
             ))}
           </div>
         </section>
@@ -262,72 +195,7 @@ export default function TemplatesPage() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="group relative flex flex-col justify-between h-full rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/60 overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 hover:shadow-xl dark:hover:shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                      <Image
-                        src={template.image}
-                        alt={template.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                      {template.badge && (
-                        <div className="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-white shadow-md">
-                          {template.badge}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                            {template.category}
-                          </span>
-                          <span className="text-sm font-bold text-neutral-900 dark:text-white">
-                            {template.price}
-                          </span>
-                        </div>
-
-                        <h3 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
-                          {template.title}
-                        </h3>
-
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
-                          {template.description}
-                        </p>
-                      </div>
-
-                      <div className="space-y-4 pt-2 border-t border-neutral-100 dark:border-neutral-800/80">
-                        <div className="flex flex-wrap gap-1.5">
-                          {template.tech.map((t, idx) => (
-                            <span
-                              key={idx}
-                              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <Link
-                            href="/contact"
-                            className="flex-1 text-center py-2 px-3 rounded-lg text-xs font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 transition-opacity"
-                          >
-                            Get Template
-                          </Link>
-                          <Link
-                            href="/contact"
-                            className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                            aria-label="Preview Template"
-                          >
-                            <ExternalLink size={15} />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <TemplateCard template={template} />
                 </motion.div>
               ))}
             </AnimatePresence>
