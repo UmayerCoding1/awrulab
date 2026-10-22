@@ -1,4 +1,9 @@
+import React from "react";
 import { ServiceNotFound } from "@/components/service-not-found";
+import { WebDevelopmentDetails } from "@/components/services/web-development-details";
+import { AiAgentDetails } from "@/components/services/ai-agent-details";
+import { TemplateDetails } from "@/components/services/template-details";
+import { AutomationDetails } from "@/components/services/automation-details";
 
 type PageProps = {
   params: Promise<{
@@ -20,9 +25,21 @@ export default async function Page({ params }: PageProps) {
     return <ServiceNotFound />;
   }
 
-  return (
-    <div>
-      <h1>{serviceName}</h1>
-    </div>
-  );
+  if (serviceName === "web-development") {
+    return <WebDevelopmentDetails />;
+  }
+
+  if (serviceName === "ai-agent") {
+    return <AiAgentDetails />;
+  }
+
+  if (serviceName === "template") {
+    return <TemplateDetails />;
+  }
+
+  if (serviceName === "automation") {
+    return <AutomationDetails />;
+  }
+
+  return <ServiceNotFound />;
 }

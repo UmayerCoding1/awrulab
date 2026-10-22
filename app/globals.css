@@ -140,3 +140,56 @@ html.dark ::selection {
     background: #1f293796;
     color: #60A5FA;
 }
+
+
+
+
+
+.clarity-hero {
+  background:
+    linear-gradient(
+      180deg,
+      #2867b2 0%,
+      #2867b2 24%,
+      #2867b2 51%,
+      #2867b2 76%,
+      #2867b2 100%
+    );
+}
+
+.clarity-glow {
+  background:
+    radial-gradient(
+      ellipse 42% 20% at 7% 55%,
+      rgba(255, 255, 207, 0.95) 0%,
+      rgba(255, 255, 207, 0.45) 38%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 47% 22% at 54% 83%,
+      rgba(255, 255, 222, 0.95) 0%,
+      rgba(255, 255, 222, 0.55) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 35% at 90% 45%,
+      rgba(116, 215, 220, 0.45) 0%,
+      transparent 100%
+    );
+  filter: blur(22px);
+  transform: scale(1.08);
+}
+
+.clarity-lines {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(222, 245, 255, 0.28) 29px,
+      rgba(222, 245, 255, 0.28) 31px,
+      transparent 32px,
+      transparent 43px
+    );
+  opacity: 0.85;
+}
