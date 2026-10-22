@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { PrimaryButton } from "@/components/primary-button";
+import ClarityHero from "../ClarityHero";
 
 interface ServiceType {
   title: string;
@@ -157,22 +158,22 @@ const workflow = [
 
 export const AutomationDetails = () => {
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body">
-      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
+    <div className="w-full min-h-screen text-white dark:bg-neutral-950 dark:text-neutral-100 font-body">
+      <ClarityHero color="bg-amber-600 dark:bg-amber-700">
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 uppercase">
-              <span className="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase bg-white/20 backdrop-blur-2xl px-2 py-1 rounded-full ">
+              <span className="w-2 h-2 rounded-full bg-amber-100 dark:bg-amber-500 animate-pulse" />
               <span>Services / Automation</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-[1.12] font-heading">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight dark:text-white leading-[1.12] font-heading">
               Intelligent automation.
               <br />
               Connected workflows.
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed pt-1">
+            <p className="text-base sm:text-lg text-neutral-50 max-w-2xl text-left leading-relaxed pt-1">
               Eliminate repetitive manual busywork, connect disparate platforms, and
               scale your operational throughput seamlessly with robust automation pipelines.
             </p>
@@ -187,7 +188,7 @@ export const AutomationDetails = () => {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 transition-colors"
+                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800 text-neutral-50 dark:text-neutral-50 transition-colors"
               >
                 <span>View Integrations</span>
                 <ArrowUpRight size={15} />
@@ -195,22 +196,24 @@ export const AutomationDetails = () => {
             </div>
           </div>
 
-          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50 dark:bg-neutral-900/50 max-w-sm">
-            <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider">
+          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-white/30 dark:border-white/10 bg-white/30 dark:bg-white/5 backdrop-blur-2xl shadow-xl shadow-black/5 max-w-sm">
+            <div className="flex items-center gap-2 text-white text-xs font-semibold uppercase tracking-wider">
               <Sparkles size={14} />
               <span>Continuous Execution</span>
             </div>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-white leading-relaxed">
               Resilient workflows with automatic retry mechanisms, webhook validation,
               and live logging dashboards.
             </p>
-            <div className="w-full flex items-center justify-between text-[11px] text-neutral-500 border-t border-neutral-200/60 dark:border-neutral-800/60 pt-3">
+            <div className="w-full flex items-center justify-between text-[11px] text-white border-t border-white/60 dark:border-white/60 pt-3">
               <span>n8n & Make</span>
               <span>REST & GraphQL</span>
               <span>Python & Node</span>
             </div>
           </div>
         </header>
+      </ClarityHero>
+      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
 
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {highlights.map((item, index) => (

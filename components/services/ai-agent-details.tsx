@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { PrimaryButton } from "@/components/primary-button";
+import ClarityHero from "../ClarityHero";
 
 interface ServiceType {
   title: string;
@@ -108,22 +109,26 @@ const highlights = [
   {
     value: "24/7",
     label: "Autonomous Operation",
-    detail: "Agents run non-stop, resolving queries and executing workflows without latency",
+    detail:
+      "Agents run non-stop, resolving queries and executing workflows without latency",
   },
   {
     value: "Multi-LLM",
     label: "Model Flexibility",
-    detail: "Seamless integration across OpenAI GPT-4o, Claude 3.5, Gemini, and local LLMs",
+    detail:
+      "Seamless integration across OpenAI GPT-4o, Claude 3.5, Gemini, and local LLMs",
   },
   {
     value: "Zero Hallucination",
     label: "Strict Grounding",
-    detail: "RAG architecture with vector databases and source-backed validation checks",
+    detail:
+      "RAG architecture with vector databases and source-backed validation checks",
   },
   {
     value: "SOC2 Ready",
     label: "Enterprise Security",
-    detail: "Strict data privacy boundaries ensuring your internal data is never leaked",
+    detail:
+      "Strict data privacy boundaries ensuring your internal data is never leaked",
   },
 ];
 
@@ -156,25 +161,25 @@ const workflow = [
 
 export const AiAgentDetails = () => {
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body">
-      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
+    <div className="w-full min-h-screen text-white dark:bg-neutral-950 dark:text-neutral-100 font-body">
+      <ClarityHero color="bg-purple-600 dark:bg-purple-700">
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 uppercase">
-              <span className="w-2 h-2 rounded-full bg-purple-600 dark:bg-purple-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase bg-white/20 backdrop-blur-2xl px-2 py-1 rounded-full ">
+              <span className="w-2 h-2 rounded-full bg-purple-100 dark:bg-purple-500 animate-pulse" />
               <span>Services / AI Agents</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-[1.12] font-heading">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight dark:text-white leading-[1.12] font-heading">
               Autonomous AI agents.
               <br />
               Tailored to your business.
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed pt-1">
-              Automate repetitive operations, empower your support team, and unlock
-              instant data insights with custom-built artificial intelligence agents,
-              copilots, and reasoning systems.
+            <p className="text-base sm:text-lg text-neutral-50 max-w-2xl text-left leading-relaxed pt-1">
+              Automate repetitive operations, empower your support team, and
+              unlock instant data insights with custom-built artificial
+              intelligence agents, copilots, and reasoning systems.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -187,7 +192,7 @@ export const AiAgentDetails = () => {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 transition-colors"
+                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800 text-neutral-50 dark:text-neutral-50 transition-colors"
               >
                 <span>View AI Work</span>
                 <ArrowUpRight size={15} />
@@ -195,23 +200,24 @@ export const AiAgentDetails = () => {
             </div>
           </div>
 
-          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50 dark:bg-neutral-900/50 max-w-sm">
-            <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider">
+          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-white/30 dark:border-white/10 bg-white/30 dark:bg-white/5 backdrop-blur-2xl shadow-xl shadow-black/5 max-w-sm">
+            <div className="flex items-center gap-2 text-white text-xs font-semibold uppercase tracking-wider">
               <Sparkles size={14} />
               <span>Intelligent Automation</span>
             </div>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-white leading-relaxed">
               Equipped with long-term memory, custom tools, and RAG pipelines to
               handle complex interactions with accuracy and speed.
             </p>
-            <div className="w-full flex items-center justify-between text-[11px] text-neutral-500 border-t border-neutral-200/60 dark:border-neutral-800/60 pt-3">
+            <div className="w-full flex items-center justify-between text-[11px] text-white border-t border-white/60 dark:border-white/60 pt-3">
               <span>LangChain & LangGraph</span>
               <span>OpenAI & Claude</span>
               <span>Vector Search</span>
             </div>
           </div>
         </header>
-
+      </ClarityHero>
+      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {highlights.map((item, index) => (
             <div
@@ -238,7 +244,8 @@ export const AiAgentDetails = () => {
                 AI Agent Solutions
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                Specialized AI systems built to execute real work across your organization.
+                Specialized AI systems built to execute real work across your
+                organization.
               </p>
             </div>
             <span className="text-xs font-semibold px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 w-fit">
@@ -288,7 +295,8 @@ export const AiAgentDetails = () => {
               Agent Development Lifecycle
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              How we take custom agents from concept to high-accuracy production systems.
+              How we take custom agents from concept to high-accuracy production
+              systems.
             </p>
           </div>
 
@@ -322,8 +330,8 @@ export const AiAgentDetails = () => {
               Ready to introduce autonomous AI agents into your business?
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-              Schedule an architecture session with our team to map out how AI can save
-              hundreds of hours of manual work every month.
+              Schedule an architecture session with our team to map out how AI
+              can save hundreds of hours of manual work every month.
             </p>
           </div>
 
