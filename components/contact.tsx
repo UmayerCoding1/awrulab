@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { TextShack } from "./text-shack";
 import { Label } from "./ui/label";

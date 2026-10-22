@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <body>
           <Navbar />
           {children}
-          {/* <Footer /> */}
+          <Footer />
         </body>
       </LayoutWaper>
     </html>

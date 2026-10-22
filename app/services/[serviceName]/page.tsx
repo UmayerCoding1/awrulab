@@ -26,7 +26,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   if (serviceName === "web-development") {
-    return <WebDevelopmentDetails />;
+    return <WebDevelopmentDetails type={serviceName} />;
   }
 
   if (serviceName === "ai-agent") {

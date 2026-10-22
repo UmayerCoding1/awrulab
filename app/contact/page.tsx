@@ -1,26 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { Container } from "@/components/container";
-import { PrimaryButton } from "@/components/primary-button";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
 import { ScheduleMeeting } from "@/components/Schedule-meeting";
+import { SendMessage } from "@/components/contact/send-message";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const contactDetails = [
   {
@@ -51,7 +37,9 @@ const services = [
 ];
 
 export default function ContactPage() {
-  const [selectedService, setSelectedService] = useState<string>("");
+  const searchParams = useSearchParams();
+  const serviceType = searchParams?.get("service") || "";
+  const category = searchParams?.get("serviceCategory") || "";
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors duration-300">
@@ -70,7 +58,8 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed pt-1">
-              Have a project in mind? Fill out the form or book a meeting directly. We respond within 24 hours.
+              Have a project in mind? Fill out the form or book a meeting
+              directly. We respond within 24 hours.
             </p>
           </div>
 
@@ -104,104 +93,16 @@ export default function ContactPage() {
         </header>
 
         <div className="w-full border-t border-neutral-200/70 dark:border-neutral-800/70" />
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <div className="space-y-6">
-            <div className="space-y-1">
-              <h2 className="text-xl font-semibold tracking-tight text-neutral-900 dark:text-white font-heading">
-                Send a Message
-              </h2>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                Tell us about your project and we&apos;ll get back to you shortly.
-              </p>
-            </div>
-
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-2">
-                  <Label htmlFor="first-name">First name</Label>
-                  <Input
-                    id="first-name"
-                    type="text"
-                    placeholder="John"
-                    className="h-10"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="last-name">Last name</Label>
-                  <Input
-                    id="last-name"
-                    type="text"
-                    placeholder="Doe"
-                    className="h-10"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="email">Email address</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="john@example.com"
-                  className="h-10"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="service">Service you need</Label>
-                <Select
-                  onValueChange={(val) => setSelectedService(val ?? "")}
-                  value={selectedService}
-                >
-                  <SelectTrigger id="service" className="w-full h-10">
-                    <SelectValue placeholder="Select a service" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {services.map((s) => (
-                        <SelectItem key={s.value} value={s.value}>
-                          {s.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="budget">Estimated budget</Label>
-                <Input
-                  id="budget"
-                  type="text"
-                  placeholder="e.g. $500 - $2,000"
-                  className="h-10"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="message">Project details</Label>
-                <Textarea
-                  id="message"
-                  placeholder="Describe your project, goals, and any specific requirements..."
-                  className="min-h-32 resize-none"
-                />
-              </div>
-
-              <PrimaryButton showShadow type="submit" className="w-full">
-                <span>Send Message</span>
-                <Send size={14} />
-              </PrimaryButton>
-            </form>
-          </div>
-
+          <SendMessage serviceType={serviceType} category={category} />
           <div className="space-y-6">
             <div className="space-y-1">
               <h2 className="text-xl font-semibold tracking-tight text-neutral-900 dark:text-white font-heading">
                 Book a Meeting
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                Pick a date and time that works for you and we&apos;ll connect directly.
+                Pick a date and time that works for you and we&apos;ll connect
+                directly.
               </p>
             </div>
 
