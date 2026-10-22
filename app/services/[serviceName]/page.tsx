@@ -34,7 +34,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   if (serviceName === "template") {
-    return <TemplateDetails />;
+    return <TemplateDetails type={serviceName} />;
   }
 
   if (serviceName === "automation") {

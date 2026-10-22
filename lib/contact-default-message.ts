@@ -222,73 +222,73 @@ export const contactDefaultMessages = [
   },
   {
     serviceType: "SaaS Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm interested in a SaaS starter template with authentication, billing, database integration, and a dashboard to accelerate my product launch.",
   },
   {
     serviceType: "E-Commerce Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm looking for a ready-to-customize e-commerce template with product listings, shopping cart functionality, and checkout integration.",
   },
   {
     serviceType: "Landing Page Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'd like to explore landing page templates for my product launch, marketing campaign, or waitlist.",
   },
   {
     serviceType: "Dashboard & Admin Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm interested in a dashboard or admin template with data tables, analytics, charts, and user management features.",
   },
   {
     serviceType: "Portfolio & Agency Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm looking for a professional portfolio or agency template that I can customize to showcase my work and services.",
   },
   {
     serviceType: "CMS & Blog Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'd like a CMS or blog template with SEO-friendly pages, content management support, categories, and a clean reading experience.",
   },
   {
     serviceType: "Micro-SaaS Starter Kits",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm interested in a lightweight Micro-SaaS starter kit to validate and launch my software idea faster.",
   },
   {
     serviceType: "Booking & Directory Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm looking for a booking or directory template with search, filters, listing pages, and scheduling functionality.",
   },
   {
     serviceType: "Documentation & Wiki Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'd like a documentation or wiki template with structured navigation, searchable content, code highlighting, and dark mode.",
   },
   {
     serviceType: "Corporate Business Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm interested in a corporate website template to showcase our company, services, team, and case studies.",
   },
   {
     serviceType: "Waitlist & Coming Soon Templates",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'm looking for a waitlist or coming-soon template with signup forms, countdowns, and optional referral features.",
   },
   {
     serviceType: "Mobile-Responsive UI Kits",
-    category: "Template Store",
+    category: "Template",
     message:
       "Hi Awrulab, I'd like to explore a responsive UI kit with reusable components and layouts that I can use to build my application faster.",
   },
@@ -296,9 +296,6 @@ export const contactDefaultMessages = [
 
 export const getContactMessage = (serviceType: string, category: string) => {
   const formatingServiceType = serviceType.trim().replace(/-/g, ' ');
-
-  console.log(formatingServiceType)
-
   return (
     contactDefaultMessages.find(
       (m) => m.category.toLowerCase() === formatingServiceType.toLowerCase().trim() && m.serviceType.toLowerCase() === category.toLowerCase().trim(),
