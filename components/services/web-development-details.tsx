@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { PrimaryButton } from "@/components/primary-button";
+import ClarityHero from "../ClarityHero";
 
 interface ServiceType {
   title: string;
@@ -119,12 +120,14 @@ const highlights = [
   {
     value: "100%",
     label: "Responsive & Accessible",
-    detail: "Flawless user experience across mobile, tablet, and ultra-wide screens",
+    detail:
+      "Flawless user experience across mobile, tablet, and ultra-wide screens",
   },
   {
     value: "Modern",
     label: "Cutting-Edge Stack",
-    detail: "Next.js, TypeScript, Tailwind CSS, and scalable serverless backends",
+    detail:
+      "Next.js, TypeScript, Tailwind CSS, and scalable serverless backends",
   },
 ];
 
@@ -157,25 +160,26 @@ const workflow = [
 
 export const WebDevelopmentDetails = () => {
   return (
-    <div className="w-full min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body">
-      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
+    <div className="w-full min-h-screen text-white dark:bg-neutral-950 dark:text-neutral-100 font-body">
+      <ClarityHero color="bg-blue-600 dark:bg-blue-700">
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 uppercase">
-              <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase bg-white/20 backdrop-blur-2xl px-2 py-1 rounded-full ">
+              <span className="w-2 h-2 rounded-full bg-blue-100 dark:bg-blue-500 animate-pulse" />
               <span>Services / Web Development</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-[1.12] font-heading">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight dark:text-white leading-[1.12] font-heading">
               Scalable web products.
               <br />
               Engineered to perform.
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed pt-1">
-              We design, build, and optimize high-impact websites and web applications
-              tailored to your business objectives, delivering lightning-fast speeds,
-              bulletproof reliability, and intuitive user experiences.
+            <p className="text-base sm:text-lg text-neutral-50 max-w-2xl text-left leading-relaxed pt-1">
+              We design, build, and optimize high-impact websites and web
+              applications tailored to your business objectives, delivering
+              lightning-fast speeds, bulletproof reliability, and intuitive user
+              experiences.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -188,7 +192,7 @@ export const WebDevelopmentDetails = () => {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 transition-colors"
+                className="inline-flex items-center gap-2 px-5 h-12 text-sm font-medium rounded-xl border border-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-800 text-neutral-50 dark:text-neutral-50 transition-colors"
               >
                 <span>View Recent Work</span>
                 <ArrowUpRight size={15} />
@@ -196,23 +200,25 @@ export const WebDevelopmentDetails = () => {
             </div>
           </div>
 
-          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50 dark:bg-neutral-900/50 max-w-sm">
-            <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider">
+          <div className="hidden lg:flex flex-col items-start gap-3 p-6 rounded-2xl border border-white/30 dark:border-white/10 bg-white/30 dark:bg-white/5 backdrop-blur-2xl shadow-xl shadow-black/5 max-w-sm">
+            <div className="flex items-center gap-2 text-white text-xs font-semibold uppercase tracking-wider">
               <Sparkles size={14} />
               <span>Full-Cycle Development</span>
             </div>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Every project comes with production-ready Next.js code, responsive layouts,
-              technical SEO setup, and scalable cloud hosting configurations.
+            <p className="text-xs text-white leading-relaxed">
+              Every project comes with production-ready Next.js code, responsive
+              layouts, technical SEO setup, and scalable cloud hosting
+              configurations.
             </p>
-            <div className="w-full flex items-center justify-between text-[11px] text-neutral-500 border-t border-neutral-200/60 dark:border-neutral-800/60 pt-3">
+            <div className="w-full flex items-center justify-between text-[11px] text-white border-t border-white/60 dark:border-white/60 pt-3">
               <span>Next.js 15 Ready</span>
               <span>TypeScript Strict</span>
               <span>Zero Bloat</span>
             </div>
           </div>
         </header>
-
+      </ClarityHero>
+      <Container className="px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 md:space-y-24">
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {highlights.map((item, index) => (
             <div
@@ -239,7 +245,8 @@ export const WebDevelopmentDetails = () => {
                 Web Development Services
               </h2>
               <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                Comprehensive engineering capabilities tailored to your exact scope.
+                Comprehensive engineering capabilities tailored to your exact
+                scope.
               </p>
             </div>
             <span className="text-xs font-semibold px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 w-fit">
@@ -289,7 +296,8 @@ export const WebDevelopmentDetails = () => {
               Our Development Process
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              A transparent, structured methodology from first conversation to deployment.
+              A transparent, structured methodology from first conversation to
+              deployment.
             </p>
           </div>
 
@@ -323,8 +331,8 @@ export const WebDevelopmentDetails = () => {
               Let&apos;s build your next web application together.
             </h2>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-              Tell us about your project goals and requirements. We will provide a
-              detailed technical roadmap and timeline.
+              Tell us about your project goals and requirements. We will provide
+              a detailed technical roadmap and timeline.
             </p>
           </div>
 
