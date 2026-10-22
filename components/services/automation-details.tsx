@@ -156,7 +156,7 @@ const workflow = [
   },
 ];
 
-export const AutomationDetails = () => {
+export const AutomationDetails = ({ type }: { type: string }) => {
   return (
     <div className="w-full min-h-screen text-white dark:bg-neutral-950 dark:text-neutral-100 font-body">
       <ClarityHero color="bg-amber-600 dark:bg-amber-700">
@@ -253,8 +253,9 @@ export const AutomationDetails = () => {
             {automationServices.map((item, index) => {
               const Icon = item.Icon;
               return (
-                <div
-                  key={index}
+                <Link
+
+href={`/contact?service=${type}&serviceCategory=${item.title}`}                key={index}
                   className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-neutral-900/60 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 hover:shadow-lg dark:hover:shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
                 >
                   <div className="space-y-4">
@@ -279,7 +280,7 @@ export const AutomationDetails = () => {
                       className="transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

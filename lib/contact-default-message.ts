@@ -78,145 +78,145 @@ export const contactDefaultMessages = [
   },
   {
     serviceType: "AI Chatbots",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm interested in building an AI chatbot for my business to answer customer questions and provide automated support using our business information.",
   },
   {
     serviceType: "Workflow Automation",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'd like to automate repetitive business tasks using AI and connect our existing tools to improve operational efficiency.",
   },
   {
     serviceType: "Custom AI Agents",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm looking to build a custom AI agent that can reason through tasks, use tools, and execute multi-step workflows. I'd like to discuss my use case.",
   },
   {
     serviceType: "Customer Support Agents",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'd like to implement an AI customer support agent to handle inquiries, manage support requests, and escalate complex issues when needed.",
   },
   {
     serviceType: "RAG & Knowledge Base Systems",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm interested in building an AI-powered knowledge base that can search our internal documents and provide reliable, context-aware answers.",
   },
   {
     serviceType: "Lead Qualification Agents",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'd like to build an AI lead qualification agent that engages potential customers, collects requirements, and helps schedule sales meetings.",
   },
   {
     serviceType: "Autonomous Task Copilots",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm interested in a custom AI copilot that can assist with business tasks, generate reports, summarize information, and improve team productivity.",
   },
   {
     serviceType: "Document Parsing & Insights",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'd like to automate document processing and data extraction from PDFs, invoices, contracts, or receipts using AI.",
   },
   {
     serviceType: "Multi-Agent Orchestration",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm exploring a multi-agent AI system where specialized agents collaborate to complete complex business workflows. I'd like to discuss the architecture and use case.",
   },
   {
     serviceType: "AI Integrations & Fine-Tuning",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I need help integrating AI models into my existing application or adapting a model to my business requirements. I'd like to discuss the available approaches.",
   },
   {
     serviceType: "Voice & Conversational AI",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'm interested in building a voice-based AI assistant for interactive conversations, automated phone handling, or voice-driven business workflows.",
   },
   {
     serviceType: "Predictive Analytics & Forecasting",
-    category: "AI Agents",
+    category: "AI Agent",
     message:
       "Hi Awrulab, I'd like to explore AI-powered predictive analytics for forecasting business trends, customer behavior, inventory needs, or other key metrics.",
   },
   {
     serviceType: "Process Automation",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like to automate repetitive business processes to reduce manual work, minimize errors, and improve operational efficiency.",
   },
   {
     serviceType: "Third-Party Integrations",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I need to connect multiple SaaS platforms, business applications, or internal systems so they can work together seamlessly.",
   },
   {
     serviceType: "Workflow Optimization",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like to optimize our existing business workflows by identifying bottlenecks and automating time-consuming tasks.",
   },
   {
     serviceType: "Data Sync & Pipelines",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I need a reliable solution to synchronize data across our CRM, analytics, inventory, or other business systems.",
   },
   {
     serviceType: "Zapier & Make Automations",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'm interested in building automated workflows using Zapier or Make, including webhooks, conditional logic, and multi-step integrations.",
   },
   {
     serviceType: "CRM & Lead Pipelines",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like to automate lead capture, qualification, CRM updates, and sales team assignments to improve our lead management process.",
   },
   {
     serviceType: "Email & Notification Systems",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I need an automated email and notification system for business events, customer updates, and internal alerts.",
   },
   {
     serviceType: "Custom Automation Scripts",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like a custom automation script to handle specific repetitive tasks in my workflow. Let's discuss the requirements and implementation.",
   },
   {
     serviceType: "Database Sync & ETL",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I need an ETL or database synchronization pipeline to extract, transform, and consolidate data across different systems.",
   },
   {
     serviceType: "E-Commerce Order Automation",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like to automate e-commerce order processing, fulfillment updates, invoice generation, customer notifications, and inventory synchronization.",
   },
   {
     serviceType: "Cloud Infrastructure Webhooks",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I need event-driven webhooks or serverless automation to process events and handle asynchronous tasks reliably.",
   },
   {
     serviceType: "Automated Reporting & Analytics",
-    category: "Automation & Integration",
+    category: "Automation",
     message:
       "Hi Awrulab, I'd like to automate business reporting by collecting data, generating performance summaries, and delivering scheduled reports to my team.",
   },

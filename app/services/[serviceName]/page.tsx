@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   if (serviceName === "ai-agent") {
-    return <AiAgentDetails />;
+    return <AiAgentDetails type={serviceName} />;
   }
 
   if (serviceName === "template") {
@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   if (serviceName === "automation") {
-    return <AutomationDetails />;
+    return <AutomationDetails type={serviceName} />;
   }
 
   return <ServiceNotFound />;
