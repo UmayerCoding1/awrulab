@@ -42,16 +42,17 @@ export const SendMessage = ({
   category: string;
   serviceType: string;
 }) => {
+    const [selectedService, setSelectedService] = useState<ServiceType>(
+    services.find((s) => s.value === serviceType) || services[0],
+  );
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
-    service: "",
+    service: selectedService.value,
     budget: "",
     projectDetails: "",
   });
-  const [selectedService, setSelectedService] = useState<ServiceType>(
-    services.find((s) => s.value === serviceType) || services[0],
-  );
+
 
   useEffect(() => {
     const message = getContactMessage(selectedService.value, category);
@@ -59,7 +60,11 @@ export const SendMessage = ({
     setFormData((prev) => ({ ...prev, projectDetails: message }));
   }, [category, serviceType]);
 
-  console.log(formData);
+  
+
+  const handleSubmit = async () => {
+    console.log(formData);
+  }
 
   return (
     <div className="space-y-6">
@@ -78,8 +83,11 @@ export const SendMessage = ({
           <Input
             id="name"
             type="text"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             placeholder="John Doe"
+
             className="h-10"
           />
         </div>
@@ -89,6 +97,8 @@ export const SendMessage = ({
           <Input
             id="email"
             type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             required
             placeholder="john@example.com"
             className="h-10"
@@ -98,8 +108,14 @@ export const SendMessage = ({
         <div className="space-y-2">
           <Label htmlFor="service">Service you need</Label>
           <Select
-            // onValueChange={(val) => setSelectedService(val ?? "")}
-            value={selectedService}
+            onValueChange={(val) => {
+              const service = services.find((s) => s.value === val);
+              if (service) {
+                setSelectedService(service);
+                setFormData((prev) => ({ ...prev, service: service.value }));
+              }
+            }}
+            value={selectedService.value}
           >
             <SelectTrigger id="service" className="w-full h-10">
               <SelectValue placeholder="Select a service" />
@@ -121,6 +137,8 @@ export const SendMessage = ({
           <Input
             id="budget"
             type="text"
+            value={formData.budget}
+            onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
             placeholder="e.g. $500 - $2,000"
             className="h-10"
           />
@@ -131,12 +149,15 @@ export const SendMessage = ({
           <Textarea
             id="message"
             value={formData.projectDetails}
+            onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
             placeholder="Describe your project, goals, and any specific requirements..."
             className="min-h-32 resize-none"
           />
         </div>
 
-        <PrimaryButton showShadow type="submit" className="w-full">
+        <PrimaryButton
+        onClick={() =>handleSubmit()}
+        showShadow type="submit" className="w-full">
           <span>Send Message</span>
           <Send size={14} />
         </PrimaryButton>
