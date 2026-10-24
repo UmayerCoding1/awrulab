@@ -1,4 +1,4 @@
-import { Bot, LayoutDashboard, Users, FileText, UserRound, BriefcaseBusiness, Folder, ListTodo, Workflow, FolderOpen, LifeBuoy, LayoutTemplate, ShoppingCart, Receipt, CreditCard, Repeat, MessageSquare, BarChart3, UsersRound, Settings, LucideIcon, MailCheck, CalendarCheck, Clock } from "lucide-react";
+import { Bot, LayoutDashboard, Users, FileText, UserRound, BriefcaseBusiness, Folder, ListTodo, Workflow, FolderOpen, LifeBuoy, LayoutTemplate, ShoppingCart, Receipt, CreditCard, Repeat, MessageSquare, BarChart3, UsersRound, Settings, LucideIcon, MailCheck, CalendarCheck, Clock, Image } from "lucide-react";
 
 export interface AwruLabRoute {
     category: string;
@@ -14,6 +14,7 @@ export const awruLabRoutes: AwruLabRoute[] = [
         category: "Main",
         items: [
             { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
+            { title: "Media", href: "/dashboard/media", icon: Image },
         ],
     },
     {
