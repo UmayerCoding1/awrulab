@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Clock,
   Plus,
@@ -8,9 +8,7 @@ import {
   Save,
   Globe,
   Calendar,
-  AlertCircle,
   CheckCircle2,
-  Loader2,
   Sliders,
   CalendarOff,
 } from "lucide-react";
@@ -19,13 +17,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   DayOfWeek,
-  DaySchedule,
   AvailabilitySettings,
   DateOverride,
   TimeInterval,
+  initialAvailabilitySettings,
+  initialDateOverrides,
 } from "@/moke-data/booking-data";
 import { cn } from "@/lib/utils";
-import DataOverrides from "@/components/dashboard/availability/data-iverrides";
 
 const daysList: { key: DayOfWeek; label: string }[] = [
   { key: "monday", label: "Monday" },
@@ -53,12 +51,12 @@ const durations = [15, 30, 45, 60];
 
 export default function AvailabilityPage() {
   const [activeTab, setActiveTab] = useState<"weekly" | "overrides">("weekly");
-  const [settings, setSettings] = useState<AvailabilitySettings | null>(null);
-  const [overrides, setOverrides] = useState<DateOverride[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [settings, setSettings] = useState<AvailabilitySettings>(
+    initialAvailabilitySettings,
+  );
+  const [overrides, setOverrides] =
+    useState<DateOverride[]>(initialDateOverrides);
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [overrideDate, setOverrideDate] = useState<string>("");
   const [overrideUnavailable, setOverrideUnavailable] = useState<boolean>(true);
@@ -66,89 +64,59 @@ export default function AvailabilityPage() {
   const [overrideIntervals, setOverrideIntervals] = useState<TimeInterval[]>([
     { id: "ovr-init", startTime: "09:00", endTime: "17:00" },
   ]);
-  const [isSavingOverride, setIsSavingOverride] = useState<boolean>(false);
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setIsLoading(true);
-        const res = await fetch("/api/availability");
-        if (!res.ok) throw new Error("Failed to load availability settings");
-        const data = await res.json();
-        setSettings(data.settings);
-        setOverrides(data.overrides || []);
-      } catch (err: any) {
-        setErrorMessage(err.message || "Failed to load data");
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadData();
-  }, []);
 
   const handleToggleDay = (day: DayOfWeek) => {
-    if (!settings) return;
-    const current = settings.schedules[day];
-    const isNowEnabled = !current.isEnabled;
-    const defaultIntervals =
-      current.intervals.length > 0
-        ? current.intervals
-        : [
-            {
-              id: `${day}-${Date.now()}`,
-              startTime: "09:00",
-              endTime: "17:00",
-            },
-          ];
-
-    setSettings({
-      ...settings,
-      schedules: {
-        ...settings.schedules,
-        [day]: {
-          ...current,
-          isEnabled: isNowEnabled,
-          intervals: isNowEnabled ? defaultIntervals : current.intervals,
+    setSettings((prev) => {
+      const current = prev.schedules[day];
+      return {
+        ...prev,
+        schedules: {
+          ...prev.schedules,
+          [day]: {
+            ...current,
+            isEnabled: !current.isEnabled,
+          },
         },
-      },
+      };
     });
   };
 
   const handleAddInterval = (day: DayOfWeek) => {
-    if (!settings) return;
-    const current = settings.schedules[day];
-    const newInterval: TimeInterval = {
-      id: `${day}-${Date.now()}`,
-      startTime: "13:00",
-      endTime: "17:00",
-    };
-
-    setSettings({
-      ...settings,
-      schedules: {
-        ...settings.schedules,
-        [day]: {
-          ...current,
-          intervals: [...current.intervals, newInterval],
+    setSettings((prev) => {
+      const current = prev.schedules[day];
+      return {
+        ...prev,
+        schedules: {
+          ...prev.schedules,
+          [day]: {
+            ...current,
+            intervals: [
+              ...current.intervals,
+              {
+                id: `interval-${Date.now()}`,
+                startTime: "09:00",
+                endTime: "17:00",
+              },
+            ],
+          },
         },
-      },
+      };
     });
   };
 
   const handleRemoveInterval = (day: DayOfWeek, intervalId: string) => {
-    if (!settings) return;
-    const current = settings.schedules[day];
-    const filtered = current.intervals.filter((i) => i.id !== intervalId);
-
-    setSettings({
-      ...settings,
-      schedules: {
-        ...settings.schedules,
-        [day]: {
-          ...current,
-          intervals: filtered,
+    setSettings((prev) => {
+      const current = prev.schedules[day];
+      return {
+        ...prev,
+        schedules: {
+          ...prev.schedules,
+          [day]: {
+            ...current,
+            intervals: current.intervals.filter((i) => i.id !== intervalId),
+          },
         },
-      },
+      };
     });
   };
 
@@ -158,47 +126,26 @@ export default function AvailabilityPage() {
     field: "startTime" | "endTime",
     value: string,
   ) => {
-    if (!settings) return;
-    const current = settings.schedules[day];
-    const updated = current.intervals.map((i) =>
-      i.id === intervalId ? { ...i, [field]: value } : i,
-    );
-
-    setSettings({
-      ...settings,
-      schedules: {
-        ...settings.schedules,
-        [day]: {
-          ...current,
-          intervals: updated,
+    setSettings((prev) => {
+      const current = prev.schedules[day];
+      return {
+        ...prev,
+        schedules: {
+          ...prev.schedules,
+          [day]: {
+            ...current,
+            intervals: current.intervals.map((i) =>
+              i.id === intervalId ? { ...i, [field]: value } : i,
+            ),
+          },
         },
-      },
+      };
     });
   };
 
-  const handleSaveSettings = async () => {
-    if (!settings) return;
-    try {
-      setIsSaving(true);
-      setErrorMessage(null);
-      setSaveSuccess(false);
-
-      const res = await fetch("/api/availability", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(settings),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to save settings");
-
-      setSaveSuccess(true);
-      setTimeout(() => setSaveSuccess(false), 3000);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Could not save availability");
-    } finally {
-      setIsSaving(false);
-    }
+  const handleSaveSettings = () => {
+    setSaveSuccess(true);
+    setTimeout(() => setSaveSuccess(false), 2500);
   };
 
   const handleAddOverrideInterval = () => {
@@ -212,64 +159,30 @@ export default function AvailabilityPage() {
     setOverrideIntervals((prev) => prev.filter((i) => i.id !== id));
   };
 
-  const handleSaveOverride = async (e: React.FormEvent) => {
+  const handleSaveOverride = (e: React.FormEvent) => {
     e.preventDefault();
     if (!overrideDate) return;
 
-    try {
-      setIsSavingOverride(true);
-      setErrorMessage(null);
+    const newOverride: DateOverride = {
+      id: `ovr-${Date.now()}`,
+      date: overrideDate,
+      isUnavailable: overrideUnavailable,
+      reason: overrideReason.trim() || undefined,
+      intervals: overrideUnavailable ? [] : overrideIntervals,
+    };
 
-      const payload = {
-        date: overrideDate,
-        isUnavailable: overrideUnavailable,
-        reason: overrideReason.trim() || undefined,
-        intervals: overrideUnavailable ? [] : overrideIntervals,
-      };
-      console.log(payload);
-
-      const res = await fetch("/api/availability/overrides", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-      if (!res.ok)
-        throw new Error(data.error || "Failed to save date override");
-
-      setOverrides(data.overrides || []);
-      setOverrideDate("");
-      setOverrideReason("");
-      setOverrideUnavailable(true);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Failed to save date override");
-    } finally {
-      setIsSavingOverride(false);
-    }
+    setOverrides((prev) => [newOverride, ...prev]);
+    setOverrideDate("");
+    setOverrideReason("");
+    setOverrideUnavailable(true);
+    setOverrideIntervals([
+      { id: "ovr-init", startTime: "09:00", endTime: "17:00" },
+    ]);
   };
 
-  const handleDeleteOverride = async (id: string) => {
-    try {
-      const res = await fetch(`/api/availability/overrides?id=${id}`, {
-        method: "DELETE",
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to delete override");
-      setOverrides(data.overrides || []);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Failed to remove override");
-    }
+  const handleDeleteOverride = (id: string) => {
+    setOverrides((prev) => prev.filter((o) => o.id !== id));
   };
-
-  if (isLoading) {
-    return (
-      <div className="flex-1 flex flex-col items-center justify-center p-12 text-neutral-500">
-        <Loader2 className="size-8 animate-spin" />
-        <p className="mt-3 text-sm">Loading availability settings...</p>
-      </div>
-    );
-  }
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
@@ -293,26 +206,15 @@ export default function AvailabilityPage() {
           )}
 
           <Button
+            type="button"
             onClick={handleSaveSettings}
-            disabled={isSaving}
             className="flex items-center gap-2 text-xs font-medium h-9"
           >
-            {isSaving ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Save className="size-4" />
-            )}
+            <Save className="size-4" />
             <span>Save Availability</span>
           </Button>
         </div>
       </div>
-
-      {errorMessage && (
-        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
-          <AlertCircle className="size-4 shrink-0" />
-          <span>{errorMessage}</span>
-        </div>
-      )}
 
       <div className="flex items-center gap-2 border-b border-neutral-200 dark:border-neutral-800">
         <button
@@ -344,7 +246,7 @@ export default function AvailabilityPage() {
         </button>
       </div>
 
-      {activeTab === "weekly" && settings && (
+      {activeTab === "weekly" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
             <div className="space-y-1.5">
@@ -367,7 +269,7 @@ export default function AvailabilityPage() {
                         : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800",
                     )}
                   >
-                    {duration} min
+                    {duration} mins
                   </button>
                 ))}
               </div>
@@ -505,7 +407,216 @@ export default function AvailabilityPage() {
         </div>
       )}
 
-      {activeTab === "overrides" && <DataOverrides />}
+      {activeTab === "overrides" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form
+            onSubmit={handleSaveOverride}
+            className="lg:col-span-5 p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-4"
+          >
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                <Calendar className="size-4" />
+                Add Date Override
+              </h3>
+              <p className="text-xs text-neutral-500">
+                Mark specific dates as fully unavailable or override daily working
+                hours.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs font-medium">Select Date *</Label>
+              <Input
+                type="date"
+                required
+                value={overrideDate}
+                onChange={(e) => setOverrideDate(e.target.value)}
+                className="text-xs h-9 bg-neutral-50/50 dark:bg-neutral-950/50"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs font-medium">Override Type</Label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOverrideUnavailable(true)}
+                  className={cn(
+                    "py-2 px-3 rounded-lg border text-xs font-medium transition-all text-center",
+                    overrideUnavailable
+                      ? "bg-red-50 text-red-700 border-red-300 dark:bg-red-950/40 dark:text-red-400 dark:border-red-800"
+                      : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400",
+                  )}
+                >
+                  Unavailable (Off)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOverrideUnavailable(false)}
+                  className={cn(
+                    "py-2 px-3 rounded-lg border text-xs font-medium transition-all text-center",
+                    !overrideUnavailable
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800"
+                      : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400",
+                  )}
+                >
+                  Custom Hours
+                </button>
+              </div>
+            </div>
+
+            {!overrideUnavailable && (
+              <div className="space-y-2 p-3 rounded-lg border border-neutral-100 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-950/50">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs font-medium">Working Intervals</Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
+                    onClick={handleAddOverrideInterval}
+                    className="text-[11px] h-6 flex items-center gap-1"
+                  >
+                    <Plus className="size-3" />
+                    <span>Add</span>
+                  </Button>
+                </div>
+
+                {overrideIntervals.map((interval) => (
+                  <div
+                    key={interval.id}
+                    className="flex items-center gap-2 text-xs"
+                  >
+                    <input
+                      type="time"
+                      value={interval.startTime}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setOverrideIntervals((prev) =>
+                          prev.map((i) =>
+                            i.id === interval.id ? { ...i, startTime: val } : i,
+                          ),
+                        );
+                      }}
+                      className="h-8 px-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-mono"
+                    />
+                    <span className="text-neutral-400">–</span>
+                    <input
+                      type="time"
+                      value={interval.endTime}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setOverrideIntervals((prev) =>
+                          prev.map((i) =>
+                            i.id === interval.id ? { ...i, endTime: val } : i,
+                          ),
+                        );
+                      }}
+                      className="h-8 px-2 rounded-md border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-mono"
+                    />
+                    {overrideIntervals.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleRemoveOverrideInterval(interval.id)
+                        }
+                        className="text-neutral-400 hover:text-red-500 p-1"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <Label className="text-xs font-medium">Reason / Label</Label>
+              <Input
+                type="text"
+                value={overrideReason}
+                onChange={(e) => setOverrideReason(e.target.value)}
+                placeholder="e.g. National Holiday, Conference, Half day"
+                className="text-xs h-9 bg-neutral-50/50 dark:bg-neutral-950/50"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={!overrideDate}
+              className="w-full text-xs font-medium h-9 flex items-center justify-center gap-2"
+            >
+              <Plus className="size-4" />
+              <span>Add Date Override</span>
+            </Button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-3">
+            <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              Active Overrides ({overrides.length})
+            </h3>
+
+            {overrides.length === 0 ? (
+              <div className="p-8 rounded-xl border border-dashed border-neutral-200 dark:border-neutral-800 text-center text-xs text-neutral-500">
+                No date overrides configured. All dates follow the weekly schedule.
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {overrides.map((override) => (
+                  <div
+                    key={override.id}
+                    className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-4"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 font-mono">
+                          {override.date}
+                        </span>
+                        <span
+                          className={cn(
+                            "px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider",
+                            override.isUnavailable
+                              ? "bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-400"
+                              : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400",
+                          )}
+                        >
+                          {override.isUnavailable ? "Unavailable" : "Custom Hours"}
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-neutral-500">
+                        {override.reason ||
+                          (override.isUnavailable
+                            ? "Day off"
+                            : "Special working hours")}
+                        {!override.isUnavailable &&
+                          override.intervals &&
+                          override.intervals.length > 0 && (
+                            <span className="ml-2 font-mono">
+                              (
+                              {override.intervals
+                                .map((i) => `${i.startTime}–${i.endTime}`)
+                                .join(", ")}
+                              )
+                            </span>
+                          )}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteOverride(override.id)}
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                      title="Remove override"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
