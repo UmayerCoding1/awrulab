@@ -58,8 +58,10 @@ const AvailabilitySetting = () => {
     initialAvailabilitySettings,
   );
   const [openAddIntervalModal, setOpenAddIntervalModal] = useState<boolean>(false);
+  const [selectedIntervalDayId, setSelectedIntervalDayId] = useState<string>("");
   const { availabilitySettings } = useAvailability();
-  const { weeklySchedule, isPending } = useWeeklySchedule();
+  const { weeklySchedule, isPending, refetch } = useWeeklySchedule();
+
 
 
 
@@ -83,7 +85,7 @@ const AvailabilitySetting = () => {
   if (isPending) {
     return <div className="flex items-center justify-center h-screen"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-neutral-500"></div></div>
   }
-
+  console.log(weeklySchedule)
 
   return <>
 
@@ -227,45 +229,49 @@ const AvailabilitySetting = () => {
                 variant="ghost"
                 size="xs"
                 onClick={() => {
-                  setOpenAddIntervalModal(true)
+                  setOpenAddIntervalModal(true);
+                  setSelectedIntervalDayId(day.id)
                 }}
                 className="flex items-center gap-1 text-[11px] text-neutral-600 dark:text-neutral-400 border border-dashed border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 cursor-pointer"
               >
                 <Plus className="size-3" />
                 <span>Add Interval</span>
               </Button>
+
+
+
             </div>
+
+
           )}
         </div>)}
 
 
 
-        <Activity mode={openAddIntervalModal ? "visible" : "hidden"}>
-          <div className="fixed top-0 left-0 w-full h-screen bg-black/10 backdrop-blur-[3px] z-50 flex items-center justify-center">
-            <EditIntervalDialog
-              open={openAddIntervalModal}
-              onOpenChange={setOpenAddIntervalModal}
-              interval={{
-                date: "ss",
-                startTime: "",
-                endTime: "",
-                id: "",
-                scheduleId: "",
-                slotId: "",
-              }}
-              onSubmit={handleAddScheduleInterval}
-            />
-            <X onClick={() => {
-              setOpenAddIntervalModal(false)
-            }} />
-          </div>
-        </Activity>
+
 
 
       </div>
     </div>
 
-
+    <Activity mode={openAddIntervalModal ? "visible" : "hidden"}>
+      <div className="fixed top-0 left-0 w-full h-screen bg-black/10 backdrop-blur-[3px] z-50 flex items-center justify-center">
+        <EditIntervalDialog
+          open={openAddIntervalModal}
+          onOpenChange={setOpenAddIntervalModal}
+          interval={{
+            date: "",
+            startTime: "",
+            endTime: "",
+            weeklyScheduleId: selectedIntervalDayId,
+          }}
+          refetch={refetch}
+        />
+        <X onClick={() => {
+          setOpenAddIntervalModal(false)
+        }} />
+      </div>
+    </Activity>
 
   </>
 };

@@ -17,7 +17,7 @@ export default function useAvailability() {
 }
 
 export function useWeeklySchedule() {
-    const { data: weeklySchedule, isPending, error } = useQuery({
+    const { data: weeklySchedule, isPending, error, refetch } = useQuery({
         queryKey: ["availability", "weekly-schedule"],
         queryFn: async () => {
             const { data } = await axiosInstance.get(
@@ -30,5 +30,5 @@ export function useWeeklySchedule() {
         gcTime: 10 * 60 * 1000,
     });
 
-    return { weeklySchedule, isPending, error }
+    return { weeklySchedule, isPending, error, refetch }
 }

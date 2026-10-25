@@ -12,28 +12,27 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import axiosInstance from "@/lib/axios";
 
 export interface Interval {
   date: string;
   startTime: string;
   endTime: string;
-  id: string;
-  scheduleId: string;
-  slotId: string;
+  weeklyScheduleId: string;
 }
 
 export interface EditIntervalDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   interval: Interval | null;
-  onSubmit: (values: { startTime: string; endTime: string }) => void;
+  refetch: () => void;
 }
 
 export function EditIntervalDialog({
   open,
   onOpenChange,
   interval,
-  onSubmit,
+  refetch
 }: EditIntervalDialogProps) {
   const [startTime, setStartTime] = useState<string>("");
   const [endTime, setEndTime] = useState<string>("");
@@ -63,22 +62,41 @@ export function EditIntervalDialog({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault();
 
-    if (!startTime || !endTime) {
-      setError("Start time and end time are required.");
-      return;
+      if (!startTime || !endTime) {
+        setError("Start time and end time are required.");
+        return;
+      }
+
+      if (startTime >= endTime) {
+        setError("End time must be later than start time.");
+        return;
+      }
+      const intervalData: Interval = {
+        date: new Date().toLocaleDateString("en-CA", {
+          timeZone: "Asia/Dhaka",
+        }),
+        startTime,
+        endTime,
+        weeklyScheduleId: interval?.weeklyScheduleId!
+      }
+
+
+      // api call
+      const { data } = await axiosInstance.post('/availability/add-schedule-interval', intervalData);
+
+      if (data.success) {
+        console.log(data)
+        setError("");
+        onOpenChange(false);
+        refetch();
+      }
+    } catch (error: any) {
+      setError(error.response.data.message || "Failed to update interval");
     }
-
-    if (startTime >= endTime) {
-      setError("End time must be later than start time.");
-      return;
-    }
-
-    setError("");
-    onSubmit({ startTime, endTime });
-    onOpenChange(false);
   };
 
   return (
