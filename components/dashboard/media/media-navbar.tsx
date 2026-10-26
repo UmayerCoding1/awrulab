@@ -8,7 +8,7 @@ export default function MediaNavbar() {
             <AssetSearch />
 
             <div className='flex gap-x-4 items-center'>
-                <Settings size={20} className='cursor-pointer text-neutral-700' />
+                <Settings size={15} className='cursor-pointer text-neutral-700 hover:text-black' />
                 <PrimaryButton className='h-10 min-h-10 rounded-md text-sm' childBtnStyleClass='rounded-md'>
                     <Plus size={13} />
                     Create New
