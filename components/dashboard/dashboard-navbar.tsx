@@ -5,19 +5,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
     Menu,
-    ChevronDown,
-    Check,
     Search,
     Bell,
-    Plus,
     ChevronRight,
     Command,
 } from 'lucide-react'
 import ThemeToggle from '@/components/theme-toggle'
-import { cn } from '@/lib/utils'
-import { useDashboard, WorkspaceType } from '@/components/dashboard/dashboard-context'
-import { Logo } from '../logo'
+import { useDashboard, } from '@/components/dashboard/dashboard-context'
 import { Workspace } from '../Workspace'
+import { UserDropdown } from './user-profile-dropdown'
 
 export const DashboardNavbar = () => {
     const { toggleMobileSidebar, workspace, setWorkspace } = useDashboard()
@@ -84,9 +80,7 @@ export const DashboardNavbar = () => {
                     <ThemeToggle />
                 </div>
 
-                <div className="size-8 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-semibold text-xs shadow-xs">
-                    U
-                </div>
+                <UserDropdown />
             </div>
         </header>
     )

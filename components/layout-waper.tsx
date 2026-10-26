@@ -7,28 +7,15 @@ import { ThemeProvider } from "@/provider/theme-provider"
 import { ToastProvider } from "@/provider/toster-provider"
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
+import { keyboardShortcuts } from '@/config/keyboard-shortcuts'
 
 
 const queryClient = new QueryClient()
 export const LayoutWaper = ({ children }: { children: React.ReactNode }) => {
-    const router = useRouter();
+    useKeyboardShortcuts(keyboardShortcuts)
 
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (
-                e.ctrlKey &&
-                e.key.toLowerCase() === 'm' &&
-                !e.repeat
-            ) {
-                e.preventDefault()
-                router.push('/dashboard/media')
-            }
-        }
-        window.addEventListener('keydown', handleKeyDown)
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown)
-        }
-    }, [router])
+
     return (
         <QueryClientProvider client={queryClient}>
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
