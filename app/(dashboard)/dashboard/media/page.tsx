@@ -1,11 +1,10 @@
-import MediaNavbar from '@/components/dashboard/media/media-navbar'
-import { MediaOverview } from '@/components/dashboard/media/media-overview'
+import { MediaContent } from "@/components/dashboard/media/media";
+
 
 export default function page() {
     return (
         <div>
-            <MediaNavbar />
-            <MediaOverview />
+            <MediaContent />
         </div>
     )
 }
