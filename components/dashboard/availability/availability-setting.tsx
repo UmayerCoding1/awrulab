@@ -61,7 +61,7 @@ const AvailabilitySetting = () => {
   const [selectedIntervalDayId, setSelectedIntervalDayId] = useState<string>("");
   const { availabilitySettings } = useAvailability();
   const { weeklySchedule, isPending, refetch } = useWeeklySchedule();
-
+  const [days, setDays] = useState<WeeklyScheduleProps[]>([]);
 
 
 
@@ -77,9 +77,22 @@ const AvailabilitySetting = () => {
   }, [availabilitySettings]);
 
 
-  const handleAddScheduleInterval = () => {
+  useEffect(() => {
+    if (weeklySchedule) {
+      setDays(weeklySchedule);
+    }
+  }, [weeklySchedule]);
 
-  }
+  const handleToggleDay = (dayId: string) => {
+    setDays((prevDays) =>
+      prevDays.map((day) =>
+        day.id === dayId
+          ? { ...day, isEnabled: !day.isEnabled }
+          : day
+      )
+    );
+
+  };
 
 
   if (isPending) {
@@ -139,7 +152,7 @@ const AvailabilitySetting = () => {
       </div>
 
       <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 divide-y divide-neutral-100 dark:divide-neutral-800 overflow-hidden">
-        {weeklySchedule.map((day: WeeklyScheduleProps) => <div
+        {days.map((day: WeeklyScheduleProps) => <div
           key={day.id}
           className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 transition-colors hover:bg-neutral-50/50 dark:hover:bg-neutral-950/30"
         >
@@ -148,7 +161,7 @@ const AvailabilitySetting = () => {
               type="checkbox"
               id={`day-${day.id}`}
               checked={day.isEnabled}
-              //   onChange={() => handleToggleDay(key)}
+              onChange={() => handleToggleDay(day.id)}
               className="size-4 rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-neutral-900 dark:focus:ring-white"
             />
             <label
