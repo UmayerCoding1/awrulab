@@ -13,10 +13,10 @@ const SpanBoldText = ({ children }: { children: React.ReactNode }) => {
 
 export const MediaOverview = () => {
     return (
-        <div className="border-b px-6 py-2 space-y-">
+        <div className="border-b px-6 py-2 space-y-4">
             <div className="flex items-center justify-between ">
                 <p className='text-lg font-semibold'>Storage Overview</p>
-                <p className='text-neutral-400 text-sm font-medium'>You&apos;ve used <SpanBoldText>2.8 GB</SpanBoldText> of <SpanBoldText>20 GB</SpanBoldText>. Keep your storage optimized to avoid extra cost.</p>
+                <p className='text-neutral-400 text-sm font-medium flex'>You&apos;ve used <SpanBoldText>2.8 GB</SpanBoldText> of <SpanBoldText>20 GB</SpanBoldText>. <span className="hidden lg:flex"> Keep your storage optimized to avoid extra cost.</span></p>
             </div>
 
             <StoragePipeline

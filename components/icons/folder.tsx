@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils'
 import React from 'react'
 
 interface FolderProps {
+    id: string
     name?: string;
     lastModified?: string;
     totalFile?: number
@@ -14,7 +15,7 @@ export const FolderIcon = ({ totalFile = 3, name, lastModified }: FolderProps) =
 
 
                 <div className='flex w-full h-full px-4 pb-4 pt-2 relative'>
-                    {Array.from({ length: totalFile >= 3 ? totalFile : 1 }).map((_, i) => (
+                    {Array.from({ length: totalFile >= 3 ? 3 : 1 }).map((_, i) => (
                         <div key={i} className={cn(
                             'bg-white h-[85%] rounded-lg -rotate-6 absolute border flex flex-col justify-between px-2 py-1 ',
                             i === 0 && 'left-4 bottom-[3px]  z-15',
@@ -30,7 +31,7 @@ export const FolderIcon = ({ totalFile = 3, name, lastModified }: FolderProps) =
                 </div>
 
 
-                <div className=' w-50  h-[80%] absolute bottom-0 -left-2 z-50  rounded-[10px] flex overflow-hidden'>
+                <div className=' w-50  h-[80%] absolute bottom-0 -left-2 z-40  rounded-[10px] flex overflow-hidden'>
                     <div className='w-[60%] h-full bg-linear-to-b from-[#5DA7DC]/40 to-[#5DA7DC]  rounded-tr-[20px]'></div>
                     <div className='w-[40%] h-[80]  bg-linear-to-b from-[#5DA7DC]/40 to-[#5DA7DC] absolute bottom-0 right-1 rounded-tl-[2px] rounded-tr-[20px]'></div>
                 </div>

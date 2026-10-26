@@ -9,7 +9,7 @@ export const MediaContent = () => {
         <div>
             <MediaNavbar />
             <MediaOverview />
-            {/* <MediaFilter /> */}
+            <MediaFilter />
             <MediaFolders />
         </div>
     )

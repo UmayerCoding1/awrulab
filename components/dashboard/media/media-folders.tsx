@@ -26,10 +26,11 @@ export const folders = [
 
 export const MediaFolders = () => {
     return (
-        <div className='grid grid-cols-5 gap-6'>
-            {folders.map((folder, i) => (
-                <div key={i} >
+        <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-6 gap-4 sm:gap-6 px-6 py-6'>
+            {folders.map((folder) => (
+                <div key={folder.id} className='flex justify-center'>
                     <FolderIcon
+                        id={folder.id}
                         name={folder.name}
                         totalFile={folder.totalFile}
                         lastModified={folder.lastModified}
