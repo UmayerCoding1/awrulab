@@ -15,6 +15,9 @@ export interface KeyboardShortcut {
     mod?: boolean
     allowInInput?: boolean
     preventDefault?: boolean
+    title?: string
+    description?: string
+    category?: string
 }
 
 export function useKeyboardShortcuts(
