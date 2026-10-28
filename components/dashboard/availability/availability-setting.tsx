@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import useAvailability, { useWeeklySchedule } from "@/hooks/useAvailability";
 import { cn } from "@/lib/utils";
-import { AvailabilitySettings, DayOfWeek, initialAvailabilitySettings } from "@/moke-data/booking-data";
+import { AvailabilitySettings, DayOfWeek } from "@/moke-data/booking-data";
 import { Clock, Globe, Plus, Trash2, X } from "lucide-react";
 import { Activity, useEffect, useState } from "react";
 import { EditIntervalDialog } from "./edit-interval-dialog";
@@ -54,9 +54,7 @@ interface Interval {
 
 
 const AvailabilitySetting = () => {
-  const [settings, setSettings] = useState<AvailabilitySettings>(
-    initialAvailabilitySettings,
-  );
+  const [settings, setSettings] = useState<AvailabilitySettings | null>(null);
   const [openAddIntervalModal, setOpenAddIntervalModal] = useState<boolean>(false);
   const [selectedIntervalDayId, setSelectedIntervalDayId] = useState<string>("");
   const { availabilitySettings } = useAvailability();
@@ -68,8 +66,8 @@ const AvailabilitySetting = () => {
 
   useEffect(() => {
     try {
-      if (availabilitySettings) {
-        setSettings({ ...settings, meetingDuration: availabilitySettings.meetingDuration, timezone: availabilitySettings.timezone });
+      if (availabilitySettings && typeof availabilitySettings === "object") {
+        setSettings(availabilitySettings);
       }
     } catch (error) {
       console.log(error)
@@ -114,12 +112,12 @@ const AvailabilitySetting = () => {
               <button
                 key={duration}
                 type="button"
-                onClick={() =>
-                  setSettings({ ...settings, meetingDuration: duration })
-                }
+                // onClick={() =>
+                //   setSettings({ ...(settings || {}), meetingDuration: duration })
+                // }
                 className={cn(
                   "py-2 rounded-lg border text-xs font-medium transition-all text-center",
-                  settings.meetingDuration === duration
+                  settings?.meetingDuration === duration
                     ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white shadow-xs"
                     : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800",
                 )}
@@ -136,10 +134,8 @@ const AvailabilitySetting = () => {
             Default Timezone
           </Label>
           <select
-            value={settings.timezone}
-            onChange={(e) =>
-              setSettings({ ...settings, timezone: e.target.value })
-            }
+            value={settings?.timezone || ""}
+
             className="w-full h-9 px-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-medium outline-none focus:border-neutral-400 dark:focus:border-neutral-600"
           >
             {timezones.map((tz) => (
@@ -152,7 +148,7 @@ const AvailabilitySetting = () => {
       </div>
 
       <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 divide-y divide-neutral-100 dark:divide-neutral-800 overflow-hidden">
-        {days.map((day: WeeklyScheduleProps) => <div
+        {days?.length > 0 && days.map((day: WeeklyScheduleProps) => <div
           key={day.id}
           className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 transition-colors hover:bg-neutral-50/50 dark:hover:bg-neutral-950/30"
         >
