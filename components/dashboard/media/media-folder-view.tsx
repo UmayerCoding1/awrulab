@@ -16,10 +16,14 @@ import {
     Filter,
     HardDrive,
     Plus,
+    EllipsisVertical,
+    Pencil,
+    Share2,
+    Info,
+    Trash2,
 } from 'lucide-react'
 import type { Folder, MediaFile } from '@/moke-data/media-data'
 import {
-    MediaFileTypeIcon,
     MediaFileTypeBadge,
     MediaFileTypeBox,
     getFileTypeMeta,
@@ -40,6 +44,8 @@ import {
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DocumentIcon, ImageIcon, VideoIcon } from '@/components/svg'
 
 interface MediaFolderViewProps {
     folder: Folder
@@ -81,7 +87,7 @@ const getExtension = (name: string): string => {
 export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProps) {
     const [searchQuery, setSearchQuery] = useState('')
     const [activeFilter, setActiveFilter] = useState<string>('all')
-    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+    const [viewMode, setViewMode] = useState<'grid' | 'list'>('list')
     const [sortBy, setSortBy] = useState<SortOption>('date-desc')
     const [selectedFile, setSelectedFile] = useState<MediaFile | null>(null)
     const [copiedUrl, setCopiedUrl] = useState<string | null>(null)
@@ -111,51 +117,24 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
         return counts
     }, [localFiles])
 
-    const filterOptions: { id: string; label: string; type?: MainFileType }[] = [
-        { id: 'all', label: 'All Files' },
-        { id: 'image', label: 'Images', type: 'image' },
-        { id: 'video', label: 'Videos', type: 'video' },
-        { id: 'document', label: 'Documents', type: 'document' },
-        { id: 'audio', label: 'Audio', type: 'audio' },
-        { id: 'archive', label: 'Archives', type: 'archive' },
-    ]
+    const filterOptions: { id: string; label: string; type?: MainFileType, icon: React.ReactNode }[] = [
+        { id: 'image', label: 'Images', type: 'image', icon: <ImageIcon className='w-4 h-4' /> },
+        { id: 'video', label: 'Videos', type: 'video', icon: <VideoIcon className='w-4 h-4' /> },
+        { id: 'document', label: 'Documents', type: 'document', icon: <DocumentIcon className='w-4 h-4' /> },
+        // { id: 'audio', label: 'Audio', type: 'audio', icon: <IconAudio /> },
+        // { id: 'archive', label: 'Archives', type: 'archive', icon: <IconArchive /> },
+    ];
 
-    const filteredFiles = useMemo(() => {
-        let result = localFiles.filter((file) => {
-            const matchesType =
-                activeFilter === 'all' || file.fileType === activeFilter
 
-            const query = searchQuery.trim().toLowerCase()
-            if (!query) return matchesType
+    const fileActions = [
+        { label: "Download", icon: Download },
+        { label: "Rename", icon: Pencil, shortcut: 'Ctrl+Alt+E' },
+        { label: "Share", icon: Share2 },
+        { label: "Information", icon: Info },
+        { label: "Move to trash", icon: Trash2, destructive: true },
+    ];
 
-            const matchesName = file.name.toLowerCase().includes(query)
-            const matchesMime = file.mimeType.toLowerCase().includes(query)
-            const matchesTags = file.tags?.some((t) => t.toLowerCase().includes(query))
 
-            return matchesType && (matchesName || matchesMime || matchesTags)
-        })
-
-        result.sort((a, b) => {
-            switch (sortBy) {
-                case 'name-asc':
-                    return a.name.localeCompare(b.name)
-                case 'name-desc':
-                    return b.name.localeCompare(a.name)
-                case 'size-desc':
-                    return b.size - a.size
-                case 'size-asc':
-                    return a.size - b.size
-                case 'date-desc':
-                    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-                case 'date-asc':
-                    return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-                default:
-                    return 0
-            }
-        })
-
-        return result
-    }, [localFiles, activeFilter, searchQuery, sortBy])
 
     const handleCopyUrl = (url: string) => {
         navigator.clipboard.writeText(url)
@@ -236,6 +215,92 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                     </div>
 
                     <div className="flex items-center gap-2">
+
+                        <div className="flex items-center  gap-2">
+                            <div className="relative w-full sm:w-64">
+                                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                                <Input
+                                    placeholder="Search in this folder..."
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="h-8 pl-8 pr-7 text-xs bg-background"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                    >
+                                        <X className="size-3" />
+                                    </button>
+                                )}
+                            </div>
+
+                            <div>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger render={<Button variant="outline">
+                                        Type
+                                    </Button>} />
+                                    <DropdownMenuContent className={'w-40'} align='start'>
+                                        <DropdownMenuGroup>
+                                            {/* <DropdownMenuLabel></DropdownMenuLabel> */}
+                                            {filterOptions.map((option) => (
+                                                <DropdownMenuLabel key={option.id} className='flex items-center gap-1'>
+                                                    {option.icon}
+                                                    {option.label}
+                                                </DropdownMenuLabel>
+                                            ))}
+                                        </DropdownMenuGroup>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+
+
+                            <div className="flex items-center gap-1 border rounded-lg p-0.5 bg-background shrink-0">
+                                <select
+                                    value={sortBy}
+                                    onChange={(e) => setSortBy(e.target.value as SortOption)}
+                                    className="h-7 px-2 text-xs bg-transparent border-0 outline-none text-muted-foreground hover:text-foreground cursor-pointer"
+                                    aria-label="Sort files"
+                                >
+                                    <option value="date-desc">Newest First</option>
+                                    <option value="date-asc">Oldest First</option>
+                                    <option value="name-asc">Name (A-Z)</option>
+                                    <option value="name-desc">Name (Z-A)</option>
+                                    <option value="size-desc">Size (Large)</option>
+                                    <option value="size-asc">Size (Small)</option>
+                                </select>
+                            </div>
+
+                            <div className="flex items-center border rounded-lg p-0.5 bg-background shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('grid')}
+                                    className={cn(
+                                        'p-1.5 rounded-md transition-colors',
+                                        viewMode === 'grid'
+                                            ? 'bg-muted text-foreground'
+                                            : 'text-muted-foreground hover:text-foreground'
+                                    )}
+                                    aria-label="Grid view"
+                                >
+                                    <Grid className="size-3.5" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('list')}
+                                    className={cn(
+                                        'p-1.5 rounded-md transition-colors',
+                                        viewMode === 'list'
+                                            ? 'bg-muted text-foreground'
+                                            : 'text-muted-foreground hover:text-foreground'
+                                    )}
+                                    aria-label="List view"
+                                >
+                                    <List className="size-3.5" />
+                                </button>
+                            </div>
+                        </div>
                         <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
                             <DialogTrigger
                                 render={
@@ -297,7 +362,7 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                                                                 : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground'
                                                         )}
                                                     >
-                                                        <Icon className="size-4" />
+
                                                         <span className="capitalize">{type}</span>
                                                     </button>
                                                 )
@@ -323,117 +388,11 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                     </div>
                 </div>
 
-                <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-hide">
-                        {filterOptions.map((filter) => {
-                            const isActive = activeFilter === filter.id
-                            const count = countsByType[filter.id] ?? 0
 
-                            return (
-                                <button
-                                    key={filter.id}
-                                    type="button"
-                                    onClick={() => setActiveFilter(filter.id)}
-                                    className={cn(
-                                        'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 border',
-                                        isActive
-                                            ? 'bg-primary text-primary-foreground border-primary shadow-xs'
-                                            : 'bg-background text-muted-foreground border-border hover:bg-muted hover:text-foreground'
-                                    )}
-                                >
-                                    {filter.type && (
-                                        <MediaFileTypeIcon
-                                            type={filter.type}
-                                            size={13}
-                                            className={isActive ? 'text-primary-foreground' : undefined}
-                                        />
-                                    )}
-                                    <span>{filter.label}</span>
-                                    <span
-                                        className={cn(
-                                            'rounded-full px-1.5 py-0.2 text-[10px] font-semibold tabular-nums',
-                                            isActive
-                                                ? 'bg-primary-foreground/20 text-primary-foreground'
-                                                : 'bg-muted text-muted-foreground'
-                                        )}
-                                    >
-                                        {count}
-                                    </span>
-                                </button>
-                            )
-                        })}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <div className="relative w-full sm:w-64">
-                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-                            <Input
-                                placeholder="Search in this folder..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                className="h-8 pl-8 pr-7 text-xs bg-background"
-                            />
-                            {searchQuery && (
-                                <button
-                                    type="button"
-                                    onClick={() => setSearchQuery('')}
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                                >
-                                    <X className="size-3" />
-                                </button>
-                            )}
-                        </div>
-
-                        <div className="flex items-center gap-1 border rounded-lg p-0.5 bg-background shrink-0">
-                            <select
-                                value={sortBy}
-                                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="h-7 px-2 text-xs bg-transparent border-0 outline-none text-muted-foreground hover:text-foreground cursor-pointer"
-                                aria-label="Sort files"
-                            >
-                                <option value="date-desc">Newest First</option>
-                                <option value="date-asc">Oldest First</option>
-                                <option value="name-asc">Name (A-Z)</option>
-                                <option value="name-desc">Name (Z-A)</option>
-                                <option value="size-desc">Size (Large)</option>
-                                <option value="size-asc">Size (Small)</option>
-                            </select>
-                        </div>
-
-                        <div className="flex items-center border rounded-lg p-0.5 bg-background shrink-0">
-                            <button
-                                type="button"
-                                onClick={() => setViewMode('grid')}
-                                className={cn(
-                                    'p-1.5 rounded-md transition-colors',
-                                    viewMode === 'grid'
-                                        ? 'bg-muted text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                )}
-                                aria-label="Grid view"
-                            >
-                                <Grid className="size-3.5" />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setViewMode('list')}
-                                className={cn(
-                                    'p-1.5 rounded-md transition-colors',
-                                    viewMode === 'list'
-                                        ? 'bg-muted text-foreground'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                )}
-                                aria-label="List view"
-                            >
-                                <List className="size-3.5" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <div className="flex-1 p-4 sm:p-6">
-                {filteredFiles.length === 0 ? (
+                {localFiles.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-20 text-center">
                         <div className="size-16 rounded-2xl bg-muted/60 flex items-center justify-center text-muted-foreground mb-4">
                             <Filter className="size-8 stroke-[1.5]" />
@@ -462,7 +421,7 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                     </div>
                 ) : viewMode === 'grid' ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
-                        {filteredFiles.map((file) => {
+                        {localFiles.map((file) => {
                             const meta = getFileTypeMeta(file.fileType)
                             const ext = getExtension(file.name)
 
@@ -568,14 +527,13 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                                 <thead className="border-b bg-muted/40 font-semibold text-muted-foreground">
                                     <tr>
                                         <th className="px-4 py-3">File Name</th>
-                                        <th className="px-4 py-3">Main Type</th>
                                         <th className="px-4 py-3">Size</th>
                                         <th className="px-4 py-3">Date Added</th>
                                         <th className="px-4 py-3 text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-border">
-                                    {filteredFiles.map((file) => {
+                                    {localFiles.map((file) => {
                                         const ext = getExtension(file.name)
 
                                         return (
@@ -588,31 +546,20 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                                                     <div className="flex items-center gap-3">
                                                         <MediaFileTypeBox
                                                             type={file.fileType}
-                                                            size="sm"
+                                                            className='w-5 h-5'
                                                         />
                                                         <div className="min-w-0">
                                                             <div className="flex items-center gap-1.5">
                                                                 <p className="font-semibold text-foreground truncate max-w-xs sm:max-w-md">
                                                                     {file.name}
                                                                 </p>
-                                                                {ext && (
-                                                                    <span className="px-1 py-0.2 rounded bg-muted border text-[9px] font-bold text-muted-foreground uppercase">
-                                                                        {ext}
-                                                                    </span>
-                                                                )}
+
                                                             </div>
-                                                            <p className="text-[11px] text-muted-foreground truncate">
-                                                                {file.mimeType}
-                                                            </p>
+
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-4 py-3 whitespace-nowrap">
-                                                    <MediaFileTypeBadge
-                                                        type={file.fileType}
-                                                        size="sm"
-                                                    />
-                                                </td>
+
                                                 <td className="px-4 py-3 whitespace-nowrap text-muted-foreground tabular-nums">
                                                     {formatBytes(file.size)}
                                                 </td>
@@ -621,29 +568,53 @@ export function MediaFolderView({ folder, allFolders = [] }: MediaFolderViewProp
                                                 </td>
                                                 <td className="px-4 py-3 text-right whitespace-nowrap">
                                                     <div
-                                                        className="flex items-center justify-end gap-1"
+                                                        className="flex items-center justify-end"
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setSelectedFile(file)}
-                                                            className="p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                                                            title="View details"
-                                                        >
-                                                            <Eye className="size-3.5" />
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => handleCopyUrl(file.url)}
-                                                            className="p-1.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                                                            title="Copy file URL"
-                                                        >
-                                                            {copiedUrl === file.url ? (
-                                                                <Check className="size-3.5 text-emerald-600" />
-                                                            ) : (
-                                                                <Copy className="size-3.5" />
-                                                            )}
-                                                        </button>
+                                                        <DropdownMenu>
+                                                            <DropdownMenuTrigger
+                                                                render={
+                                                                    <Button
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        className="size-8 text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300"
+                                                                    >
+                                                                        <EllipsisVertical size={16} />
+                                                                    </Button>
+                                                                }
+                                                            />
+
+                                                            <DropdownMenuContent className="w-80" align="end">
+                                                                <DropdownMenuGroup>
+                                                                    {fileActions.map((action) => {
+                                                                        const Icon = action.icon;
+
+                                                                        return (
+                                                                            <DropdownMenuItem
+                                                                                key={action.label}
+                                                                                onClick={() => {
+                                                                                    console.log(action.label);
+                                                                                }}
+                                                                                className={cn(
+                                                                                    ' flex items-center justify-between cursor-pointer my-2',
+                                                                                )}
+                                                                            >
+                                                                                <div className="flex items-center gap-">
+                                                                                    <Icon size={15} className="mr-2" />
+                                                                                    {action.label}
+                                                                                </div>
+
+                                                                                <div>
+                                                                                    {action.destructive && <p className='text-xs font-medium text-neutral-600 dark:text-neutral-400'>Delete</p>}
+                                                                                    {action.shortcut && <p className='text-xs font-medium text-neutral-600 dark:text-neutral-400'>{action.shortcut}</p>}
+                                                                                </div>
+
+                                                                            </DropdownMenuItem>
+                                                                        );
+                                                                    })}
+                                                                </DropdownMenuGroup>
+                                                            </DropdownMenuContent>
+                                                        </DropdownMenu>
                                                     </div>
                                                 </td>
                                             </tr>
