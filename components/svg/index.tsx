@@ -39,3 +39,85 @@ export const IconGoogle = ({ className }: { className?: string }) => {
         </svg>
     )
 }
+
+
+export const VideoIcon = ({ className }: { className?: string }) => {
+    return <svg
+        height="24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("yLKXEe Q6yead L1hHpb ", className)}
+        viewBox="3 3 18 18"
+        fill="none"
+    >
+        <title>Video</title>
+        <g>
+            <rect x="2" y="4" width="20" height="16" rx="3" fill="#FC413D" />
+            <path
+                d="M4.72361 7.44721L3 4H6L7.6382 7.27639C7.80442 7.60884 7.56267 8 7.19098 8H5.61803C5.23926 8 4.893 7.786 4.72361 7.44721Z"
+                fill="white"
+            />
+            <path
+                d="M10.7236 7.44721L9 4H12L13.6382 7.27639C13.8044 7.60884 13.5627 8 13.191 8H11.618C11.2393 8 10.893 7.786 10.7236 7.44721Z"
+                fill="white"
+            />
+            <path
+                d="M16.7236 7.44721L15 4H18L19.6382 7.27639C19.8044 7.60884 19.5627 8 19.191 8H17.618C17.2393 8 16.893 7.786 16.7236 7.44721Z"
+                fill="white"
+            />
+        </g>
+    </svg>
+}
+
+
+export const ImageIcon = ({ className }: { className?: string }) => {
+    return <svg
+        height="24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("yLKXEe Q6yead L1hHpb", className)}
+        viewBox="3 3 18 18"
+        fill="none"
+    >
+
+        <g>
+            <rect x="3" y="3" width="18" height="18" rx="3" fill="#FC413D" />
+            <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M7.71462 14.4812C8.10668 13.9771 8.86431 13.9646 9.27272 14.4556L10.9778 16.505L13.6741 13.0345C14.0787 12.5136 14.868 12.5203 15.2637 13.048L18.3778 17.2C18.625 17.5296 18.3898 18 17.9778 18H6.00007C5.584 18 5.34995 17.5215 5.6054 17.193L7.71462 14.4812Z"
+                fill="white"
+            />
+        </g>
+    </svg>
+}
+
+
+export const DocumentIcon = ({ className }: { className?: string }) => {
+    return <svg width="24" height="24" viewBox="0 0 192 192" fill="none" className={className} >
+        <mask id="mask0_37242_8762" maskUnits="userSpaceOnUse" x="32" y="8" width="128" height="176">
+            <path d="M130.334 184L61.6 184C52.6565 184 48.1848 184 44.6375 182.596C39.5029 180.563 35.4374 176.497 33.4045 171.362C32 167.815 32 163.343 32 154.4L32 37.6C32 28.6565 32 24.1848 33.4045 20.6375C35.4374 15.5029 39.5029 11.4374 44.6375 9.40447C48.1848 8 52.6565 8 61.6 8L100 8L154.793 62.7933L154.793 62.7934C156.454 64.4543 157.285 65.2848 157.923 66.2239C158.845 67.5811 159.479 69.1131 159.785 70.725C159.997 71.8404 159.997 73.0264 159.995 75.3985C159.96 124.317 159.938 124.799 159.937 154.366C159.937 163.332 159.937 167.816 158.532 171.363C156.499 176.498 152.434 180.562 147.299 182.596C143.752 184 139.279 184 130.334 184Z" fill="#3186FF" />
+        </mask>
+        <g mask="url(#mask0_37242_8762)">
+            <path d="M159.94 184L31.9999 184L31.9999 8.00001L99.9999 8L159.999 68L159.94 184Z" fill="#3186FF" />
+            <g filter="url(#filter0_f_37242_8762)">
+                <path d="M43 192H149V70.2271V20H43V192Z" fill="url(#paint0_linear_37242_8762)" />
+            </g>
+        </g>
+        <path d="M154.995 62.9951C152.489 61.1143 149.375 60 146 60H112.8C105.731 60 100 54.2692 100 47.2002V8L154.995 62.9951Z" fill="#76BBFF" />
+        <rect x="64.001" y="114" width="64" height="12" rx="6" fill="white" />
+        <rect x="64.001" y="143" width="48" height="12" rx="6" fill="white" />
+        <defs>
+            <filter id="filter0_f_37242_8762" x="31" y="8" width="130" height="196" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_37242_8762" />
+            </filter>
+            <linearGradient id="paint0_linear_37242_8762" x1="96" y1="59.2839" x2="54.6124" y2="171.338" gradientUnits="userSpaceOnUse">
+                <stop offset="0.33" stopColor="#3186FF" />
+                <stop offset="1" stopColor="#A9A8FF" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+}

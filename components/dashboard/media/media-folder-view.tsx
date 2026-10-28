@@ -12,12 +12,9 @@ import {
     Check,
     Eye,
     UploadCloud,
-    Folder as FolderIconLucide,
     X,
     Filter,
     HardDrive,
-    Calendar,
-    ArrowUpDown,
     Plus,
 } from 'lucide-react'
 import type { Folder, MediaFile } from '@/moke-data/media-data'
