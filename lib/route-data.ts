@@ -14,7 +14,6 @@ export const awruLabRoutes: AwruLabRoute[] = [
         category: "Main",
         items: [
             { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
-            { title: "Media", href: "/dashboard/media", icon: Image },
         ],
     },
     {
@@ -40,7 +39,7 @@ export const awruLabRoutes: AwruLabRoute[] = [
             { title: "Tasks", href: "/dashboard/tasks", icon: ListTodo },
             { title: "Automations", href: "/dashboard/automations", icon: Workflow },
             { title: "AI Agents", href: "/dashboard/agents", icon: Bot },
-            { title: "Files", href: "/dashboard/files", icon: FolderOpen },
+            { title: "Media", href: "/dashboard/media", icon: Image },
             { title: "Support", href: "/dashboard/support", icon: LifeBuoy },
         ],
     },

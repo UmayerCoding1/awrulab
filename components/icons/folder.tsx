@@ -15,7 +15,7 @@ export const FolderIcon = ({ totalFile = 3, name, lastModified }: FolderProps) =
 
 
                 <div className='flex w-full h-full px-4 pb-4 pt-2 relative'>
-                    {Array.from({ length: totalFile >= 3 ? 3 : 1 }).map((_, i) => (
+                    {Array.from({ length: totalFile >= 3 ? 3 : totalFile === 0 ? 0 : 1 }).map((_, i) => (
                         <div key={i} className={cn(
                             'bg-white h-[85%] rounded-lg -rotate-6 absolute border flex flex-col justify-between px-2 py-1 ',
                             i === 0 && 'left-4 bottom-[3px]  z-15',

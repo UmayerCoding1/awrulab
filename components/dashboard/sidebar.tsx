@@ -243,7 +243,7 @@ export const Sidebar = () => {
                                                     active ? "bg-neutral-900/5 dark:bg-neutral-100/10 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800" : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800'
                                                 )}
                                             >
-                                                <Icon size={13} className={cn("shrink-0", active ? 'fill-neutral-900 dark:fill-white text-black dark:text-white' : 'fill-none')} />
+                                                <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
                                                 {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
                                             </Link>
                                         )
