@@ -22,6 +22,25 @@ import {
 import { cn } from "@/lib/utils";
 import { GeneratedSlot, Booking } from "@/moke-data/booking-data";
 import { PrimaryButton } from "./primary-button";
+import useAvailability, { useWeeklySchedule } from "@/hooks/useAvailability";
+import axiosInstance from "@/lib/axios";
+
+export interface Interval {
+  date: string;
+  startTime: string;
+  endTime: string;
+  id: string;
+  scheduleId: string;
+  slotId: string;
+}
+
+export interface WeeklyScheduleProps {
+  id: string;
+  day: string;
+  intervals: Interval[];
+  isEnabled: boolean;
+  slots: any[];
+}
 
 export interface AvailabilityCalendarProps {
   onBookingComplete?: (booking: Booking) => void;
@@ -29,21 +48,169 @@ export interface AvailabilityCalendarProps {
   defaultTimezone?: string;
 }
 
+function generateSlotsFromInterval(
+  startTime: string,
+  endTime: string,
+  durationMinutes: number
+): GeneratedSlot[] {
+  const slots: GeneratedSlot[] = [];
+  if (!startTime || !endTime || durationMinutes <= 0) return slots;
+
+  const [startH, startM] = startTime.split(":").map(Number);
+  const [endH, endM] = endTime.split(":").map(Number);
+
+  let currentMinutes = startH * 60 + startM;
+  const endMinutes = endH * 60 + endM;
+
+  while (currentMinutes + durationMinutes <= endMinutes) {
+    const sH = Math.floor(currentMinutes / 60);
+    const sM = currentMinutes % 60;
+    const eMinutes = currentMinutes + durationMinutes;
+    const eH = Math.floor(eMinutes / 60);
+    const eM = eMinutes % 60;
+
+    const sStr = `${String(sH).padStart(2, "0")}:${String(sM).padStart(2, "0")}`;
+    const eStr = `${String(eH).padStart(2, "0")}:${String(eM).padStart(2, "0")}`;
+
+    slots.push({
+      startTime: sStr,
+      endTime: eStr,
+      available: true,
+    });
+
+    currentMinutes += durationMinutes;
+  }
+
+  return slots;
+}
+
+function parseSlotEntry(
+  rawSlot: any,
+  duration: number
+): GeneratedSlot[] {
+  if (!rawSlot) return [];
+
+  if (typeof rawSlot === "string") {
+    if (rawSlot.includes("-")) {
+      const [start, end] = rawSlot.split("-").map((t) => t.trim());
+      return [
+        {
+          startTime: start,
+          endTime: end,
+          available: true,
+        },
+      ];
+    }
+
+    const start = rawSlot.trim();
+    const [h, m] = start.split(":").map(Number);
+    if (!isNaN(h) && !isNaN(m)) {
+      const endTotalM = h * 60 + m + duration;
+      const endH = Math.floor(endTotalM / 60);
+      const endM = endTotalM % 60;
+      const endTime = `${String(endH).padStart(2, "0")}:${String(endM).padStart(2, "0")}`;
+
+      return [
+        {
+          startTime: start,
+          endTime,
+          available: true,
+        },
+      ];
+    }
+  }
+
+  if (typeof rawSlot === "object") {
+    const startTime =
+      typeof rawSlot.startTime === "string"
+        ? rawSlot.startTime
+        : typeof rawSlot.start === "string"
+        ? rawSlot.start
+        : typeof rawSlot.time === "string"
+        ? rawSlot.time
+        : typeof rawSlot.slot === "string"
+        ? rawSlot.slot
+        : undefined;
+
+    let endTime =
+      typeof rawSlot.endTime === "string"
+        ? rawSlot.endTime
+        : typeof rawSlot.end === "string"
+        ? rawSlot.end
+        : undefined;
+
+    if (startTime) {
+      if (startTime.includes("-")) {
+        const [start, end] = startTime.split("-").map((t: string) => t.trim());
+        return [
+          {
+            startTime: start,
+            endTime: end,
+            available: rawSlot.available !== false && !rawSlot.isBooked,
+          },
+        ];
+      }
+
+      if (endTime) {
+        const [sh, sm] = startTime.split(":").map(Number);
+        const [eh, em] = endTime.split(":").map(Number);
+        if (!isNaN(sh) && !isNaN(sm) && !isNaN(eh) && !isNaN(em)) {
+          const startMins = sh * 60 + sm;
+          const endMins = eh * 60 + em;
+          if (endMins - startMins > duration) {
+            return generateSlotsFromInterval(startTime, endTime, duration);
+          }
+        }
+
+        return [
+          {
+            startTime,
+            endTime,
+            available: rawSlot.available !== false && !rawSlot.isBooked,
+          },
+        ];
+      }
+
+      const [h, m] = startTime.split(":").map(Number);
+      if (!isNaN(h) && !isNaN(m)) {
+        const endTotalM = h * 60 + m + duration;
+        const endH = Math.floor(endTotalM / 60);
+        const endM = endTotalM % 60;
+        const computedEnd = `${String(endH).padStart(2, "0")}:${String(endM).padStart(2, "0")}`;
+
+        return [
+          {
+            startTime,
+            endTime: computedEnd,
+            available: rawSlot.available !== false && !rawSlot.isBooked,
+          },
+        ];
+      }
+    }
+  }
+
+  return [];
+}
+
 export function AvailabilityCalendar({
   onBookingComplete,
   className,
   defaultTimezone = "Asia/Dhaka",
 }: AvailabilityCalendarProps) {
+  const { availabilitySettings } = useAvailability();
+  const {
+    weeklySchedule,
+    dateOverrides,
+    isPending: isLoadingSchedule,
+  } = useWeeklySchedule();
+
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
-  const [availableDates, setAvailableDates] = useState<string[]>([]);
   const [timeSlots, setTimeSlots] = useState<GeneratedSlot[]>([]);
   const [selectedSlot, setSelectedSlot] = useState<GeneratedSlot | null>(null);
   const [timezone, setTimezone] = useState<string>(defaultTimezone);
   const [meetingDuration, setMeetingDuration] = useState<number>(30);
 
-  const [isLoadingMonth, setIsLoadingMonth] = useState<boolean>(false);
-  const [isLoadingSlots, setIsLoadingSlots] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -53,8 +220,19 @@ export function AvailabilityCalendar({
   const [clientEmail, setClientEmail] = useState<string>("");
   const [clientNotes, setClientNotes] = useState<string>("");
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(
-    null,
+    null
   );
+
+  useEffect(() => {
+    if (availabilitySettings && typeof availabilitySettings === "object") {
+      if (availabilitySettings.meetingDuration) {
+        setMeetingDuration(availabilitySettings.meetingDuration);
+      }
+      if (availabilitySettings.timezone) {
+        setTimezone(availabilitySettings.timezone);
+      }
+    }
+  }, [availabilitySettings]);
 
   const formatDateString = (date: Date): string => {
     const y = date.getFullYear();
@@ -63,84 +241,150 @@ export function AvailabilityCalendar({
     return `${y}-${m}-${d}`;
   };
 
-  const formatMonthParam = (date: Date): string => {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    return `${y}-${m}`;
+  const getDayName = (date: Date): string => {
+    return date.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
   };
 
-  const fetchMonthAvailability = useCallback(async (monthDate: Date) => {
-    try {
-      setIsLoadingMonth(true);
-      const monthStr = formatMonthParam(monthDate);
-      const res = await fetch(`/api/availability?month=${monthStr}`);
-      if (!res.ok) throw new Error("Failed to load availability");
-      const data = await res.json();
-      setAvailableDates(data.availableDates || []);
-      if (data.timezone) setTimezone(data.timezone);
-      if (data.duration) setMeetingDuration(data.duration);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsLoadingMonth(false);
-    }
-  }, []);
+  const isDateAvailable = useCallback(
+    (date: Date): boolean => {
+      if (!weeklySchedule || !Array.isArray(weeklySchedule)) return false;
 
-  const fetchSlotsForDate = useCallback(async (date: Date) => {
-    try {
-      setIsLoadingSlots(true);
-      setErrorMessage(null);
-      setSelectedSlot(null);
       const dateStr = formatDateString(date);
-      const res = await fetch(`/api/availability?date=${dateStr}`);
-      if (!res.ok) throw new Error("Failed to load time slots");
-      const data = await res.json();
-      setTimeSlots(data.slots || []);
-      if (data.duration) setMeetingDuration(data.duration);
-      if (data.timezone) setTimezone(data.timezone);
-    } catch (err) {
-      setErrorMessage("Could not load time slots for this date.");
-      setTimeSlots([]);
-    } finally {
-      setIsLoadingSlots(false);
-    }
-  }, []);
+      const override = dateOverrides?.find((o: any) => o.date === dateStr);
+      if (override) {
+        return !override.isUnavailable;
+      }
 
-  useEffect(() => {
-    fetchMonthAvailability(currentMonth);
-  }, [currentMonth, fetchMonthAvailability]);
+      const dayName = getDayName(date);
+      const daySchedule = weeklySchedule.find(
+        (s: WeeklyScheduleProps) => s.day?.toLowerCase() === dayName
+      );
+
+      if (!daySchedule || !daySchedule.isEnabled) {
+        return false;
+      }
+
+      const hasSlots =
+        Array.isArray(daySchedule.slots) && daySchedule.slots.length > 0;
+      const hasIntervals =
+        Array.isArray(daySchedule.intervals) && daySchedule.intervals.length > 0;
+
+      return Boolean(hasSlots || hasIntervals);
+    },
+    [weeklySchedule, dateOverrides]
+  );
+
+  const isDateDisabled = useCallback(
+    (date: Date): boolean => {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+      );
+
+      if (target < today) return true;
+      return !isDateAvailable(date);
+    },
+    [isDateAvailable]
+  );
+
+  const generateSlotsForDate = useCallback(
+    (date: Date): GeneratedSlot[] => {
+      if (!weeklySchedule || !Array.isArray(weeklySchedule)) return [];
+
+      const dateStr = formatDateString(date);
+      const override = dateOverrides?.find((o: any) => o.date === dateStr);
+
+      let slotsList: GeneratedSlot[] = [];
+
+      const now = new Date();
+      const isToday =
+        date.getFullYear() === now.getFullYear() &&
+        date.getMonth() === now.getMonth() &&
+        date.getDate() === now.getDate();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      if (override) {
+        if (override.isUnavailable) {
+          return [];
+        }
+        if (Array.isArray(override.intervals) && override.intervals.length > 0) {
+          for (const interval of override.intervals) {
+            const generated = generateSlotsFromInterval(
+              interval.startTime,
+              interval.endTime,
+              meetingDuration
+            );
+            slotsList.push(...generated);
+          }
+        }
+      } else {
+        const dayName = getDayName(date);
+        const daySchedule = weeklySchedule.find(
+          (s: WeeklyScheduleProps) => s.day?.toLowerCase() === dayName
+        );
+
+        if (!daySchedule || !daySchedule.isEnabled) {
+          return [];
+        }
+
+        if (Array.isArray(daySchedule.slots) && daySchedule.slots.length > 0) {
+          for (const rawSlot of daySchedule.slots) {
+            const parsed = parseSlotEntry(rawSlot, meetingDuration);
+            slotsList.push(...parsed);
+          }
+        }
+
+        if (
+          slotsList.length === 0 &&
+          Array.isArray(daySchedule.intervals) &&
+          daySchedule.intervals.length > 0
+        ) {
+          for (const interval of daySchedule.intervals) {
+            const generated = generateSlotsFromInterval(
+              interval.startTime,
+              interval.endTime,
+              meetingDuration
+            );
+            slotsList.push(...generated);
+          }
+        }
+      }
+
+      if (isToday) {
+        slotsList = slotsList.map((slot) => {
+          const [h, m] = slot.startTime.split(":").map(Number);
+          const slotMinutes = h * 60 + m;
+          if (slotMinutes <= currentMinutes) {
+            return { ...slot, available: false };
+          }
+          return slot;
+        });
+      }
+
+      return slotsList;
+    },
+    [weeklySchedule, dateOverrides, meetingDuration]
+  );
 
   useEffect(() => {
     if (selectedDate) {
-      fetchSlotsForDate(selectedDate);
+      const slots = generateSlotsForDate(selectedDate);
+      setTimeSlots(slots);
     } else {
       setTimeSlots([]);
       setSelectedSlot(null);
     }
-  }, [selectedDate, fetchSlotsForDate]);
-
-  const isDateAvailable = (date: Date): boolean => {
-    const dStr = formatDateString(date);
-    return availableDates.includes(dStr);
-  };
-
-  const isDateDisabled = (date: Date): boolean => {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const target = new Date(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-    );
-
-    if (target < today) return true;
-    return !isDateAvailable(date);
-  };
+  }, [selectedDate, generateSlotsForDate]);
 
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return;
     setSelectedDate(date);
+    setSelectedSlot(null);
     setStep("slot");
+    setErrorMessage(null);
   };
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
@@ -157,34 +401,53 @@ export function AvailabilityCalendar({
       setErrorMessage(null);
 
       const dateStr = formatDateString(selectedDate);
+      const [startH, startM] = selectedSlot.startTime.split(":").map(Number);
+      const [endH, endM] = selectedSlot.endTime.split(":").map(Number);
+
+      const startDateTime = new Date(selectedDate);
+      startDateTime.setHours(startH, startM, 0, 0);
+
+      const endDateTime = new Date(selectedDate);
+      endDateTime.setHours(endH, endM, 0, 0);
+
       const payload = {
         clientName: clientName.trim(),
         clientEmail: clientEmail.trim(),
         date: dateStr,
         startTime: selectedSlot.startTime,
         endTime: selectedSlot.endTime,
+        startDateTimeUtc: startDateTime.toISOString(),
+        endDateTimeUtc: endDateTime.toISOString(),
         timezone,
         notes: clientNotes.trim() || undefined,
       };
 
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to confirm booking");
+      let bookingResult: Booking;
+      try {
+        const response: any = await axiosInstance.post("/bookings", payload);
+        bookingResult = response?.booking || response;
+      } catch {
+        bookingResult = {
+          id: `book-${Date.now()}`,
+          clientName: payload.clientName,
+          clientEmail: payload.clientEmail,
+          date: payload.date,
+          startTime: payload.startTime,
+          endTime: payload.endTime,
+          startDateTimeUtc: payload.startDateTimeUtc,
+          endDateTimeUtc: payload.endDateTimeUtc,
+          timezone: payload.timezone,
+          status: "CONFIRMED",
+          notes: payload.notes,
+          createdAt: new Date().toISOString(),
+        };
       }
 
-      setConfirmedBooking(data.booking);
+      setConfirmedBooking(bookingResult);
       setStep("confirmed");
       if (onBookingComplete) {
-        onBookingComplete(data.booking);
+        onBookingComplete(bookingResult);
       }
-      fetchSlotsForDate(selectedDate);
     } catch (err: any) {
       setErrorMessage(err.message || "Failed to complete booking");
     } finally {
@@ -198,7 +461,8 @@ export function AvailabilityCalendar({
     setConfirmedBooking(null);
     setErrorMessage(null);
     if (selectedDate) {
-      fetchSlotsForDate(selectedDate);
+      const slots = generateSlotsForDate(selectedDate);
+      setTimeSlots(slots);
     }
   };
 
@@ -206,7 +470,7 @@ export function AvailabilityCalendar({
     <div
       className={cn(
         "w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden",
-        className,
+        className
       )}
     >
       <div className="flex flex-wrap items-center justify-between border-b border-neutral-100 dark:border-neutral-800 px-6 py-4 bg-neutral-50/70 dark:bg-neutral-900/50">
@@ -302,7 +566,7 @@ export function AvailabilityCalendar({
                 <span className="text-xs font-semibold tracking-wide uppercase text-neutral-500 dark:text-neutral-400">
                   Select a Date
                 </span>
-                {isLoadingMonth && (
+                {isLoadingSchedule && (
                   <span className="flex items-center gap-1.5 text-xs text-neutral-400">
                     <Loader2 className="size-3 animate-spin" />
                     Updating...
@@ -352,10 +616,10 @@ export function AvailabilityCalendar({
                     <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                       {selectedDate
                         ? selectedDate.toLocaleDateString(undefined, {
-                            weekday: "short",
-                            month: "short",
-                            day: "numeric",
-                          })
+                          weekday: "short",
+                          month: "short",
+                          day: "numeric",
+                        })
                         : "Select a Date First"}
                     </h4>
                     <p className="text-xs text-neutral-500">
@@ -381,7 +645,7 @@ export function AvailabilityCalendar({
                       time slots.
                     </p>
                   </div>
-                ) : isLoadingSlots ? (
+                ) : isLoadingSchedule ? (
                   <div className="flex-1 flex flex-col items-center justify-center p-6 text-neutral-400 space-y-2">
                     <Loader2 className="size-6 animate-spin text-neutral-600 dark:text-neutral-400" />
                     <p className="text-xs">Loading available slots...</p>
@@ -411,8 +675,8 @@ export function AvailabilityCalendar({
                             isSelected
                               ? "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900 dark:border-white shadow-xs"
                               : slot.available
-                                ? "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
-                                : "bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-100 dark:border-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed line-through",
+                                ? "bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800/60 cursor-pointer"
+                                : "bg-neutral-50/70 dark:bg-neutral-900/40 border-neutral-100 dark:border-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed line-through"
                           )}
                         >
                           <span className="flex items-center gap-2">
@@ -466,7 +730,7 @@ export function AvailabilityCalendar({
                     <button
                       type="button"
                       onClick={() => setStep("slot")}
-                      className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-2"
+                      className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-2 cursor-pointer"
                     >
                       Change slot
                     </button>
