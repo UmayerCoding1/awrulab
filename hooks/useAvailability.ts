@@ -7,7 +7,7 @@ export default function useAvailability() {
     const { data: availabilitySettings, isPending } = useQuery({
         queryKey: ['availability'],
         queryFn: async () => {
-            const { data } = await axiosInstance.get(`/availability/get-availability-setting`);
+            const { data } = await axiosInstance.get(`/availability/setting`);
             return data;
         },
         staleTime: 5 * 60 * 1000,
@@ -21,7 +21,7 @@ export function useWeeklySchedule() {
         queryKey: ["availability", "weekly-schedule"],
         queryFn: async () => {
             const { data } = await axiosInstance.get(
-                "/availability/get-weekly-schedule"
+                "/availability/weekly-schedule"
             );
 
             return data;
