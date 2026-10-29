@@ -7,6 +7,9 @@ import { AvailabilitySettings, DayOfWeek } from "@/moke-data/booking-data";
 import { Clock, Globe, Plus, Trash2, X } from "lucide-react";
 import { Activity, useEffect, useState } from "react";
 import { EditIntervalDialog } from "./edit-interval-dialog";
+import axios, { AxiosError } from "axios";
+import axiosInstance from "@/lib/axios";
+import { useToast } from "@/provider/toster-provider";
 
 const durations = [15, 30, 45, 60];
 
@@ -60,7 +63,7 @@ const AvailabilitySetting = () => {
   const { availabilitySettings } = useAvailability();
   const { weeklySchedule, isPending, refetch } = useWeeklySchedule();
   const [days, setDays] = useState<WeeklyScheduleProps[]>([]);
-
+  const { showToast } = useToast();
 
 
 
@@ -81,14 +84,37 @@ const AvailabilitySetting = () => {
     }
   }, [weeklySchedule]);
 
-  const handleToggleDay = (dayId: string) => {
-    setDays((prevDays) =>
-      prevDays.map((day) =>
-        day.id === dayId
-          ? { ...day, isEnabled: !day.isEnabled }
-          : day
-      )
-    );
+  const handleToggleDay = async (dayId: string, isEnabled: boolean) => {
+    try {
+
+      const { data } = await axiosInstance.patch(`/availability/weekly-schedule/${dayId}`, { isEnabled: !isEnabled });
+      console.log(data)
+      if (data.id) {
+        showToast({
+          title: "Success",
+          subTitle: `${data?.day} is ${data?.isEnabled ? "enabled" : "disabled"} successfully`,
+          variant: "success",
+          duration: 2000
+        })
+        setDays((prevDays) =>
+          prevDays.map((day) =>
+            day.id === dayId
+              ? { ...day, isEnabled: !day.isEnabled }
+              : day
+          )
+        );
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        console.log(error)
+        showToast({
+          title: "Error",
+          subTitle: "Something went wrong",
+          variant: "error",
+          duration: 1500
+        })
+      }
+    }
 
   };
 
@@ -96,7 +122,7 @@ const AvailabilitySetting = () => {
   if (isPending) {
     return <div className="flex items-center justify-center h-screen"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-neutral-500"></div></div>
   }
-  console.log(weeklySchedule)
+
 
   return <>
 
@@ -157,7 +183,7 @@ const AvailabilitySetting = () => {
               type="checkbox"
               id={`day-${day.id}`}
               checked={day.isEnabled}
-              onChange={() => handleToggleDay(day.id)}
+              onChange={() => handleToggleDay(day.id, day.isEnabled)}
               className="size-4 rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-neutral-900 dark:focus:ring-white"
             />
             <label
