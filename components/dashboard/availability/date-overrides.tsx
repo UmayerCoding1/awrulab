@@ -6,17 +6,19 @@ import { TimeInterval } from "@/moke-data/booking-data";
 import { DateOverrideForm } from "./date-override-form";
 import { DateOverrideList } from "./date-override-list";
 import { useToast } from "@/provider/toster-provider";
-import axiosInstance from "@/lib/axios";
+import axiosInstance, { ApiResponse } from "@/lib/axios";
 
 export const DateOverrides = () => {
   const [overrideDate, setOverrideDate] = useState<string>("");
   const [overrideUnavailable, setOverrideUnavailable] = useState<boolean>(true);
   const [overrideReason, setOverrideReason] = useState<string>("");
   const { dateOverrides: overrides, refetch } = useWeeklySchedule();
+  const [isCreateOverrideLoading, setIsCreateOverrideLoading] = useState<boolean>(false);
   const { showToast } = useToast();
 
   const handleOverideSublit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsCreateOverrideLoading(true);
     const payload = {
       date: overrideDate,
       isUnavailable: overrideUnavailable,
@@ -32,8 +34,8 @@ export const DateOverrides = () => {
     }
 
     try {
-      const data = await axiosInstance.post('/availability/date-override', payload);
-      if (data.status === 200) {
+      const data: ApiResponse = await axiosInstance.post('/availability/date-override', payload);
+      if (data.success) {
         refetch()
         setOverrideDate("")
         setOverrideUnavailable(true)
@@ -43,7 +45,8 @@ export const DateOverrides = () => {
           subTitle: ` Override added successfully ${overrideDate}`,
           variant: "success",
           duration: 2000,
-        })
+        });
+        setIsCreateOverrideLoading(false);
       }
 
     } catch (error) {
@@ -66,6 +69,7 @@ export const DateOverrides = () => {
         overrideReason={overrideReason}
         setOverrideReason={setOverrideReason}
         onSubmit={handleOverideSublit}
+        isLoading={isCreateOverrideLoading}
       />
 
       <DateOverrideList overrides={overrides || []} />

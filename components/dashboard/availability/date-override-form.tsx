@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { TimeInterval } from "@/moke-data/booking-data";
-import { Calendar, Plus, Trash2 } from "lucide-react";
+import { Calendar, Loader, Plus, Trash2 } from "lucide-react";
 
 interface DateOverrideFormProps {
   overrideDate: string;
@@ -16,6 +16,7 @@ interface DateOverrideFormProps {
   overrideReason: string;
   setOverrideReason: (reason: string) => void;
   onSubmit?: (e: React.FormEvent) => void;
+  isLoading: boolean;
 }
 
 export function DateOverrideForm({
@@ -26,6 +27,7 @@ export function DateOverrideForm({
   overrideReason,
   setOverrideReason,
   onSubmit,
+  isLoading,
 }: DateOverrideFormProps) {
   return (
     <form
@@ -89,8 +91,17 @@ export function DateOverrideForm({
         disabled={!overrideDate}
         className="w-full text-xs font-medium h-9 flex items-center justify-center gap-2"
       >
-        <Plus className="size-4" />
-        <span>Add Date Override</span>
+        {isLoading ? (
+          <>
+            <Loader className="size-4 animate-spin" />
+            <span>Adding Override...</span>
+          </>
+        ) : (
+          <>
+            <Plus className="size-4" />
+            <span>Add Date Override</span>
+          </>
+        )}
       </Button>
     </form>
   );
