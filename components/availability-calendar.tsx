@@ -125,19 +125,19 @@ function parseSlotEntry(
       typeof rawSlot.startTime === "string"
         ? rawSlot.startTime
         : typeof rawSlot.start === "string"
-        ? rawSlot.start
-        : typeof rawSlot.time === "string"
-        ? rawSlot.time
-        : typeof rawSlot.slot === "string"
-        ? rawSlot.slot
-        : undefined;
+          ? rawSlot.start
+          : typeof rawSlot.time === "string"
+            ? rawSlot.time
+            : typeof rawSlot.slot === "string"
+              ? rawSlot.slot
+              : undefined;
 
     let endTime =
       typeof rawSlot.endTime === "string"
         ? rawSlot.endTime
         : typeof rawSlot.end === "string"
-        ? rawSlot.end
-        : undefined;
+          ? rawSlot.end
+          : undefined;
 
     if (startTime) {
       if (startTime.includes("-")) {
@@ -465,7 +465,7 @@ export function AvailabilityCalendar({
       setTimeSlots(slots);
     }
   };
-
+  console.log('timeSlots', weeklySchedule);
   return (
     <div
       className={cn(
