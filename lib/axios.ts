@@ -1,4 +1,11 @@
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
+
+export interface ApiResponse<T = any> {
+    data: T;
+    statusCode: number;
+    success: boolean;
+    message: string;
+}
 
 const axiosInstance = axios.create({
     baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,
@@ -21,9 +28,8 @@ axiosInstance.interceptors.request.use(
 );
 
 axiosInstance.interceptors.response.use(
-    (response) => response.data,
+    (response: AxiosResponse) => response.data,
     (error) => Promise.reject(error)
 );
-
 
 export default axiosInstance;

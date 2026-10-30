@@ -1,19 +1,50 @@
 "use client";
 
-import React from "react";
 import { cn } from "@/lib/utils";
 import { DateOverrideType } from "@/moke-data/booking-data";
 import { Trash2 } from "lucide-react";
+import axiosInstance, { ApiResponse } from "@/lib/axios";
+import { useToast } from "@/provider/toster-provider";
+import { useWeeklySchedule } from "@/hooks/useAvailability";
 
 interface DateOverrideListProps {
   overrides: DateOverrideType[];
-  onDeleteOverride?: (id: string) => void;
 }
 
 export function DateOverrideList({
   overrides,
-  onDeleteOverride,
 }: DateOverrideListProps) {
+
+  const { showToast } = useToast();
+  const { refetch } = useWeeklySchedule();
+
+
+  const handleDeleteOverride = async (id: string) => {
+    try {
+      console.log(id);
+
+      const data: ApiResponse = await axiosInstance.delete(`/availability/date-override/${id}`);
+
+      if (data.success) {
+        showToast({
+          title: "Delete Date Override",
+          subTitle: `Override deleted successfully`,
+          variant: "success",
+          duration: 2000,
+        });
+        refetch()
+      }
+
+    } catch (error: any) {
+      showToast({
+        title: "Failed to delete override",
+        subTitle: `Failed to delete override ${error.message}`,
+        variant: "error",
+        duration: 2000,
+      })
+    }
+  }
+
   return (
     <div className="lg:col-span-7 space-y-3">
       <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
@@ -56,16 +87,16 @@ export function DateOverrideList({
                 </p>
               </div>
 
-              {onDeleteOverride && (
-                <button
-                  type="button"
-                  onClick={() => onDeleteOverride(override.id)}
-                  className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                  title="Remove override"
-                >
-                  <Trash2 className="size-4" />
-                </button>
-              )}
+
+              <button
+                type="button"
+                onClick={() => handleDeleteOverride(override.id)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                title="Remove override"
+              >
+                <Trash2 className="size-4" />
+              </button>
+
             </div>
           ))}
         </div>

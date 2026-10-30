@@ -40,6 +40,7 @@ export const DateOverrides = () => {
         setOverrideReason("")
         showToast({
           title: "Override added successfully",
+          subTitle: ` Override added successfully ${overrideDate}`,
           variant: "success",
           duration: 2000,
         })
