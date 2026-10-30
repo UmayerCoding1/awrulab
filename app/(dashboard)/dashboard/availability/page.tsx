@@ -2,19 +2,12 @@
 
 import React, { useState } from "react";
 import {
-  Clock,
-  Plus,
-  Trash2,
   Save,
-  Globe,
-  Calendar,
   CheckCircle2,
   Sliders,
   CalendarOff,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   DayOfWeek,
 } from "@/moke-data/booking-data";
@@ -40,126 +33,6 @@ export default function AvailabilityPage() {
   const [activeTab, setActiveTab] = useState<"weekly" | "overrides">("weekly");
   const [saveSuccess, setSaveSuccess] = useState<boolean>(false);
 
-
-
-  // const handleToggleDay = (day: DayOfWeek) => {
-  //   setSettings((prev) => {
-  //     const current = prev.schedules[day];
-  //     return {
-  //       ...prev,
-  //       schedules: {
-  //         ...prev.schedules,
-  //         [day]: {
-  //           ...current,
-  //           isEnabled: !current.isEnabled,
-  //         },
-  //       },
-  //     };
-  //   });
-  // };
-
-  // const handleAddInterval = (day: DayOfWeek) => {
-  //   setSettings((prev) => {
-  //     const current = prev.schedules[day];
-  //     return {
-  //       ...prev,
-  //       schedules: {
-  //         ...prev.schedules,
-  //         [day]: {
-  //           ...current,
-  //           intervals: [
-  //             ...current.intervals,
-  //             {
-  //               id: `interval-${Date.now()}`,
-  //               startTime: "09:00",
-  //               endTime: "17:00",
-  //             },
-  //           ],
-  //         },
-  //       },
-  //     };
-  //   });
-  // };
-
-  // const handleRemoveInterval = (day: DayOfWeek, intervalId: string) => {
-  //   setSettings((prev) => {
-  //     const current = prev.schedules[day];
-  //     return {
-  //       ...prev,
-  //       schedules: {
-  //         ...prev.schedules,
-  //         [day]: {
-  //           ...current,
-  //           intervals: current.intervals.filter((i) => i.id !== intervalId),
-  //         },
-  //       },
-  //     };
-  //   });
-  // };
-
-  // const handleIntervalTimeChange = (
-  //   day: DayOfWeek,
-  //   intervalId: string,
-  //   field: "startTime" | "endTime",
-  //   value: string,
-  // ) => {
-  //   setSettings((prev) => {
-  //     const current = prev.schedules[day];
-  //     return {
-  //       ...prev,
-  //       schedules: {
-  //         ...prev.schedules,
-  //         [day]: {
-  //           ...current,
-  //           intervals: current.intervals.map((i) =>
-  //             i.id === intervalId ? { ...i, [field]: value } : i,
-  //           ),
-  //         },
-  //       },
-  //     };
-  //   });
-  // };
-
-  // const handleSaveSettings = () => {
-  //   setSaveSuccess(true);
-  //   setTimeout(() => setSaveSuccess(false), 2500);
-  // };
-
-  // const handleAddOverrideInterval = () => {
-  //   setOverrideIntervals((prev) => [
-  //     ...prev,
-  //     { id: `ovr-slot-${Date.now()}`, startTime: "09:00", endTime: "12:00" },
-  //   ]);
-  // };
-
-  // const handleRemoveOverrideInterval = (id: string) => {
-  //   setOverrideIntervals((prev) => prev.filter((i) => i.id !== id));
-  // };
-
-  // const handleSaveOverride = (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   if (!overrideDate) return;
-
-  //   const newOverride: DateOverride = {
-  //     id: `ovr-${Date.now()}`,
-  //     date: overrideDate,
-  //     isUnavailable: overrideUnavailable,
-  //     reason: overrideReason.trim() || undefined,
-  //     intervals: overrideUnavailable ? [] : overrideIntervals,
-  //   };
-
-  //   setOverrides((prev) => [newOverride, ...prev]);
-  //   setOverrideDate("");
-  //   setOverrideReason("");
-  //   setOverrideUnavailable(true);
-  //   setOverrideIntervals([
-  //     { id: "ovr-init", startTime: "09:00", endTime: "17:00" },
-  //   ]);
-  // };
-
-  // const handleDeleteOverride = (id: string) => {
-  //   setOverrides((prev) => prev.filter((o) => o.id !== id));
-  // };
 
   return (
     <div className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
