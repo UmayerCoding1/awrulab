@@ -2,10 +2,14 @@
 
 import { cn } from "@/lib/utils";
 import { DateOverrideType } from "@/moke-data/booking-data";
-import { Trash2 } from "lucide-react";
+import { Loader, Trash2 } from "lucide-react";
 import axiosInstance, { ApiResponse } from "@/lib/axios";
 import { useToast } from "@/provider/toster-provider";
 import { useWeeklySchedule } from "@/hooks/useAvailability";
+import { useState } from "react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { PrimaryButton } from "@/components/primary-button";
+import { Button } from "@/components/ui/button";
 
 interface DateOverrideListProps {
   overrides: DateOverrideType[];
@@ -14,15 +18,14 @@ interface DateOverrideListProps {
 export function DateOverrideList({
   overrides,
 }: DateOverrideListProps) {
-
+  const [isLoading, setIsLoading] = useState(false);
   const { showToast } = useToast();
   const { refetch } = useWeeklySchedule();
 
 
   const handleDeleteOverride = async (id: string) => {
     try {
-      console.log(id);
-
+      setIsLoading(true);
       const data: ApiResponse = await axiosInstance.delete(`/availability/date-override/${id}`);
 
       if (data.success) {
@@ -32,10 +35,12 @@ export function DateOverrideList({
           variant: "success",
           duration: 2000,
         });
-        refetch()
+        refetch();
+        setIsLoading(false)
       }
 
     } catch (error: any) {
+      setIsLoading(false)
       showToast({
         title: "Failed to delete override",
         subTitle: `Failed to delete override ${error.message}`,
@@ -88,19 +93,59 @@ export function DateOverrideList({
               </div>
 
 
-              <button
-                type="button"
-                onClick={() => handleDeleteOverride(override.id)}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                title="Remove override"
-              >
-                <Trash2 className="size-4" />
-              </button>
+              <Dialog>
+                <DialogTrigger >
+                  <button
+                    type="button"
+                    className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    title="Remove override"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+
+                </DialogTrigger>
+
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Remove Override</DialogTitle>
+                    <DialogDescription>
+                      Are you sure you want to remove this override?
+                    </DialogDescription>
+                  </DialogHeader>
+
+
+                  <DialogFooter>
+                    <DialogClose render={<Button variant="outline">Cancel</Button>} />
+                    <PrimaryButton onClick={() => handleDeleteOverride(override.id)} className="h-10 min-h-10  rounded-md" childBtnStyleClass="rounded-md ">
+                      {isLoading ? (
+
+                        <div className="flex flex-row items-center gap-2">
+                          <Loader className="size-4 animate-spin" />
+                          <span>Removing...</span>
+                        </div>
+
+                      ) : (
+
+                        <div className="flex flex-row items-center gap-2">
+                          <Trash2 className="size-4" />
+                          <span>Remove Override</span>
+                        </div>
+                      )}
+                    </PrimaryButton>
+                  </DialogFooter>
+
+                </DialogContent>
+
+
+              </Dialog>
 
             </div>
           ))}
         </div>
-      )}
-    </div>
+      )
+      }
+
+
+    </div >
   );
 }
