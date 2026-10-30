@@ -86,7 +86,7 @@ export function EditIntervalDialog({
 
 
       // api call
-      const { data } = await axiosInstance.post('/availability/add-schedule-interval', intervalData);
+      const { data } = await axiosInstance.post('/availability/schedule-interval', intervalData);
 
       if (data.success) {
         console.log(data)

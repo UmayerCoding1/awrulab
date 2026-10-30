@@ -2,7 +2,7 @@
 
 import { Activity, useEffect, useState } from "react";
 import axios from "axios";
-import axiosInstance from "@/lib/axios";
+import axiosInstance, { ApiResponse } from "@/lib/axios";
 import { useToast } from "@/provider/toster-provider";
 import useAvailability, { useWeeklySchedule } from "@/hooks/useAvailability";
 import { AvailabilitySettings } from "@/moke-data/booking-data";
@@ -75,6 +75,40 @@ const AvailabilitySetting = () => {
     setOpenAddIntervalModal(true);
   };
 
+  const handleRemoveInterval = async (dayId: string, intervalId: string) => {
+    try {
+      const data: ApiResponse = await axiosInstance.delete(`/availability/schedule-interval/${intervalId}`, { data: { dayId } });
+      if (data.success) {
+        showToast({
+          title: "Success",
+          subTitle: "Interval removed successfully",
+          variant: "success",
+          duration: 2000,
+        });
+        setDays((prevDays) =>
+          prevDays.map((day) =>
+            day.id === dayId
+              ? {
+                ...day,
+                intervals: day.intervals.filter((interval) => interval.id !== intervalId),
+              }
+              : day
+          )
+        );
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        console.log(error);
+        showToast({
+          title: "Error",
+          subTitle: "Failed to remove interval",
+          variant: "error",
+          duration: 1500,
+        });
+      }
+    }
+  };
+
   if (isPending) {
     return (
       <div className="flex items-center justify-center h-screen">
@@ -96,6 +130,7 @@ const AvailabilitySetting = () => {
                 day={day}
                 onToggleDay={handleToggleDay}
                 onOpenAddInterval={handleOpenAddInterval}
+                onRemoveInterval={handleRemoveInterval}
               />
             ))}
         </div>
