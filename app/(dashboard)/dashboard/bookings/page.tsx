@@ -22,6 +22,7 @@ import { BookingStatus } from "@/moke-data/booking-data";
 import { cn } from "@/lib/utils";
 import useBooking from "@/hooks/useBooking";
 import BookingBadge from "@/components/dashboard/booking/booking-badge";
+import BookingActions from "@/components/dashboard/booking/booking-actions";
 
 enum BookingType {
 
@@ -62,7 +63,21 @@ export default function BookingsManagementPage() {
   const { bookings = [], isError, error, isPending } = useBooking();
 
 
+  const handleConfirm = (id: string) => {
+    console.log("confirm", id);
+  }
 
+  const handleComplete = (id: string) => {
+    console.log("complete", id);
+  }
+
+  const handleCancel = (id: string) => {
+    console.log("cancel", id);
+  }
+
+  const handleView = (id: string) => {
+    console.log("view", id);
+  }
 
 
 
@@ -233,9 +248,13 @@ export default function BookingsManagementPage() {
                         </td>
 
                         <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <div className="flex items-center justify-end gap-1.5">
-
-                          </div>
+                          <BookingActions
+                            status={booking.status}
+                            onConfirm={() => handleConfirm(booking.id)}
+                            onComplete={() => handleComplete(booking.id)}
+                            onCancel={() => handleCancel(booking.id)}
+                            onView={() => handleView(booking.id)}
+                          />
                         </td>
                       </tr>
                     ))}
