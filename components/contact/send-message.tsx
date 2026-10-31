@@ -15,6 +15,7 @@ import {
 } from "../ui/select";
 import { Send } from "lucide-react";
 import { getContactMessage } from "@/lib/contact-default-message";
+import axiosInstance from "@/lib/axios";
 interface FormData {
   name: string;
   email: string;
@@ -64,7 +65,18 @@ export const SendMessage = ({
 
   const handleSubmit = async () => {
     try {
+      const payload = {
+        ...formData,
+        clientName: formData.name,
+        clientEmail: formData.email,
+        projectNotes: formData.projectDetails,
+        date: new Date().toISOString().split('T')[0],
+        type: 'MESSAGE',
+        status: 'PENDING'
+      }
 
+      const response = await axiosInstance.post('/booking', payload);
+      console.log(response)
     } catch (error) {
 
     }
