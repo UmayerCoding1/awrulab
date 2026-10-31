@@ -3,7 +3,8 @@ import { GeneratedSlot } from "@/moke-data/booking-data";
 export function generateSlotsFromInterval(
   startTime: string,
   endTime: string,
-  durationMinutes: number
+  durationMinutes: number,
+  gapMinutes: number = 0
 ): GeneratedSlot[] {
   const slots: GeneratedSlot[] = [];
   if (!startTime || !endTime || durationMinutes <= 0) return slots;
@@ -30,7 +31,7 @@ export function generateSlotsFromInterval(
       available: true,
     });
 
-    currentMinutes += durationMinutes;
+    currentMinutes += durationMinutes + gapMinutes;
   }
 
   return slots;

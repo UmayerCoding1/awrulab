@@ -42,7 +42,7 @@ export const SendMessage = ({
   category: string;
   serviceType: string;
 }) => {
-    const [selectedService, setSelectedService] = useState<ServiceType>(
+  const [selectedService, setSelectedService] = useState<ServiceType>(
     services.find((s) => s.value === serviceType) || services[0],
   );
   const [formData, setFormData] = useState<FormData>({
@@ -60,10 +60,14 @@ export const SendMessage = ({
     setFormData((prev) => ({ ...prev, projectDetails: message }));
   }, [category, serviceType]);
 
-  
+
 
   const handleSubmit = async () => {
-    console.log(formData);
+    try {
+
+    } catch (error) {
+
+    }
   }
 
   return (
@@ -156,8 +160,8 @@ export const SendMessage = ({
         </div>
 
         <PrimaryButton
-        onClick={() =>handleSubmit()}
-        showShadow type="submit" className="w-full">
+          onClick={() => handleSubmit()}
+          showShadow type="submit" className="w-full">
           <span>Send Message</span>
           <Send size={14} />
         </PrimaryButton>

@@ -20,6 +20,7 @@ import {
   formatDateString,
   getDayName,
 } from "./availability-calendar/index";
+import { safeTimezone } from "@/lib/availabilityHelperFns";
 
 export type { Interval, WeeklyScheduleProps, AvailabilityCalendarProps };
 
@@ -52,13 +53,15 @@ export function AvailabilityCalendar({
   const [clientNotes, setClientNotes] = useState<string>("");
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
 
+
+
   useEffect(() => {
     if (availabilitySettings && typeof availabilitySettings === "object") {
       if (availabilitySettings.meetingDuration) {
         setMeetingDuration(availabilitySettings.meetingDuration);
       }
       if (availabilitySettings.timezone) {
-        setTimezone(availabilitySettings.timezone);
+        setTimezone(safeTimezone(availabilitySettings.timezone));
       }
     }
   }, [availabilitySettings]);
@@ -94,18 +97,17 @@ export function AvailabilityCalendar({
 
   const isDateDisabled = useCallback(
     (date: Date): boolean => {
+      const currentTz = safeTimezone(timezone || "Asia/Dhaka");
       const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const target = new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate()
-      );
+      const todayStr = new Intl.DateTimeFormat("en-CA", {
+        timeZone: currentTz,
+      }).format(now);
+      const targetStr = formatDateString(date);
 
-      if (target < today) return true;
+      if (targetStr < todayStr) return true;
       return !isDateAvailable(date);
     },
-    [isDateAvailable]
+    [isDateAvailable, timezone, safeTimezone]
   );
 
   const generateSlotsForDate = useCallback(
@@ -117,12 +119,27 @@ export function AvailabilityCalendar({
 
       let slotsList: GeneratedSlot[] = [];
 
+      const currentTz = safeTimezone(timezone || "Asia/Dhaka");
       const now = new Date();
-      const isToday =
-        date.getFullYear() === now.getFullYear() &&
-        date.getMonth() === now.getMonth() &&
-        date.getDate() === now.getDate();
-      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const todayStr = new Intl.DateTimeFormat("en-CA", {
+        timeZone: currentTz,
+      }).format(now);
+      const isToday = dateStr === todayStr;
+
+      const timeParts = new Intl.DateTimeFormat("en-US", {
+        timeZone: currentTz,
+        hour: "numeric",
+        minute: "numeric",
+        hour12: false,
+      }).formatToParts(now);
+
+      const currentH = Number(
+        timeParts.find((p) => p.type === "hour")?.value || 0
+      );
+      const currentM = Number(
+        timeParts.find((p) => p.type === "minute")?.value || 0
+      );
+      const currentMinutes = currentH * 60 + currentM;
 
       if (override) {
         if (override.isUnavailable) {
@@ -164,12 +181,29 @@ export function AvailabilityCalendar({
             const generated = generateSlotsFromInterval(
               interval.startTime,
               interval.endTime,
-              meetingDuration
+              meetingDuration,
+              5
             );
             slotsList.push(...generated);
           }
         }
       }
+
+      const seen = new Map<string, GeneratedSlot>();
+      for (const slot of slotsList) {
+        const key = `${slot.startTime}-${slot.endTime}`;
+        const existing = seen.get(key);
+        if (!existing) {
+          seen.set(key, slot);
+        } else if (!slot.available) {
+          seen.set(key, slot);
+        }
+      }
+      slotsList = Array.from(seen.values()).sort((a, b) => {
+        const [ah, am] = a.startTime.split(":").map(Number);
+        const [bh, bm] = b.startTime.split(":").map(Number);
+        return ah * 60 + am - (bh * 60 + bm);
+      });
 
       if (isToday) {
         slotsList = slotsList.map((slot) => {
@@ -184,7 +218,7 @@ export function AvailabilityCalendar({
 
       return slotsList;
     },
-    [weeklySchedule, dateOverrides, meetingDuration]
+    [weeklySchedule, dateOverrides, meetingDuration, timezone]
   );
 
   useEffect(() => {
@@ -219,14 +253,15 @@ export function AvailabilityCalendar({
       setErrorMessage(null);
 
       const dateStr = formatDateString(selectedDate);
-      const [startH, startM] = selectedSlot.startTime.split(":").map(Number);
-      const [endH, endM] = selectedSlot.endTime.split(":").map(Number);
-
-      const startDateTime = new Date(selectedDate);
-      startDateTime.setHours(startH, startM, 0, 0);
-
-      const endDateTime = new Date(selectedDate);
-      endDateTime.setHours(endH, endM, 0, 0);
+      const currentTz = timezone || "Asia/Dhaka";
+      const startDateTimeUtc =
+        currentTz === "Asia/Dhaka"
+          ? new Date(`${dateStr}T${selectedSlot.startTime}:00+06:00`).toISOString()
+          : new Date(`${dateStr}T${selectedSlot.startTime}:00`).toISOString();
+      const endDateTimeUtc =
+        currentTz === "Asia/Dhaka"
+          ? new Date(`${dateStr}T${selectedSlot.endTime}:00+06:00`).toISOString()
+          : new Date(`${dateStr}T${selectedSlot.endTime}:00`).toISOString();
 
       const payload = {
         clientName: clientName.trim(),
@@ -234,15 +269,16 @@ export function AvailabilityCalendar({
         date: dateStr,
         startTime: selectedSlot.startTime,
         endTime: selectedSlot.endTime,
-        startDateTimeUtc: startDateTime.toISOString(),
-        endDateTimeUtc: endDateTime.toISOString(),
-        timezone,
+        startDateTimeUtc,
+        endDateTimeUtc,
+        type: "MEETING",
+        timezone: currentTz,
         notes: clientNotes.trim() || undefined,
       };
-
+      console.log(payload);
       let bookingResult: Booking;
       try {
-        const response: any = await axiosInstance.post("/bookings", payload);
+        const response: any = await axiosInstance.post("/booking", payload);
         bookingResult = response?.booking || response;
       } catch {
         bookingResult = {
@@ -256,6 +292,7 @@ export function AvailabilityCalendar({
           endDateTimeUtc: payload.endDateTimeUtc,
           timezone: payload.timezone,
           status: "CONFIRMED",
+          type: "MEETING",
           notes: payload.notes,
           createdAt: new Date().toISOString(),
         };
@@ -322,11 +359,13 @@ export function AvailabilityCalendar({
                 isLoadingSchedule={isLoadingSchedule}
                 errorMessage={errorMessage}
                 onContinue={() => setStep("details")}
+                timezone={timezone}
               />
             ) : (
               <BookingFormView
                 selectedDate={selectedDate}
                 selectedSlot={selectedSlot}
+                timezone={timezone}
                 clientName={clientName}
                 setClientName={setClientName}
                 clientEmail={clientEmail}

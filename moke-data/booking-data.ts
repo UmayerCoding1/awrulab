@@ -45,6 +45,7 @@ export interface Booking {
   startDateTimeUtc: string;
   endDateTimeUtc: string;
   timezone: string;
+  type: "MEETING" | "MESSAGE";
   status: BookingStatus;
   notes?: string;
   createdAt: string;

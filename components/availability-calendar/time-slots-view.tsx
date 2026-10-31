@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertCircle, Clock, Calendar as CalendarIcon, ChevronRight, Loader2 } from "lucide-react";
+import { AlertCircle, Clock, Calendar as CalendarIcon, ChevronRight, Loader2, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GeneratedSlot } from "@/moke-data/booking-data";
 import { PrimaryButton } from "../primary-button";
@@ -12,6 +12,7 @@ interface TimeSlotsViewProps {
   isLoadingSchedule: boolean;
   errorMessage: string | null;
   onContinue: () => void;
+  timezone?: string;
 }
 
 export function TimeSlotsView({
@@ -22,6 +23,7 @@ export function TimeSlotsView({
   isLoadingSchedule,
   errorMessage,
   onContinue,
+  timezone = "Asia/Dhaka",
 }: TimeSlotsViewProps) {
   return (
     <div className="flex flex-col h-full">
@@ -30,10 +32,10 @@ export function TimeSlotsView({
           <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
             {selectedDate
               ? selectedDate.toLocaleDateString(undefined, {
-                  weekday: "short",
-                  month: "short",
-                  day: "numeric",
-                })
+                weekday: "short",
+                month: "short",
+                day: "numeric",
+              })
               : "Select a Date First"}
           </h4>
           <p className="text-xs text-neutral-500">
@@ -42,6 +44,12 @@ export function TimeSlotsView({
               : "Available slots will appear here"}
           </p>
         </div>
+        {selectedDate && (
+          <span className="flex items-center gap-1 text-[11px] font-medium text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800/80 px-2 py-0.5 rounded-md">
+            <Globe className="size-3" />
+            <span>{timezone}</span>
+          </span>
+        )}
       </div>
 
       {errorMessage && (
@@ -96,6 +104,16 @@ export function TimeSlotsView({
                   <Clock className="size-3.5 opacity-70" />
                   <span>
                     {slot.startTime} – {slot.endTime}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[10px] font-normal transition-colors",
+                      isSelected
+                        ? "text-neutral-300 dark:text-neutral-600"
+                        : "text-neutral-400 dark:text-neutral-500"
+                    )}
+                  >
+                    ({timezone})
                   </span>
                 </span>
 

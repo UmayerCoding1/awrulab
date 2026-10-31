@@ -18,6 +18,7 @@ interface BookingFormViewProps {
   errorMessage: string | null;
   onSubmit: (e: React.FormEvent) => void;
   onBack: () => void;
+  timezone?: string;
 }
 
 export function BookingFormView({
@@ -33,6 +34,7 @@ export function BookingFormView({
   errorMessage,
   onSubmit,
   onBack,
+  timezone = "Asia/Dhaka",
 }: BookingFormViewProps) {
   return (
     <form
@@ -51,7 +53,7 @@ export function BookingFormView({
                 month: "short",
                 day: "numeric",
               })}{" "}
-              at {selectedSlot?.startTime} – {selectedSlot?.endTime}
+              at {selectedSlot?.startTime} – {selectedSlot?.endTime} ({timezone})
             </p>
           </div>
 

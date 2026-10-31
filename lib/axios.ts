@@ -16,7 +16,7 @@ axiosInstance.interceptors.request.use(
     (config) => {
         if (typeof window !== "undefined") {
             const token = localStorage.getItem("accessToken");
-
+            console.log("Request Data:", config.data);
             if (token) {
                 config.headers.Authorization = `Bearer ${token}`;
             }
