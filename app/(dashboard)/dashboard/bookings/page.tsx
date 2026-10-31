@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import useBooking from "@/hooks/useBooking";
 import BookingBadge from "@/components/dashboard/booking/booking-badge";
 import BookingActions from "@/components/dashboard/booking/booking-actions";
+import BookingHeader from "@/components/dashboard/booking/booking-header";
 
 enum BookingType {
 
@@ -89,49 +90,10 @@ export default function BookingsManagementPage() {
   }
   return (
     <div className="flex-1 flex flex-col overflow-y-auto p-4 sm:p-6 w-full mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 flex items-center gap-2.5">
-            <CalendarCheck className="size-6" />
-            Bookings Management
-          </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            View upcoming client meetings, inspect booked slots, and confirm or
-            cancel reservations.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-lg border border-neutral-200 dark:border-neutral-800 p-0.5 bg-neutral-100 dark:bg-neutral-900">
-            <button
-              type="button"
-              onClick={() => setViewMode("table")}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
-                viewMode === "table"
-                  ? "bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200",
-              )}
-            >
-              <List className="size-3.5" />
-              <span>List</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("calendar")}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
-                viewMode === "calendar"
-                  ? "bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200",
-              )}
-            >
-              <CalendarDays className="size-3.5" />
-              <span>Calendar</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <BookingHeader
+        viewMode={viewMode}
+        setViewMode={setViewMode}
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
