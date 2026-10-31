@@ -66,11 +66,12 @@ export const SendMessage = ({
   const handleSubmit = async () => {
     try {
       const payload = {
-        ...formData,
         clientName: formData.name,
         clientEmail: formData.email,
         projectNotes: formData.projectDetails,
         date: new Date().toISOString().split('T')[0],
+        budget: formData.budget,
+        service: selectedService.value,
         type: 'MESSAGE',
         status: 'PENDING'
       }
