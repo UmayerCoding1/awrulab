@@ -14,6 +14,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import { useDashboard, } from '@/components/dashboard/dashboard-context'
 import { Workspace } from '../Workspace'
 import { UserDropdown } from './user-profile-dropdown'
+import NotificationDropdown from '../NotificationDropdown'
 
 export const DashboardNavbar = () => {
     const { toggleMobileSidebar, workspace, setWorkspace } = useDashboard()
@@ -72,7 +73,8 @@ export const DashboardNavbar = () => {
                     aria-label="Notifications"
                     className="relative p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 >
-                    <Bell size={18} />
+
+                    <NotificationDropdown />
                     <span className="absolute top-2 right-2 size-2 rounded-full bg-blue-600 ring-2 ring-white dark:ring-neutral-900" />
                 </button>
 
