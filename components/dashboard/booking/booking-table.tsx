@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import BookingBadge from './booking-badge'
 import { Loader2 } from 'lucide-react';
@@ -13,6 +14,7 @@ interface BookingTableProps {
 
 
 export const BookingTable = ({ bookings, isPending, error }: BookingTableProps) => {
+
     const handleConfirm = (id: string) => {
         console.log("confirm", id);
     }

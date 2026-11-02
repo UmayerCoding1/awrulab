@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import axiosInstance from "@/lib/axios";
+import axiosInstance, { ApiResponse } from "@/lib/axios";
 
 export interface Interval {
   date: string;
@@ -86,10 +86,10 @@ export function EditIntervalDialog({
 
 
       // api call
-      const { data } = await axiosInstance.post('/availability/schedule-interval', intervalData);
+      const data: ApiResponse = await axiosInstance.post('/availability/schedule-interval', intervalData);
 
       if (data.success) {
-        console.log(data)
+        console.log(data.data)
         setError("");
         onOpenChange(false);
         refetch();
