@@ -33,6 +33,7 @@ export async function GET(req: NextRequest) {
         const data = await response.json();
 
         const accessToken = data.data.accessToken;
+        const refreshToken = data.data.refreshToken;
         const redirectUrl = data.data.redirectUrl;
 
         if (!accessToken || !redirectUrl) {
@@ -50,6 +51,14 @@ export async function GET(req: NextRequest) {
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             maxAge: 60 * 10,
+            path: "/",
+        });
+
+        nextResponse.cookies.set("refreshToken", refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 60 * 60 * 24 * 7,
             path: "/",
         });
 

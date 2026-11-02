@@ -15,6 +15,7 @@ import {
     Notification,
     useNotificationSocket,
 } from "@/hooks/useNotificationSocket";
+import { useNotification } from "@/hooks/useNotification";
 
 const API_URL = "http://localhost:7000/api/v1/notification";
 
@@ -33,45 +34,13 @@ export default function NotificationDropdown() {
     const router = useRouter();
 
     const [isOpen, setIsOpen] = useState(false);
-    const [notifications, setNotifications] = useState<Notification[]>([]);
+    const { notifications, isLoading, refetch } = useNotification();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
 
 
-    const fetchNotifications = useCallback(async () => {
-        try {
-            setLoading(true);
-            setError("");
 
-            const response = await fetch(
-                `${API_URL}?page=1&limit=50`,
-                {
-                    method: "GET",
-                    credentials: "include",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Failed to fetch notifications");
-            }
-
-            const result: NotificationResponse = await response.json();
-
-            setNotifications(result.data ?? []);
-        } catch (error) {
-            setError(
-                error instanceof Error
-                    ? error.message
-                    : "Something went wrong"
-            );
-        } finally {
-            setLoading(false);
-        }
-    }, []);
 
 
     const filteredNotifications = useMemo(() => {
@@ -83,24 +52,13 @@ export default function NotificationDropdown() {
 
     const handleNewNotification = useCallback(
         (notification: Notification) => {
-            setNotifications((prev) => {
-                if (prev.some((item) => item.id === notification.id)) {
-                    return prev;
-                }
 
-                return [notification, ...prev];
-            });
         },
         []
     );
 
     useNotificationSocket(handleNewNotification);
 
-    useEffect(() => {
-        if (isOpen) {
-            fetchNotifications();
-        }
-    }, [isOpen, fetchNotifications]);
 
     const handleNotificationClick = (notification: Notification) => {
         setIsOpen(false);
@@ -109,7 +67,7 @@ export default function NotificationDropdown() {
             router.push(notification.actionUrl);
         }
     };
-
+    console.log(notifications)
     return (
         <>
             {/* Notification Bell */}
@@ -188,7 +146,7 @@ export default function NotificationDropdown() {
                                     <p className="text-sm text-red-500">{error}</p>
 
                                     <button
-                                        onClick={fetchNotifications}
+                                        onClick={() => refetch()}
                                         className="text-sm font-medium text-blue-600 hover:underline"
                                     >
                                         Try again
