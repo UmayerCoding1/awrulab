@@ -71,11 +71,11 @@ export const DashboardNavbar = () => {
                 <button
                     type="button"
                     aria-label="Notifications"
-                    className="relative p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    className=" p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 >
 
                     <NotificationDropdown />
-                    <span className="absolute top-2 right-2 size-2 rounded-full bg-blue-600 ring-2 ring-white dark:ring-neutral-900" />
+
                 </button>
 
                 <div className="size-8 flex items-center justify-center rounded-lg border border-neutral-200 dark:border-neutral-800">
