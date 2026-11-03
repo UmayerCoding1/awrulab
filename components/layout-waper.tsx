@@ -10,6 +10,7 @@ import { useEffect } from 'react'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import { keyboardShortcuts } from '@/config/keyboard-shortcuts'
 import { SocketProvider } from '@/provider/socket-provider'
+import AuthProvider from '@/provider/auth-provider'
 
 
 const queryClient = new QueryClient()
@@ -23,7 +24,10 @@ export const LayoutWaper = ({ children }: { children: React.ReactNode }) => {
 
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                     <ToastProvider>
-                        {children}
+                        <AuthProvider>
+
+                            {children}
+                        </AuthProvider>
                     </ToastProvider>
                 </ThemeProvider>
             </SocketProvider>

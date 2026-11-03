@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 
 export enum Role {
-
+    Admin = "Admin",
+    Client = 'Client'
 }
 
 export interface IUser {
@@ -9,7 +10,7 @@ export interface IUser {
     name: string;
     email: string;
     phone: string;
-    role: string;
+    role: Role;
     avatarUrl: string;
     lastLoginAt: string;
     loginAttempt: string;
@@ -17,4 +18,26 @@ export interface IUser {
     isVerified: string;
     createdAt: string;
     updatedAt: string;
-} 
+}
+
+
+export interface AuthState {
+    user: IUser | null;
+    accessToken: string | null;
+    isAuthenticated: boolean;
+    setUser: (user: IUser) => void;
+}
+
+export const useAuthStore = create<AuthState>((set) => ({
+    user: null,
+    accessToken: null,
+    isAuthenticated: false,
+    setUser: (user: IUser) =>
+        set({
+            user,
+            isAuthenticated: true,
+        }),
+
+}));
+
+

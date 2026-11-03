@@ -15,10 +15,12 @@ import { useDashboard, } from '@/components/dashboard/dashboard-context'
 import { Workspace } from '../Workspace'
 import { UserDropdown } from './user-profile-dropdown'
 import NotificationDropdown from '../NotificationDropdown'
+import { useAuthStore } from '@/store/auth.store'
 
 export const DashboardNavbar = () => {
     const { toggleMobileSidebar, workspace, setWorkspace } = useDashboard()
     const pathname = usePathname()
+    const { user } = useAuthStore();
 
     const getPageTitle = () => {
         if (!pathname || pathname === '/dashboard') return 'Overview'
@@ -26,7 +28,7 @@ export const DashboardNavbar = () => {
         const last = parts[parts.length - 1]
         return last.charAt(0).toUpperCase() + last.slice(1)
     }
-
+    console.log('fstore: ', user)
     return (
         <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md px-4 md:px-6">
             <div className="flex items-center gap-3">
