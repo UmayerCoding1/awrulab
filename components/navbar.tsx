@@ -1,19 +1,25 @@
 "use client";
 import { Logo } from "./logo";
 import Link from "next/link";
-import { IconGithub, IconLinkdine, IconX } from "./svg";
+import { IconGithub, IconLinkdine, IconX, UserIconSvg } from "./svg";
 import ThemeToggle from "./theme-toggle";
 import { cn } from "@/lib/utils";
 import { PrimaryButton } from "./primary-button";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { Activity, useEffect, useState } from "react";
+import { CreditCard, LayoutPanelTop, LogOut, LucideIcon, Menu, ShoppingBag, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useAuthStore } from "@/store/auth.store";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
+
+
+interface PrivateRoutesList { title: string, href: string, icon: LucideIcon };
 
 export const Navbar = () => {
   const [openMovileNav, setOpenMovileNav] = useState(false);
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user } = useAuthStore();
   const router = useRouter();
 
   const Navlist: { title: string; href: string }[] = [
@@ -26,6 +32,24 @@ export const Navbar = () => {
     { title: "Deshboard", href: "/dashboard" },
     { title: "Test", href: "/test" },
   ];
+
+  const privateRroutes: PrivateRoutesList[] = [
+    {
+      title: 'Dashboard',
+      href: '/dashboard',
+      icon: LayoutPanelTop
+    },
+    {
+      title: 'Orders',
+      href: '/orders',
+      icon: ShoppingBag
+    },
+    {
+      title: 'Billing',
+      href: '/billing',
+      icon: CreditCard
+    }
+  ]
 
   const socialItems = [
     {
@@ -54,7 +78,7 @@ export const Navbar = () => {
     };
   }, []);
 
-  console.log(isScrolled);
+
 
   useEffect(() => {
     if (openMovileNav) {
@@ -92,7 +116,7 @@ export const Navbar = () => {
                   className={cn(
                     "text-[10.5px] font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50 px-4 py-2 rounded-lg ",
                     pathname === item.href &&
-                      "bg-neutral-200/50 dark:bg-neutral-700/50 text-black dark:text-white",
+                    "bg-neutral-200/50 dark:bg-neutral-700/50 text-black dark:text-white",
                   )}
                 >
                   {item.title}
@@ -112,7 +136,7 @@ export const Navbar = () => {
                   className={cn(
                     "px-2 flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 cursor-pointer",
                     index > 0 &&
-                      "border-l border-neutral-300 dark:border-neutral-700",
+                    "border-l border-neutral-300 dark:border-neutral-700",
                   )}
                 >
                   {item.icon}
@@ -124,14 +148,52 @@ export const Navbar = () => {
               </div>
             </div>
 
+            {user ?
+              <DropdownMenu >
+                <DropdownMenuTrigger render={<PrimaryButton variant="outline" className="h-12 min-h-12">
+                  <UserIconSvg /> <span className="text-neutral-600">{user?.name.slice(0, 6)}...</span>
+                </PrimaryButton>} />
+
+                <DropdownMenuContent className={'w-fit py-4 px-4'} align="center">
+                  <DropdownMenuGroup>
+                    <div className="flex items-center gap-2">
+                      <UserIconSvg />
+                      <div>
+                        <h2 className="text-lg font-semibold">{user?.name}</h2>
+                        <p className="text-xs text-neutral-500">{user?.email}</p>
+                      </div>
+                    </div>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <div>
+                      {privateRroutes.map((item: PrivateRoutesList, i: number) => {
+                        return <DropdownMenuItem onClick={() => router.push(item.href)} key={i} className={'cursor-pointer'}>
+                          <item.icon className="text-neutral-500" strokeWidth={2} />
+                          <p className="text-[12px] text-neutral-500">{item.title}</p>
+                        </DropdownMenuItem>
+                      })}
+                    </div>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem className={'cursor-pointer'}>
+                      <LogOut />
+                      <p>Logout</p>
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              : <PrimaryButton
+                variant="outline"
+                className="hidden md:block border-none"
+                onClick={() => router.push("/login")}
+              >
+                Login
+              </PrimaryButton>}
             <PrimaryButton
-              variant="outline"
-              className="hidden md:block border-none"
-              onClick={() => router.push("/login")}
-            >
-              Login
-            </PrimaryButton>
-            <PrimaryButton className="hidden md:block">
+              onClick={() => router.push('/contact')}
+              className="hidden md:block h-12 min-h-12">
               Get Started
             </PrimaryButton>
             <Menu
@@ -168,7 +230,7 @@ export const Navbar = () => {
                     className={cn(
                       "text-[12px] font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50 px-4 py-2 rounded-lg ",
                       pathname === item.href &&
-                        "bg-neutral-200/50 dark:bg-neutral-700/50 text-black dark:text-white",
+                      "bg-neutral-200/50 dark:bg-neutral-700/50 text-black dark:text-white",
                     )}
                   >
                     {item.title}
