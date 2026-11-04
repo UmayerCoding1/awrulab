@@ -1,4 +1,5 @@
 import axiosInstance, { ApiResponse } from "@/lib/axios"
+import axios from "axios";
 
 
 const login = async (email: string) => {
@@ -13,7 +14,16 @@ const login = async (email: string) => {
 
 }
 
-const logout = () => { }
+const logout = async () => {
+    try {
+        const res: ApiResponse = await axios.post('/api/auth/logout');
+        if (res.success) {
+            return res;
+        }
+    } catch (error) {
+        console.log(error)
+    }
+}
 
 const getUserdata = () => { }
 

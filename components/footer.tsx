@@ -55,9 +55,9 @@ export const Footer = () => {
   };
 
   const servicesLinks = [
-    { title: "Web Development", href: "/services" },
-    { title: "AI Agents & LLMs", href: "/services" },
-    { title: "Workflow Automation", href: "/services" },
+    { title: "Web Development", href: "/services/web-development" },
+    { title: "AI Agents & LLMs", href: "/services/ai-agent" },
+    { title: "Workflow Automation", href: "/services/automation" },
     { title: "SaaS Product Design", href: "/services" },
     { title: "API & Cloud Integrations", href: "/services" },
     { title: "Template Customization", href: "/services" },

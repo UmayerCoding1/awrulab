@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useAuthStore } from "@/store/auth.store";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import { authApis } from "@/api/auth.api";
 
 
 interface PrivateRoutesList { title: string, href: string, icon: LucideIcon };
@@ -19,7 +20,7 @@ export const Navbar = () => {
   const [openMovileNav, setOpenMovileNav] = useState(false);
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const { user } = useAuthStore();
+  const { user, clearAuth } = useAuthStore();
   const router = useRouter();
 
   const Navlist: { title: string; href: string }[] = [
@@ -88,6 +89,12 @@ export const Navbar = () => {
   }, [openMovileNav]);
 
   const notShowNavbarInRoute = ["/dashboard"];
+
+
+  const handleLogout = async () => {
+    await authApis.logout();
+    clearAuth()
+  }
 
   if (notShowNavbarInRoute.some((route) => pathname?.startsWith(route))) {
     return null;
@@ -176,7 +183,7 @@ export const Navbar = () => {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem className={'cursor-pointer'}>
+                    <DropdownMenuItem onClick={() => handleLogout()} className={'cursor-pointer'}>
                       <LogOut />
                       <p>Logout</p>
                     </DropdownMenuItem>
