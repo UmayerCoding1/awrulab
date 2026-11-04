@@ -6,7 +6,7 @@ export default function page() {
     return (
         <main className=''>
 
-            <div className='flex items-center justify-center  h-[calc(100vh-80px)] '>
+            <div className='flex items-center justify-center w-full  h-[calc(100vh-80px)] '>
 
                 <Login />
 
