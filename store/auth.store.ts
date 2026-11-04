@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 
 export enum Role {
-    Admin = "Admin",
-    Client = 'Client'
+    Admin = "ADMIN",
+    Client = 'CLIENT'
 }
 
 export interface IUser {

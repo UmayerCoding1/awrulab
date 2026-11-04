@@ -35,6 +35,7 @@ export async function GET(req: NextRequest) {
         const accessToken = data.data.accessToken;
         const refreshToken = data.data.refreshToken;
         const redirectUrl = data.data.redirectUrl;
+        const role = data.data.result.role;
 
         if (!accessToken || !redirectUrl) {
             return NextResponse.redirect(
@@ -55,6 +56,13 @@ export async function GET(req: NextRequest) {
         });
 
         nextResponse.cookies.set("refreshToken", refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 60 * 60 * 24 * 7,
+            path: "/",
+        });
+        nextResponse.cookies.set("role", role, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",

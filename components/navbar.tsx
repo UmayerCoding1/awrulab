@@ -29,24 +29,23 @@ export const Navbar = () => {
     { title: "Templates", href: "/templates" },
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
-    { title: "Deshboard", href: "/dashboard" },
     { title: "Test", href: "/test" },
   ];
 
   const privateRroutes: PrivateRoutesList[] = [
     {
       title: 'Dashboard',
-      href: '/dashboard',
+      href: '/u/dashboard',
       icon: LayoutPanelTop
     },
     {
       title: 'Orders',
-      href: '/orders',
+      href: '/u/dashboard/orders',
       icon: ShoppingBag
     },
     {
       title: 'Billing',
-      href: '/billing',
+      href: '/u/dashboard/billing',
       icon: CreditCard
     }
   ]
