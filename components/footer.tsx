@@ -83,10 +83,8 @@ export const Footer = () => {
 
   const resourcesLinks = [
     { title: "Privacy Policy", href: "/privacy-policy" },
-    { title: "Terms of Service", href: "#" },
-    { title: "Security Overview", href: "#" },
-    { title: "Documentation", href: "#" },
-    { title: "System Status", href: "#" },
+    { title: "Terms of Service", href: "/terms-of-service" },
+    { title: "Security Overview", href: "/security-overview" },
   ];
 
   const socialLinks = [
@@ -329,10 +327,13 @@ export const Footer = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
+            <Link
+              href="/system-status"
+              className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               <span>All Systems Operational</span>
-            </div>
+            </Link>
 
             <button
               type="button"
