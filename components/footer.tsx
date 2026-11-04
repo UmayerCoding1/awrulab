@@ -82,7 +82,7 @@ export const Footer = () => {
   ];
 
   const resourcesLinks = [
-    { title: "Privacy Policy", href: "#" },
+    { title: "Privacy Policy", href: "/privacy-policy" },
     { title: "Terms of Service", href: "#" },
     { title: "Security Overview", href: "#" },
     { title: "Documentation", href: "#" },
