@@ -5,6 +5,7 @@ import { useAuthStore } from "@/store/auth.store"
 import { createGuestData } from "@/utils/createGuestdata";
 import { useEffect } from "react";
 
+const GUEST_USER_KEY = `guest_user_$`;
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
     const { setUser } = useAuthStore();
@@ -26,8 +27,16 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         }, [setUser]);
 
     useEffect(() => {
-        createGuestData();
-    }, [])
+        const initializeGuest = async () => {
+            const guestData = localStorage.getItem(GUEST_USER_KEY);
+
+            if (guestData) return;
+
+            await createGuestData();
+        };
+
+        initializeGuest();
+    }, []);
 
 
     return <>

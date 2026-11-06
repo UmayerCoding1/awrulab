@@ -1,5 +1,14 @@
 import { UAParser } from 'ua-parser-js';
 
+
+
+
+const generateGuestUserId = () => {
+    const uuid = window.crypto.randomUUID();
+
+    return `awrulab_user_${uuid.replace(/-/g, "").slice(0, 8)}`;
+}
+
 const getDeviceInfo = () => {
     const parser = new UAParser(navigator.userAgent);
     const result = parser.getResult();
@@ -39,15 +48,43 @@ const getLocation = (): Promise<{
             }
         )
     })
-}
+};
+
+const getClientIp = async (): Promise<string | null> => {
+    try {
+        const response = await fetch("https://api.ipify.org?format=json");
+
+        if (!response.ok) return null;
+
+        const data = await response.json();
+
+        return data.ip;
+    } catch {
+        return null;
+    }
+};
 
 export const createGuestData = async () => {
-    // const { browser, device, operatingSystem } = getDeviceInfo();
-    const deviceInfo = getDeviceInfo();
+    const userId = generateGuestUserId();
+    const { browser, device, operatingSystem } = getDeviceInfo();
     const location = await getLocation();
+    const ip = await getClientIp();
+    const GUEST_USER_KEY = `guest_user_$`;
 
-    console.log('DeviceInfo : ', deviceInfo);
-    console.log('Location : ', location);
+
+    const data = {
+        id: userId,
+        firstVisit: new Date(),
+        device,
+        browser,
+        op: operatingSystem,
+        ip,
+        location
+    }
+    console.log(data)
+
+    localStorage.setItem(GUEST_USER_KEY, JSON.stringify(data));
+
 
 }
 
