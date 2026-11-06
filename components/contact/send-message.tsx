@@ -16,6 +16,8 @@ import {
 import { Send } from "lucide-react";
 import { getContactMessage } from "@/lib/contact-default-message";
 import axiosInstance from "@/lib/axios";
+import { getGuestData } from "@/utils/guestData";
+import { useAuthStore } from "@/store/auth.store";
 interface FormData {
   name: string;
   email: string;
@@ -53,6 +55,7 @@ export const SendMessage = ({
     budget: "",
     projectDetails: "",
   });
+  const { user } = useAuthStore();
 
 
   useEffect(() => {
@@ -65,6 +68,9 @@ export const SendMessage = ({
 
   const handleSubmit = async () => {
     try {
+      const guestData = getGuestData();
+      console.log('guestData: ', guestData);
+
       const payload = {
         clientName: formData.name,
         clientEmail: formData.email,
@@ -73,8 +79,12 @@ export const SendMessage = ({
         budget: formData.budget,
         service: selectedService.value,
         type: 'MESSAGE',
-        status: 'PENDING'
+        status: 'PENDING',
+        ...(user && { userId: user.id }),
+        ...(guestData && !user && { guestId: guestData.id })
       }
+
+      console.log(payload)
 
       const response = await axiosInstance.post('/booking', payload);
       console.log(response)

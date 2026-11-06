@@ -1,7 +1,20 @@
 import { UAParser } from 'ua-parser-js';
 
 
+const GUEST_USER_KEY = `guest_user_$`;
 
+export interface GuestDataType {
+    id: string;
+    firstVisit: Date,
+    device: string,
+    browser: string,
+    op: string,
+    ip: string,
+    location: {
+        lat: number,
+        lon: number
+    }
+}
 
 const generateGuestUserId = () => {
     const uuid = window.crypto.randomUUID();
@@ -69,7 +82,7 @@ export const createGuestData = async () => {
     const { browser, device, operatingSystem } = getDeviceInfo();
     const location = await getLocation();
     const ip = await getClientIp();
-    const GUEST_USER_KEY = `guest_user_$`;
+
 
 
     const data = {
@@ -88,3 +101,18 @@ export const createGuestData = async () => {
 
 }
 
+
+
+export const getGuestData = () => {
+    const guestData = localStorage.getItem(GUEST_USER_KEY);
+
+    if (!guestData) {
+        return;
+    }
+
+    const parseGuestdata: GuestDataType = JSON.parse(guestData);
+
+    return parseGuestdata;
+
+
+}
