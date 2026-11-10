@@ -14,6 +14,7 @@ import { Lead, LeadCurrency, LeadPriority, LeadStatus } from '@/lib/lead-mock-da
 import { Button } from '@/components/ui/button'
 import { BasicInformation } from './basic-information'
 import { useToast } from '@/provider/toster-provider'
+import { NotesAndTracking } from './notes-and-tracking'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -240,7 +241,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                 <div className='flex-1 h-full  flex flex-col'>
                     <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2 flex flex-col gap-4'>
                         <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
-                        <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
+                        <NotesAndTracking errors={errors} formData={formData} handleChange={handleChange} />
                     </div>
 
                     <div className='px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 shrink-0 w-full h-16'>
@@ -255,7 +256,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                             Reset Form
                         </Button>
 
-                        
+
                     </div>
                 </div>
                 <div className="w-100 h-full bg-red-50 shrink-0 px-2 py-2">s</div>
