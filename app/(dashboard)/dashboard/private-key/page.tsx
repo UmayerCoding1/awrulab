@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/provider/toster-provider'
 import { PrivateKeyHeader } from '@/components/dashboard/private-key/private-key-header'
+import { PrivateKeyTable } from '@/components/dashboard/private-key/private-key-table'
 
 interface KeyItem {
   id: string
@@ -247,6 +248,8 @@ export default function PrivateKeyStorePage() {
           </div>
         </div>
       </div>
+
+      <PrivateKeyTable />
 
       <div className="rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
