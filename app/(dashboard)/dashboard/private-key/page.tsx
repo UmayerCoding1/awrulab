@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/provider/toster-provider'
+import { PrivateKeyHeader } from '@/components/dashboard/private-key/private-key-header'
 
 interface KeyItem {
   id: string
@@ -219,32 +220,11 @@ export default function PrivateKeyStorePage() {
     })
     setKeyToDelete(null)
   }, [keyToDelete, showToast])
-
+  //dsdk
   return (
     <div className="min-h-full w-full bg-white dark:bg-neutral-950 text-[#111827] dark:text-neutral-100 p-6 sm:p-8 lg:p-10 space-y-8 max-w-[1536px] mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-100 dark:border-neutral-800 pb-6">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center text-[#2563EB]">
-              <Lock className="size-4.5" />
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-white font-heading">
-              Private Key Store
-            </h1>
-          </div>
-          <p className="text-sm text-[#6B7280] dark:text-neutral-400">
-            Securely store and manage your API keys, tokens, and other sensitive credentials.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={handleOpenAddModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-medium shadow-xs transition-colors cursor-pointer shrink-0"
-        >
-          <Plus className="size-4 stroke-[2.5]" />
-          <span>+ Add New Key</span>
-        </button>
-      </div>
+
+      <PrivateKeyHeader />
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
@@ -288,7 +268,9 @@ export default function PrivateKeyStorePage() {
               {filteredKeys.map((item) => {
                 const Icon = getKeyIcon(item.name)
                 const isRevealed = !!revealedKeyIds[item.id]
-                const isCopied = copiedKeyId === item.id
+                const isCopied = copiedKeyId === item.id;
+
+
 
                 return (
                   <tr
