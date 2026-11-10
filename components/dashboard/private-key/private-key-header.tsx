@@ -1,7 +1,7 @@
 import { Lock, Plus } from 'lucide-react'
 import React from 'react'
 
-export const PrivateKeyHeader = () => {
+export const PrivateKeyHeader = ({ handleOpenAddModal }: { handleOpenAddModal: () => void }) => {
     return (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-100 dark:border-neutral-800 pb-6">
             <div className="space-y-1">
@@ -19,7 +19,7 @@ export const PrivateKeyHeader = () => {
             </div>
             <button
                 type="button"
-                // onClick={handleOpenAddModal}
+                onClick={handleOpenAddModal}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-medium shadow-xs transition-colors cursor-pointer shrink-0"
             >
                 <Plus className="size-4 stroke-[2.5]" />
