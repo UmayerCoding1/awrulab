@@ -16,6 +16,7 @@ import { BasicInformation } from './basic-information'
 import { useToast } from '@/provider/toster-provider'
 import { NotesAndTracking } from './notes-and-tracking'
 import { AvatarUpload } from './avatar-upload'
+import { QuickInfo } from './quick-info'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -257,11 +258,14 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                             Reset Form
                         </Button>
 
-
+                        a
                     </div>
                 </div>
-                <div className="w-100 h-full  shrink-0 px-2 py-2 shadow rounded-lg border border-neutral-200  ">
+                <div className="w-100 h-full overflow-scroll scrollbar-hide shrink-0 px-2 py-2 shadow rounded-lg border border-neutral-200 space-y-2 ">
                     <AvatarUpload />
+                    <QuickInfo errors={errors} formData={formData} handleChange={handleChange} />
+
+
                 </div>
             </div>
 
