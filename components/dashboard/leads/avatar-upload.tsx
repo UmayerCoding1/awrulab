@@ -1,0 +1,124 @@
+'use client';
+
+import { PrimaryButton } from '@/components/primary-button';
+import { Input } from '@/components/ui/input';
+import axiosInstance from '@/lib/axios';
+import { Camera, ImagePlus, Link } from 'lucide-react'
+import React, { useEffect, useState } from 'react';
+
+export const AvatarUpload = () => {
+    const [isLinkAvatar, setisLinkAvatar] = useState(false);
+    const [linkAvatarLink, setLinkAvatarLink] = useState<string>('')
+    const [file, setFile] = useState<File>();
+    const [preview, setPreview] = useState<string>("");
+    const [loading, setLoading] = useState(false);
+
+
+
+    const handleFiles = (selectedFile: File | null) => {
+        if (!selectedFile) return;
+
+        if (!selectedFile.type.startsWith("image/")) {
+            alert("Please select an image.");
+            return;
+        }
+
+        setFile(selectedFile);
+        setPreview(URL.createObjectURL(selectedFile));
+    };
+    useEffect(() => {
+        return () => {
+            if (preview) URL.revokeObjectURL(preview);
+        };
+    }, [preview]);
+
+    const handleUpload = async () => {
+        if (isLinkAvatar) {
+            console.log(linkAvatarLink);
+            if (linkAvatarLink.trim() === '') return;
+            setPreview(linkAvatarLink);
+        }
+
+        if (!file) return;
+
+        try {
+            setLoading(true);
+
+            const formData = new FormData();
+            formData.append("avatar", file);
+
+            const response = await axiosInstance.post(
+                "/user/avatar",
+                formData
+            );
+
+            console.log(response.data);
+
+            alert("Avatar uploaded successfully!");
+
+        } catch (error) {
+            console.error(error);
+            alert("Avatar upload failed!");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className='relative w-full  h-52 flex flex-col items-center justify-center gap-2 border-b '>
+            {isLinkAvatar ? <Camera onClick={() => setisLinkAvatar(false)} className='size-4  absolute top-0 right-2 cursor-pointer' />
+                : <Link onClick={() => setisLinkAvatar(true)} className='size-4  absolute top-0 right-2 cursor-pointer ' />
+            }
+            {isLinkAvatar ? <div className='w-full px-4 space-y-2'>
+                <Input type='url' className='w-full' value={linkAvatarLink} onChange={(e) => setLinkAvatarLink(e.target.value)} />
+                <div className='flex justify-end'>
+                    <PrimaryButton
+                        className='h-10 min-h-10 rounded-md'
+                        childBtnStyleClass='rounded-md'
+                        onClick={() => handleUpload()}
+                    >
+                        Upload
+                    </PrimaryButton>
+                </div>
+            </div>
+                : <div>
+                    <label
+                        htmlFor="image-upload"
+                        className="border flex items-center justify-center cursor-pointer rounded-full group"
+                    >
+                        <div className=" space-y-2 flex items-center justify-center h-36  w-36">
+                            <div className='flex items-center justify-center'>
+
+                                {preview ? <img src={preview} alt="Avatar preview" className='w-36 h-36 rounded-full' />
+                                    : <Camera className="mb-3 h-8 w-8 text-neutral-500  group-hover:text-neutral-700 transition-all duration-300" />}
+
+                                <input
+                                    id="image-upload"
+                                    type="file"
+                                    accept="image/*"
+                                    multiple
+                                    className="hidden"
+                                    onChange={(e) =>
+                                        handleFiles(e.target.files?.[0] ?? null)
+                                    }
+                                />
+                            </div>
+                        </div>
+
+                    </label>
+
+
+                    <div className='text-center tracking-tight '>
+                        <p className="text-lg font-semibold text-gray-700">
+                            Add Avatar
+                        </p>
+
+                        <p className="text-xs text-gray-500">
+                            PNG, JPG, JPEG, WEBP
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    )
+}

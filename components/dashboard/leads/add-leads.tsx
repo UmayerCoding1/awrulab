@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { BasicInformation } from './basic-information'
 import { useToast } from '@/provider/toster-provider'
 import { NotesAndTracking } from './notes-and-tracking'
+import { AvatarUpload } from './avatar-upload'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -259,7 +260,9 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
 
                     </div>
                 </div>
-                <div className="w-100 h-full bg-red-50 shrink-0 px-2 py-2">s</div>
+                <div className="w-100 h-full  shrink-0 px-2 py-2 shadow rounded-lg border border-neutral-200  ">
+                    <AvatarUpload />
+                </div>
             </div>
 
 
