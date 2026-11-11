@@ -49,7 +49,7 @@ export const NotesAndTracking = ({
 
                     <div>
                         <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
-                            Full Name <span className="text-red-500">*</span>
+                            Next Follow-up
                         </label>
                         <div className="relative">
                             <Calendar size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />

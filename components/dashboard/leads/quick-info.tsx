@@ -63,7 +63,8 @@ export const QuickInfo = ({ formData, handleChange, errors }: QuickInfoProps) =>
             </div>
 
             <div className='mt-4 space-y-4'>
-                <div>
+             <div className='flex items-center justify-between gap-2'>
+                   <div className='flex-1'>
                     <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                         Status <span className="text-red-500">*</span>
                     </label>
@@ -94,7 +95,7 @@ export const QuickInfo = ({ formData, handleChange, errors }: QuickInfoProps) =>
                     {errors.name && <p className="text-[10px] text-red-500 mt-1">{errors.name}</p>}
                 </div>
 
-                <div>
+                <div className='flex-1' >
                     <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                         Priority <span className="text-red-500">*</span>
                     </label>
@@ -124,6 +125,7 @@ export const QuickInfo = ({ formData, handleChange, errors }: QuickInfoProps) =>
                     </div>
                     {errors.name && <p className="text-[10px] text-red-500 mt-1">{errors.name}</p>}
                 </div>
+             </div>
 
                 <div>
                     <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
