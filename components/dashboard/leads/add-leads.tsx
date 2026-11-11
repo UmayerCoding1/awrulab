@@ -18,6 +18,7 @@ import { NotesAndTracking } from './notes-and-tracking'
 import { AvatarUpload } from './avatar-upload'
 import { QuickInfo } from './quick-info'
 import { AditionalInformation } from './aditional-information'
+import { SocialLinks } from './social-links'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -43,8 +44,6 @@ export interface LeadFormInput {
     currency?: LeadCurrency;
     message?: string;
     notes?: string;
-    longitude?: number | string;
-    latitude?: number | string;
     assignedTo?: string;
     isFavorite?: boolean;
     facebook?: string;
@@ -128,8 +127,6 @@ const initialFormData: LeadFormInput = {
     currency: 'USD',
     message: '',
     notes: '',
-    longitude: '',
-    latitude: '',
     assignedTo: 'Awru',
     isFavorite: false,
     facebook: '',
@@ -203,8 +200,6 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
             currency: formData.currency || 'USD',
             message: formData.message?.trim() || '',
             notes: formData.notes?.trim() || '',
-            longitude: Number(formData.longitude) || 0,
-            latitude: Number(formData.latitude) || 0,
             assignedTo: formData.assignedTo?.trim() || 'Awru',
             isFavorite: Boolean(formData.isFavorite),
             facebook: formData.facebook?.trim() || '',
@@ -245,6 +240,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                     <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2 flex flex-col gap-4'>
                         <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
                         <NotesAndTracking errors={errors} formData={formData} handleChange={handleChange} />
+                        <SocialLinks errors={errors} formData={formData} handleChange={handleChange} />
                     </div>
 
                     <div className='px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 shrink-0 w-full h-16'>
