@@ -56,14 +56,12 @@ export const NotesAndTracking = ({
                             <input
                                 type="date"
                                 required
-                                value={formData.name}
-                                onChange={(e) => handleChange('name', e.target.value)}
+                                value={formData.nextFollowUpAt || ''}
+                                onChange={(e) => handleChange('nextFollowUpAt', e.target.value)}
                                 placeholder="e.g. Sarah Jenkins"
                                 className={cn(
                                     'w-full pl-9 pr-3 py-2 text-xs rounded-lg border bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none transition-colors',
-                                    errors.name
-                                        ? 'border-red-500 focus:border-red-500'
-                                        : 'border-neutral-200 dark:border-neutral-800 focus:border-primary'
+                                    errors?.name ? 'border-red-500 focus:border-red-500' : 'border-neutral-200 dark:border-neutral-800 focus:border-primary'
                                 )}
                             />
                         </div>

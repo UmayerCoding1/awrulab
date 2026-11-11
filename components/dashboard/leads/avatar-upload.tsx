@@ -2,11 +2,23 @@
 
 import { PrimaryButton } from '@/components/primary-button';
 import { Input } from '@/components/ui/input';
-import axiosInstance from '@/lib/axios';
+import axiosInstance, { ApiResponse } from '@/lib/axios';
 import { Camera, ImagePlus, Link } from 'lucide-react'
 import React, { useEffect, useState } from 'react';
+import { upload } from '@imagekit/next';
+import { LeadFormInput } from './add-leads';
+interface ImageKitAuth {
+    token: string;
+    expire: number;
+    signature: string;
+    publicKey: string;
+}
 
-export const AvatarUpload = () => {
+interface AvatarUploadProps {
+  handleChange: (field: keyof LeadFormInput, value: any) => void
+}
+
+export const AvatarUpload = ({ handleChange }: AvatarUploadProps) => {
     const [isLinkAvatar, setisLinkAvatar] = useState(false);
     const [linkAvatarLink, setLinkAvatarLink] = useState<string>('')
     const [file, setFile] = useState<File>();
@@ -15,7 +27,7 @@ export const AvatarUpload = () => {
 
 
 
-    const handleFiles = (selectedFile: File | null) => {
+    const handleFiles = async (selectedFile: File | null) => {
         if (!selectedFile) return;
 
         if (!selectedFile.type.startsWith("image/")) {
@@ -23,8 +35,33 @@ export const AvatarUpload = () => {
             return;
         }
 
+        const imagekitAuthResponse: ApiResponse = await axiosInstance.get('/imagekit/auth');
+
+            if (!imagekitAuthResponse.success) {
+                throw new Error("ImageKit authentication failed");
+            }
+
+
+            const auth: ImageKitAuth = imagekitAuthResponse.data;
+
+            const result = await upload({
+                file : selectedFile,
+                fileName: selectedFile.name,
+                token: auth.token,
+                expire: auth.expire,
+                signature: auth.signature,
+                publicKey: auth.publicKey,
+                folder: "/uploads",
+            });
+
+            if (!result) {
+                return;
+            }
+
+            
+handleChange('avatar', result && result?.url || "");
         setFile(selectedFile);
-        setPreview(URL.createObjectURL(selectedFile));
+        setPreview(result && result?.url || "");
     };
     useEffect(() => {
         return () => {
@@ -43,7 +80,8 @@ export const AvatarUpload = () => {
 
         try {
             setLoading(true);
-
+            
+            
             const formData = new FormData();
             formData.append("avatar", file);
 

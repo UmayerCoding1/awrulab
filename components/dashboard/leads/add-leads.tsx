@@ -19,6 +19,7 @@ import { AvatarUpload } from './avatar-upload'
 import { QuickInfo } from './quick-info'
 import { AditionalInformation } from './aditional-information'
 import { SocialLinks } from './social-links'
+import { PrimaryButton } from '@/components/primary-button'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -124,7 +125,7 @@ const initialFormData: LeadFormInput = {
     status: 'NEW',
     priority: 'MEDIUM',
     budget: '',
-    currency: 'USD',
+    currency: 'BDT',
     message: '',
     notes: '',
     assignedTo: 'Awru',
@@ -167,7 +168,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
         const newErrors: { name?: string; email?: string } = {}
-        console.log(formData.name === '');
+       
         if (formData.name.trim() === '') {
             showToast({ title: 'Name is required', subTitle: 'Please provide your name.', duration: 1500, variant: 'error' })
             return;
@@ -235,7 +236,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                 </div>
             </div>
 
-            <div className='w-full h-[calc(100vh-105px)] flex gap-2 '>
+            <form onSubmit={handleSubmit} className='w-full h-[calc(100vh-105px)] flex gap-2 '>
                 <div className='flex-1 h-full  flex flex-col'>
                     <div className='flex-1 min-h-0 overflow-scroll scrollbar-hide p-2 flex flex-col gap-4'>
                         <BasicInformation errors={errors} formData={formData} handleChange={handleChange} />
@@ -255,16 +256,21 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                             Reset Form
                         </Button>
 
-                        a
+                        <PrimaryButton
+                            type="submit"
+                            className="text-xs"
+                        >
+                            Add Lead
+                        </PrimaryButton>
                     </div>
                 </div>
                 <div className="w-120 h-full overflow-scroll scrollbar-hide shrink-0 px-2 py-2 shadow rounded-lg border border-neutral-200 space-y-2 ">
-                    <AvatarUpload />
+                    <AvatarUpload handleChange={handleChange} />
                     <QuickInfo errors={errors} formData={formData} handleChange={handleChange} />
                     <AditionalInformation formData={formData} errors={errors} handleChange={handleChange} />
                     
                 </div>
-            </div>
+            </form>
 
 
 
