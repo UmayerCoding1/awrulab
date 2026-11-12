@@ -57,12 +57,16 @@ export const SocialLinks = ({ formData, errors, handleChange }: SocialLinksProps
 
         if (["facebook", "fb"].includes(platform)) {
           updatedLinks.facebook = link;
+          handleChange('facebook', link);
         } else if (["instagram", "insta", "ig"].includes(platform)) {
           updatedLinks.instagram = link;
+          handleChange('instagram', link);
         } else if (["linkedin", "linked in"].includes(platform)) {
           updatedLinks.linkedin = link;
+          handleChange('linkden', link);
         } else if (["twitter", "x", "xcom"].includes(platform)) {
           updatedLinks.twitter = link;
+          handleChange('twitter', link);
         }
       });
 

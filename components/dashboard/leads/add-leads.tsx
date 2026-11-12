@@ -20,6 +20,8 @@ import { QuickInfo } from './quick-info'
 import { AditionalInformation } from './aditional-information'
 import { SocialLinks } from './social-links'
 import { PrimaryButton } from '@/components/primary-button'
+import axiosInstance, { ApiResponse } from '@/lib/axios'
+import { useRouter } from 'next/navigation'
 
 export interface AddLeadsProps {
     showModalFn?: () => void;
@@ -141,9 +143,9 @@ const initialFormData: LeadFormInput = {
 
 export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     const [formData, setFormData] = useState<LeadFormInput>(initialFormData)
-    const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
-
+    const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
     const { showToast } = useToast();
+    const router = useRouter();
 
     const handleChange = (field: keyof LeadFormInput, value: string | number | boolean | null | undefined) => {
         setFormData((prev) => ({ ...prev, [field]: value }))
@@ -165,54 +167,63 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
     }
 
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault()
-        const newErrors: { name?: string; email?: string } = {}
-       
-        if (formData.name.trim() === '') {
-            showToast({ title: 'Name is required', subTitle: 'Please provide your name.', duration: 1500, variant: 'error' })
-            return;
-        }
-        if (!formData.email.trim()) {
-            showToast({ title: 'Email is required', subTitle: 'Please provide your email.', duration: 1500, variant: 'error' });
-            return
-        } else if (!formData.email.includes('@')) {
-            showToast({ title: 'Please enter a valid email', subTitle: 'Your email are not valid . Please provide a valid email.', duration: 1500, variant: 'error' });
-            return
-        }
+    const handleSubmit = async (e: React.FormEvent) => {
+        try {
+            e.preventDefault()
+            const newErrors: { name?: string; email?: string } = {}
 
-        const newLead: Lead = {
-            id: `lead-${Date.now().toString().slice(-4)}`,
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            phone: formData.phone?.trim() || '+1 555 000 0000',
-            avatar: formData.avatar || defaultAvatarPresets[0],
-            country: formData.country?.trim() || 'United States',
-            address: formData.address?.trim() || '',
-            city: formData.city?.trim() || '',
-            zipcode: Number(formData.zipcode) || 0,
-            timezone: formData.timezone || 'UTC',
-            company: formData.company?.trim() || 'Independent',
-            source: formData.source || 'Website',
-            service: formData.service || 'Web Application',
-            status: formData.status || 'NEW',
-            priority: formData.priority || 'MEDIUM',
-            budget: Number(formData.budget) || 0,
-            currency: formData.currency || 'USD',
-            message: formData.message?.trim() || '',
-            notes: formData.notes?.trim() || '',
-            assignedTo: formData.assignedTo?.trim() || 'Awru',
-            isFavorite: Boolean(formData.isFavorite),
-            facebook: formData.facebook?.trim() || '',
-            instagram: formData.instagram?.trim() || '',
-            twitter: formData.twitter?.trim() || '',
-            linkden: formData.linkden?.trim() || '',
-            metaDescription: formData.metaDescription?.trim() || `${formData.name} from ${formData.company || 'New Lead'}`,
-            lastContactedAt: formData.lastContactedAt || null,
-            nextFollowUpAt: formData.nextFollowUpAt || null,
-        }
+            if (formData.name.trim() === '') {
+                showToast({ title: 'Name is required', subTitle: 'Please provide your name.', duration: 1500, variant: 'error' })
+                return;
+            }
+            if (!formData.email.trim()) {
+                showToast({ title: 'Email is required', subTitle: 'Please provide your email.', duration: 1500, variant: 'error' });
+                return
+            } else if (!formData.email.includes('@')) {
+                showToast({ title: 'Please enter a valid email', subTitle: 'Your email are not valid . Please provide a valid email.', duration: 1500, variant: 'error' });
+                return
+            }
 
-        console.log(newLead);
+            const newLead: Lead = {
+                id: `lead-${Date.now().toString().slice(-4)}`,
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                phone: formData.phone?.trim() || '+1 555 000 0000',
+                avatar: formData.avatar || defaultAvatarPresets[0],
+                country: formData.country?.trim() || 'United States',
+                address: formData.address?.trim() || '',
+                city: formData.city?.trim() || '',
+                zipcode: Number(formData.zipcode) || 0,
+                timezone: formData.timezone || 'UTC',
+                company: formData.company?.trim() || 'Independent',
+                source: formData.source || 'Website',
+                service: formData.service || 'Web Application',
+                status: formData.status || 'NEW',
+                priority: formData.priority || 'MEDIUM',
+                budget: Number(formData.budget) || 0,
+                currency: formData.currency || 'USD',
+                message: formData.message?.trim() || '',
+                notes: formData.notes?.trim() || '',
+                assignedTo: formData.assignedTo?.trim() || 'Awru',
+                isFavorite: Boolean(formData.isFavorite),
+                facebook: formData.facebook?.trim() || '',
+                instagram: formData.instagram?.trim() || '',
+                twitter: formData.twitter?.trim() || '',
+                linkden: formData.linkden?.trim() || '',
+                metaDescription: formData.metaDescription?.trim() || `${formData.name} from ${formData.company || 'New Lead'}`,
+                lastContactedAt: formData.lastContactedAt || null,
+                nextFollowUpAt: formData.nextFollowUpAt || null,
+            }
+          
+            const response: ApiResponse = await axiosInstance.post('/leads/create', newLead);
+            if (response.success) {
+                showToast({ title: 'Lead created successfully', subTitle: 'The lead has been added to your list.', duration: 1500, variant: 'success' });
+                resetForm();
+            }
+            console.log(response);
+        } catch (error) {
+            console.log(error);
+        }
     }
 
     const resetForm = () => {
@@ -268,7 +279,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
                     <AvatarUpload handleChange={handleChange} />
                     <QuickInfo errors={errors} formData={formData} handleChange={handleChange} />
                     <AditionalInformation formData={formData} errors={errors} handleChange={handleChange} />
-                    
+
                 </div>
             </form>
 
