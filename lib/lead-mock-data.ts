@@ -36,8 +36,6 @@ export interface Lead {
   currency: LeadCurrency;
   message: string;
   notes: string;
-  longitude?: number;
-  latitude?: number;
   assignedTo: string;
   isFavorite: boolean;
   facebook?: string;
@@ -98,3 +96,46 @@ export const CurrencyOptions: CurrencyOption[] = [
   { label: 'Vietnamese Dong (VND)', value: 'VND' },
   { label: 'Ukrainian Hryvnia (UAH)', value: 'UAH' },
 ];
+
+export const getStatusColor = (status: LeadStatus) => {
+  switch (status) {
+    case 'NEW':
+      return 'bg-blue-100 text-blue-800';
+    case 'CONTACTED':
+      return 'bg-green-100 text-green-800';
+    case 'QUALIFIED':
+      return 'bg-yellow-100 text-yellow-800';
+    case 'PROPOSAL_SENT':
+      return 'bg-purple-100 text-purple-800';
+    case 'NEGOTIATION':
+      return 'bg-orange-100 text-orange-800';
+    case 'WON':
+      return 'bg-green-100 text-green-800';
+    case 'LOST':
+      return 'bg-red-100 text-red-800';
+    default:
+      return 'bg-gray-100 text-gray-800';
+  }
+}
+export const getStatusBoxColor = (status: LeadStatus) => {
+  switch (status) {
+    case 'NEW':
+      return 'bg-blue-800';
+    case 'CONTACTED':
+      return 'bg-green-800';
+    case 'QUALIFIED':
+      return 'bg-yellow-800';
+    case 'PROPOSAL_SENT':
+      return 'bg-purple-800';
+    case 'NEGOTIATION':
+      return 'bg-orange-800';
+    case 'WON':
+      return 'bg-green-800';
+    case 'LOST':
+      return 'bg-red-800';
+    default:
+      return 'bg-gray-800';
+  }
+}
+
+

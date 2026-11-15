@@ -8,13 +8,13 @@ import { Button } from '@/components/ui/button'
 import axiosInstance, { ApiResponse } from '@/lib/axios'
 import { useToast } from '@/provider/toster-provider'
 import useLeads from '@/hooks/useLeads'
+import { useRouter } from 'next/navigation'
 
 interface LeadActionsProps {
     lead: Lead
-    onViewDetails: (lead: Lead) => void
 }
 
-export function LeadActions({ lead, onViewDetails }: LeadActionsProps) {
+export function LeadActions({ lead }: LeadActionsProps) {
     const {refetch} = useLeads();
     const [open, setOpen] = useState(false)
     const ref = useRef<HTMLDivElement>(null);
@@ -26,6 +26,7 @@ export function LeadActions({ lead, onViewDetails }: LeadActionsProps) {
         leadId: null,
     });
     const {showToast} = useToast();
+    const router = useRouter();
 
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -44,14 +45,17 @@ export function LeadActions({ lead, onViewDetails }: LeadActionsProps) {
             label: 'View Details',
             icon: Eye,
             onClick: () => {
-                onViewDetails(lead)
+               router.push(`/dashboard/leads/${lead.id}`)
                 setOpen(false)
-            },
+            }
         },
         {
             label: 'Edit',
             icon: Pencil,
-            onClick: () => setOpen(false),
+            onClick: () => {
+                router.push(`/dashboard/leads/${lead.id}/edit`)
+                setOpen(false)
+            }
         },
         {
             label: 'Add Note',
@@ -118,6 +122,7 @@ export function LeadActions({ lead, onViewDetails }: LeadActionsProps) {
                                         ? 'text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10'
                                         : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800'
                                 )}
+                                
                             >
                                 <Icon size={13} />
                                 {item.label}

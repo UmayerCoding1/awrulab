@@ -14,7 +14,6 @@ import useLeads from '@/hooks/useLeads'
 export default function LeadsPage() {
     const {leads, isLoading, error, refetch} = useLeads()
 
-    const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(15);
     const router = useRouter();
@@ -48,7 +47,7 @@ export default function LeadsPage() {
             </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
-                <LeadsTable leads={paginatedLeads} onViewDetails={setSelectedLead} />
+                <LeadsTable leads={paginatedLeads} onViewDetails={(lead) => router.push(`/dashboard/leads/${lead.id}`)} />
             </div>
 
             <div className="shrink-0">
@@ -62,7 +61,7 @@ export default function LeadsPage() {
                 />
             </div>
 
-            <LeadDetails />
+           
 
 
         </div>
