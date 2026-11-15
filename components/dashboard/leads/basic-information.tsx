@@ -68,7 +68,7 @@ export const BasicInformation = ({
     const [serviceOptions, setServiceOptions] = useState(localServiceOptions);
     const [sourceOptions, setSourceOptions] = useState(localSourceOptions);
 
-    const [selectedSource, setSelectedSource] = useState('')
+    const [selectedSource, setSelectedSource] = useState('');
 
 
     useEffect(() => {
@@ -111,8 +111,6 @@ export const BasicInformation = ({
             }
         }
     }, []);
-
-    console.log('errors', errors)
     return (
         <div className="w-fll bg-white shadow rounded-lg border border-neutral-200  px-6 py-4 space-y-4">
             <div className='flex items-start gap-2 sm:gap-3  px-2 py-1'>
@@ -216,7 +214,7 @@ export const BasicInformation = ({
                                 size={14}
                                 className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 z-10 pointer-events-none"
                             />
-                            <Select items={serviceOptions}>
+                            <Select items={serviceOptions} value={formData.service} onValueChange={(value) => handleChange('service', value)}>
                                 <SelectTrigger className={'border-none shadow-none w-full pl-9'}>
                                     <SelectValue placeholder={'Select a service'} />
                                 </SelectTrigger>
@@ -247,8 +245,9 @@ export const BasicInformation = ({
                                 items={sourceOptions}
                                 value={selectedSource}
                                 onValueChange={(value) => {
-                                    // console.log(value)
-                                    setSelectedSource(value ?? '')
+                                    console.log('value')
+                                    setSelectedSource(value ?? selectedSource);
+                                    handleChange('source', value ?? selectedSource);
                                 }}
                             >
                                 <SelectTrigger className={cn(

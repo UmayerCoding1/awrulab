@@ -1,17 +1,19 @@
 'use client'
 
 import React, { useState, useMemo, Activity } from 'react'
-import { leadMockData, Lead } from '@/lib/lead-mock-data'
+import { Lead } from '@/lib/lead-mock-data'
 import { LeadsHeader } from '@/components/dashboard/leads/leads-header'
 import { LeadsTable } from '@/components/dashboard/leads/leads-table'
 import { LeadDetails } from '@/components/dashboard/leads/lead-details'
 import { LeadsFiltersAndActions } from '@/components/dashboard/leads/lead-filters-and-action'
 import { LeadsPagination } from '@/components/dashboard/leads/leads-pagination'
 import { useRouter } from 'next/navigation'
+import useLeads from '@/hooks/useLeads'
 
 
 export default function LeadsPage() {
-    const [leads, setLeads] = useState<Lead[]>(leadMockData)
+    const {leads, isLoading, error, refetch} = useLeads()
+
     const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(15);
@@ -26,16 +28,17 @@ export default function LeadsPage() {
     }, [leads, currentPage, pageSize]);
 
     const favoriteLeads = useMemo(() => {
-        return leads.filter((lead) => lead.isFavorite);
+        return leads.filter((lead:Lead) => lead.isFavorite);
     }, [leads]);
 
     const toggleShowAddLeadsModal = () => {
         router.push('/dashboard/leads/add')
     }
 
-    const handleAddLead = (newLead: Lead) => {
-        setLeads((prev) => [newLead, ...prev])
-    }
+ if(isLoading){
+    return <div>Loading...</div>
+ }
+
 
     return (
         <div className="h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden">

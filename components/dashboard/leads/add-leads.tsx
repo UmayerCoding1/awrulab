@@ -219,6 +219,7 @@ export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
             if (response.success) {
                 showToast({ title: 'Lead created successfully', subTitle: 'The lead has been added to your list.', duration: 1500, variant: 'success' });
                 resetForm();
+                router.push('/dashboard/leads');
             }
             console.log(response);
         } catch (error) {

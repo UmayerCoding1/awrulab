@@ -1,4 +1,4 @@
-import leadsData from "./lead.data.json";
+
 
 export type LeadStatus =
   | "NEW"
@@ -51,7 +51,7 @@ export interface Lead {
   updatedAt?: string;
 }
 
-export const leadMockData: Lead[] = leadsData as Lead[];
+
 
 
 export const CurrencyOptions: CurrencyOption[] = [

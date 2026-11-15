@@ -51,8 +51,9 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
 
 
     return (
-        <div className="rounded- mt-2 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
+        <div className="rounded- mt-2  border border-neutral-200 dark:border-neutral-800 bg-white h-full max-h-[calc(100vh-200px)] overflow-scroll dark:bg-neutral-900 shadow-xs  scrollbar-hide">
+         
+            <div className="">
                 <table className="w-full text-sm border-collapse">
                     <thead className='border-collapse bg-neutral-100'>
                         <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-800/30">
