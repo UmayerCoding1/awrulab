@@ -137,7 +137,7 @@ const initialFormData: LeadFormInput = {
     twitter: '',
     linkden: '',
     metaDescription: '',
-    lastContactedAt: null,
+    lastContactedAt: new Date().toISOString(),
     nextFollowUpAt: null,
 }
 

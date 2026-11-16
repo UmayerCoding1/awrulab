@@ -151,7 +151,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                     {lead.service}
                                 </td>
                                 <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap">
-                                    <LeadActions lead={lead} onViewDetails={onViewDetails} />
+                                    <LeadActions lead={lead} />
                                 </td>
                             </tr>
                         ))}
