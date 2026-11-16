@@ -52,23 +52,7 @@ export default async function LeadDetailsPage({
 
     return (
         <div className="h-full max-h-[calc(100vh-4rem)] overflow-scroll scrollbar-hide">
-            <div className="flex items-center justify-between border-b pb-2 px-4 py-2">
-                <div>
-                    <h2 className="text-xl font-semibold">Lead Details</h2>
-                    <p className="text-sm text-gray-500">Complete lead information and activity</p>
-                </div>
-
-                <p className={cn(
-                    'border px-4 py-2 text-sm rounded-full font-medium flex items-center gap-2',
-                    getStatusColor(leadData.status)
-                )}>
-                    <span className={cn(
-                        'block w-2 h-2 rounded-full',
-                        getStatusBoxColor(leadData.status)
-                    )}/>
-                    {leadData.status}
-                </p>
-            </div>
+            
             <LeadDetails lead={leadData}/>
         </div>
     );
