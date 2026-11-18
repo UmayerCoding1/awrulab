@@ -68,7 +68,7 @@ export const BasicInformation = ({
     const [serviceOptions, setServiceOptions] = useState(localServiceOptions);
     const [sourceOptions, setSourceOptions] = useState(localSourceOptions);
 
-    const [selectedSource, setSelectedSource] = useState('');
+const [selectedSource, setSelectedSource] = useState<string | undefined>(formData.source?.toLowerCase());
 
 
     useEffect(() => {
@@ -111,6 +111,7 @@ export const BasicInformation = ({
             }
         }
     }, []);
+
     return (
         <div className="w-fll bg-white shadow rounded-lg border border-neutral-200  px-6 py-4 space-y-4">
             <div className='flex items-start gap-2 sm:gap-3  px-2 py-1'>

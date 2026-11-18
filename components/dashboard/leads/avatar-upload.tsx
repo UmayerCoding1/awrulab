@@ -15,14 +15,15 @@ interface ImageKitAuth {
 }
 
 interface AvatarUploadProps {
-  handleChange: (field: keyof LeadFormInput, value: any) => void
+    handleChange: (field: keyof LeadFormInput, value: any) => void;
+    avatarUrl?: string;
 }
 
-export const AvatarUpload = ({ handleChange }: AvatarUploadProps) => {
+export const AvatarUpload = ({ handleChange, avatarUrl }: AvatarUploadProps) => {
     const [isLinkAvatar, setisLinkAvatar] = useState(false);
-    const [linkAvatarLink, setLinkAvatarLink] = useState<string>('')
+    const [linkAvatarLink, setLinkAvatarLink] = useState<string | undefined>(avatarUrl);
     const [file, setFile] = useState<File>();
-    const [preview, setPreview] = useState<string>("");
+    const [preview, setPreview] = useState<string | undefined>(avatarUrl);
     const [loading, setLoading] = useState(false);
 
 
@@ -37,29 +38,29 @@ export const AvatarUpload = ({ handleChange }: AvatarUploadProps) => {
 
         const imagekitAuthResponse: ApiResponse = await axiosInstance.get('/imagekit/auth');
 
-            if (!imagekitAuthResponse.success) {
-                throw new Error("ImageKit authentication failed");
-            }
+        if (!imagekitAuthResponse.success) {
+            throw new Error("ImageKit authentication failed");
+        }
 
 
-            const auth: ImageKitAuth = imagekitAuthResponse.data;
+        const auth: ImageKitAuth = imagekitAuthResponse.data;
 
-            const result = await upload({
-                file : selectedFile,
-                fileName: selectedFile.name,
-                token: auth.token,
-                expire: auth.expire,
-                signature: auth.signature,
-                publicKey: auth.publicKey,
-                folder: "/uploads",
-            });
+        const result = await upload({
+            file: selectedFile,
+            fileName: selectedFile.name,
+            token: auth.token,
+            expire: auth.expire,
+            signature: auth.signature,
+            publicKey: auth.publicKey,
+            folder: "/uploads",
+        });
 
-            if (!result) {
-                return;
-            }
+        if (!result) {
+            return;
+        }
 
-            
-handleChange('avatar', result && result?.url || "");
+
+        handleChange('avatar', result && result?.url || "");
         setFile(selectedFile);
         setPreview(result && result?.url || "");
     };
@@ -72,7 +73,7 @@ handleChange('avatar', result && result?.url || "");
     const handleUpload = async () => {
         if (isLinkAvatar) {
             console.log(linkAvatarLink);
-            if (linkAvatarLink.trim() === '') return;
+            if (!linkAvatarLink || linkAvatarLink.trim() === '') return;
             setPreview(linkAvatarLink);
         }
 
@@ -80,8 +81,8 @@ handleChange('avatar', result && result?.url || "");
 
         try {
             setLoading(true);
-            
-            
+
+
             const formData = new FormData();
             formData.append("avatar", file);
 
@@ -111,13 +112,13 @@ handleChange('avatar', result && result?.url || "");
                 <Input type='url' className='w-full' value={linkAvatarLink} onChange={(e) => setLinkAvatarLink(e.target.value)} />
                 <div className='flex justify-end'>
                     <PrimaryButton
-                    type='button'
+                        type='button'
                         className='h-10 min-h-10 rounded-md'
                         childBtnStyleClass='rounded-md'
-                        onClick={(e) =>{
+                        onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                             handleUpload()
+                            handleUpload()
                         }}
                     >
                         Upload

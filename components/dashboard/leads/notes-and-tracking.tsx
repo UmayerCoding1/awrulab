@@ -56,7 +56,7 @@ export const NotesAndTracking = ({
                             <input
                                 type="date"
                                 required
-                                value={formData.nextFollowUpAt || ''}
+                                value={new Date(formData.nextFollowUpAt || '').toISOString().split('T')[0] || new Date().toISOString().split('T')[0]}
                                 onChange={(e) => handleChange('nextFollowUpAt', e.target.value)}
                                 placeholder="e.g. Sarah Jenkins"
                                 className={cn(

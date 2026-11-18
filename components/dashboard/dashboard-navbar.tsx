@@ -24,11 +24,20 @@ export const DashboardNavbar = () => {
 
     const getPageTitle = () => {
         if (!pathname || pathname === '/dashboard') return 'Overview'
+
         const parts = pathname.split('/').filter(Boolean)
-        const last = parts[parts.length - 1]
-        return last.charAt(0).toUpperCase() + last.slice(1)
+
+        const dashboardIndex = parts.indexOf('dashboard')
+
+        if (dashboardIndex !== -1 && parts[dashboardIndex + 1]) {
+            const title = parts[dashboardIndex + 1]
+
+            return title.charAt(0).toUpperCase() + title.slice(1)
+        }
+
+        return 'Overview'
     }
-    console.log('fstore: ', user)
+
     return (
         <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md px-4 md:px-6">
             <div className="flex items-center gap-3">
@@ -53,7 +62,9 @@ export const DashboardNavbar = () => {
                     </Link>
                     <ChevronRight size={14} />
                     <span className="font-medium text-neutral-900 dark:text-white">
-                        {getPageTitle()}
+                        <Link href={`/dashboard/${getPageTitle().toLowerCase()}`}>
+                            {getPageTitle()}
+                        </Link>
                     </span>
                 </div>
             </div>

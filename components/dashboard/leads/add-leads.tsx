@@ -138,7 +138,7 @@ const initialFormData: LeadFormInput = {
     linkden: '',
     metaDescription: '',
     lastContactedAt: new Date().toISOString(),
-    nextFollowUpAt: null,
+    nextFollowUpAt: new Date().toISOString(),
 }
 
 export const AddLeads = ({ showModalFn, onAddLead }: AddLeadsProps) => {
