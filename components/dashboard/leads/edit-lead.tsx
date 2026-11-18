@@ -33,7 +33,10 @@ export const LeadEdit = ({ lead }: { lead: Lead }) => {
     const handleSubmit = async (e: React.FormEvent) => {
         try {
             e.preventDefault()
-            const newErrors: { name?: string; email?: string } = {}
+            if(!lead.id) {
+                showToast({ title: 'Lead ID is required', subTitle: 'Please provide a lead ID.', duration: 1500, variant: 'error' })
+                return;
+            }
 
             if (formData.name.trim() === '') {
                 showToast({ title: 'Name is required', subTitle: 'Please provide your name.', duration: 1500, variant: 'error' })
@@ -47,24 +50,24 @@ export const LeadEdit = ({ lead }: { lead: Lead }) => {
                 return
             }
 
-            const newLead: Lead = {
-                id: `lead-${Date.now().toString().slice(-4)}`,
+            const updatedLead: Lead = {
+                id: lead.id,
                 name: formData.name.trim(),
                 email: formData.email.trim(),
-                phone: formData.phone?.trim() || '+1 555 000 0000',
+                phone: formData.phone?.trim() || '0000000',
                 avatar: formData.avatar,
-                country: formData.country?.trim() || 'United States',
+                country: formData.country?.trim() || 'N/A',
                 address: formData.address?.trim() || '',
                 city: formData.city?.trim() || '',
                 zipcode: Number(formData.zipcode) || 0,
-                timezone: formData.timezone || 'UTC',
+                timezone: formData.timezone || 'Asia/Dhaka',
                 company: formData.company?.trim() || 'Independent',
                 source: formData.source || 'Website',
                 service: formData.service || 'Web Application',
                 status: formData.status || 'NEW',
                 priority: formData.priority || 'MEDIUM',
                 budget: Number(formData.budget) || 0,
-                currency: formData.currency || 'USD',
+                currency: formData.currency || 'BDT',
                 message: formData.message?.trim() || '',
                 notes: formData.notes?.trim() || '',
                 assignedTo: formData.assignedTo?.trim() || 'Awru',
@@ -78,11 +81,10 @@ export const LeadEdit = ({ lead }: { lead: Lead }) => {
                 nextFollowUpAt: formData.nextFollowUpAt || null,
             }
 
-            const response: ApiResponse = await axiosInstance.post('/leads/create', newLead);
+            const response: ApiResponse = await axiosInstance.patch(`/leads/${lead.id}`, updatedLead);
             if (response.success) {
-                showToast({ title: 'Lead created successfully', subTitle: 'The lead has been added to your list.', duration: 1500, variant: 'success' });
-                resetForm();
-                router.push('/dashboard/leads');
+                showToast({ title: 'Lead updated successfully', subTitle: 'The lead has been updated.', duration: 1500, variant: 'success' });
+                router.push(`/dashboard/leads/${lead.id}`);
             }
             console.log(response);
         } catch (error) {
@@ -116,23 +118,14 @@ export const LeadEdit = ({ lead }: { lead: Lead }) => {
                         <SocialLinks errors={errors} formData={formData} handleChange={handleChange} />
                     </div>
 
-                    <div className='px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3 shrink-0 w-full h-16'>
-                        <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={resetForm}
-                            className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-                        >
-                            <RefreshCcw />
-                            Reset Form
-                        </Button>
+                    <div className='px-5 md:px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 flex items-center justify-end gap-3 shrink-0 w-full h-16'>
+                        
 
                         <PrimaryButton
                             type="submit"
                             className="text-xs"
                         >
-                            Add Lead
+                            Update Lead
                         </PrimaryButton>
                     </div>
                 </div>
