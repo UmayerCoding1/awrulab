@@ -12,7 +12,7 @@ import useLeads from '@/hooks/useLeads'
 
 
 export default function LeadsPage() {
-    const {leads, isLoading, error, refetch} = useLeads()
+    const {leads, isLoading,isFetching, error, refetch,onSearch} = useLeads()
 
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(15);
@@ -38,11 +38,16 @@ export default function LeadsPage() {
     return <div>Loading...</div>
  }
 
+ {isFetching && !isLoading && (
+    <span className="text-xs text-neutral-400">
+        Searching...
+    </span>
+)}
 
     return (
         <div className="h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
             <div className="sticky top-0 z-20 shrink-0 bg-white dark:bg-neutral-900">
-                <LeadsHeader onAddLead={() => { }} favoriteLeads={favoriteLeads} showModalFn={toggleShowAddLeadsModal} />
+                <LeadsHeader favoriteLeads={favoriteLeads} showModalFn={toggleShowAddLeadsModal} onSearch={onSearch} />
                 <LeadsFiltersAndActions showAddLeadsForm={toggleShowAddLeadsModal} />
             </div>
 

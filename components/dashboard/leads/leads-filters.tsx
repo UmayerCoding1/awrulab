@@ -184,7 +184,7 @@ export function LeadsFilters() {
         <div>
             <div
                 onClick={() => setShowFilterModal(!showFilterModal)}
-                className='shrink-0 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300 whitespace-nowrap text-xs font-medium'
+                className='shrink-0 x-99 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-neutral-700 dark:text-neutral-300 whitespace-nowrap text-xs font-medium'
             >
                 <ListFilter size={13} strokeWidth={2.5} />
                 <p>Filter</p>
@@ -197,7 +197,7 @@ export function LeadsFilters() {
             </div>
 
             {showFilterModal && (
-                <div className="fixed top-0 left-0 w-full h-screen z-99 flex items-center justify-center bg-white/20 dark:bg-black/50 backdrop-blur-[3px] p-2 sm:p-4">
+                <div className="fixed top-0 left-0 w-full h-screen z-[999] flex items-center justify-center bg-white/20 dark:bg-black/50 backdrop-blur-[3px] p-2 sm:p-4">
                     <div className="w-full max-w-6xl max-h-[92vh] flex flex-col">
                         <div ref={modalRef} className="h-[88vh] max-h-[700px] w-full rounded-xl bg-white dark:bg-neutral-900 shadow-xl border border-neutral-300 dark:border-neutral-700 flex flex-col overflow-hidden">
 
