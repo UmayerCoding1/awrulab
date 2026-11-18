@@ -111,9 +111,14 @@ handleChange('avatar', result && result?.url || "");
                 <Input type='url' className='w-full' value={linkAvatarLink} onChange={(e) => setLinkAvatarLink(e.target.value)} />
                 <div className='flex justify-end'>
                     <PrimaryButton
+                    type='button'
                         className='h-10 min-h-10 rounded-md'
                         childBtnStyleClass='rounded-md'
-                        onClick={() => handleUpload()}
+                        onClick={(e) =>{
+                            e.preventDefault();
+                            e.stopPropagation();
+                             handleUpload()
+                        }}
                     >
                         Upload
                     </PrimaryButton>

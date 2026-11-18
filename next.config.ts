@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "ik.imagekit.io",
       },
+      {
+        protocol: "https",
+        hostname: "i.pravatar.cc",
+      }
     ],
   },
   allowedDevOrigins: ["192.168.10.129"],

@@ -48,6 +48,7 @@ export const SocialLinks = ({ formData, errors, handleChange }: SocialLinksProps
     const socialLinks = formData.get("socialLinks") as string;
 
     try {
+      e.stopPropagation();
       const parsedData: { title: string; link: string }[] = JSON.parse(socialLinks);
 
       const updatedLinks = { ...socialLinksData };
