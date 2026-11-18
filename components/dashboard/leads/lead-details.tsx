@@ -1,10 +1,11 @@
 'use client';
-import { Lead } from '@/lib/lead-mock-data';
-import { Link as LinkIcon, Heart, Mail, MoreHorizontal, Phone, Code, Wallet, CalendarClock, StickyNote, Activity, User, Building2, MapPin, Clock, Globe } from 'lucide-react';
+import { Lead, getStatusBoxColor, getStatusColor } from '@/lib/lead-mock-data';
+import { Link as LinkIcon, Heart, Mail, MoreHorizontal, Phone, Code, Wallet, CalendarClock, StickyNote, Activity, User, Building2, MapPin, Clock, Globe, Pencil, UserPlus } from 'lucide-react';
 import Image from 'next/image';
 import React, { useState } from 'react';
 import { formatBudget, getSourceBadge } from './lead-badge';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const TABS = [
     { id: 'overview', label: 'Overview', icon: User },
@@ -157,44 +158,56 @@ export const LeadDetails = ({ lead }: { lead: Lead }) => {
 
             {/* Main panel */}
             <main className="flex-1 min-w-0 flex flex-col">
-                {/* Tabs */}
-                {/* <div className="flex gap-1 border-b border-neutral-200 px-4">
-                    {TABS.map(({ id, label, icon: Icon }) => {
-                        const active = tab === id;
-                        return (
-                            <button
-                                key={id}
-                                type="button"
-                                onClick={() => setTab(id)}
-                                className={`flex items-center gap-2 px-3 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
-                                    active
-                                        ? 'border-blue-600 text-blue-600'
-                                        : 'border-transparent text-neutral-500 hover:text-neutral-800'
-                                }`}
-                            >
-                                <Icon className="w-4 h-4" />
-                                {label}
-                            </button>
-                        );
-                    })}
+                {/* top bar */}
+                <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-3.5 bg-white">
+                     <div>
+                        <span
+                            className={cn(
+                                'border px-3.5 py-1.5 text-xs rounded-full font-medium flex items-center gap-2',
+                                getStatusColor(lead.status)
+                            )}
+                        >
+                            <span
+                                className={cn(
+                                    'block w-2 h-2 rounded-full',
+                                    getStatusBoxColor(lead.status)
+                                )}
+                            />
+                            {lead.status}
+                        </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            title="Connect lead"
+                            aria-label="Connect lead"
+                            className=" h-9 px-2 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 flex items-center justify-center gap-2  transition-colors cursor-pointer"
+                        >
+                            <Mail className="w-4 h-4" />
+                            <span className="font-medium text-sm">Connect lead</span>
+                        </button>
+                        <Link
+                            href={lead.id ? `/dashboard/leads/${lead.id}/edit` : '#'}
+                            title="Edit lead"
+                            aria-label="Edit lead"
+                            className="h-9 px-2 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                        >
+                            <Pencil className="w-4 h-4" />
+                            <span className="font-medium text-sm">Edit Lead</span>
+                        </Link>
+                        <button
+                            type="button"
+                            title="More options"
+                            aria-label="More options"
+                            className="w-9 h-9 rounded-lg border border-neutral-200 hover:bg-neutral-100 flex items-center justify-center text-neutral-600 transition-colors cursor-pointer"
+                        >
+                            <MoreHorizontal className="w-4 h-4" />
+                        </button>
+                    </div>
+
+                   
                 </div>
-
-                <div className="flex-1 overflow-y-auto p-6">
-                    {tab === 'overview' && (
-                        <section className="max-w-2xl">
-                            <h3 className="text-sm font-semibold text-neutral-900 mb-3">Contact information</h3>
-                            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden">
-                                <Field label="Full name" value={lead.name} />
-                                <Field label="Email" value={lead.email} />
-                                <Field label="Phone" value={lead.phone} />
-                                <Field label="Last contacted" value={lastActivity} />
-                            </dl>
-                        </section>
-                    )}
-
-                    {tab === 'activity' && <EmptyState title="No activity yet" text="Calls, emails and status changes will show up here." />}
-                    {tab === 'notes' && <EmptyState title="No notes yet" text="Add a note to keep track of this lead." />}
-                </div> */}
             </main>
         </div>
     );
@@ -211,17 +224,7 @@ const StatRow = ({ icon, label, children }: { icon: React.ReactNode; label: stri
     </div>
 );
 
-const ContactRow = ({
-    icon,
-    label,
-    value,
-    href,
-}: {
-    icon: React.ReactNode;
-    label: string;
-    value?: React.ReactNode;
-    href?: string;
-}) => {
+const ContactRow = ({icon,label,value,href}: { icon: React.ReactNode; label: string; value?: React.ReactNode; href?: string;}) => {
     if (!value) return null;
     return (
         <div className="flex items-start gap-2.5">
