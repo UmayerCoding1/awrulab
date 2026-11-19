@@ -30,6 +30,8 @@ import React, { useState } from 'react';
 import { formatBudget, formatDate, getSourceBadge } from './lead-badge';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import axiosInstance, { ApiResponse } from '@/lib/axios';
+import { useToast } from '@/provider/toster-provider';
 
 const TABS = [
     { id: 'overview', label: 'Overview' },
@@ -92,12 +94,38 @@ const getPriorityCardConfig = (priority?: string) => {
 export const LeadDetails = ({ lead }: { lead: Lead }) => {
     const [favorite, setFavorite] = useState(lead.isFavorite ?? false);
     const [activeTab, setActiveTab] = useState<TabId>('overview');
+    const [loading, setLoading] = useState(false);
+    const {showToast} = useToast();
     const lastActivity = lead.lastContactedAt
         ? new Date(lead.lastContactedAt).toLocaleDateString()
         : 'N/A';
 
-    const handleFavorite = () => {
-        setFavorite((prev) => !prev);
+
+    const handleFavorite = async() => {
+        try {
+            setLoading(true);
+            const res:ApiResponse = await axiosInstance.patch(`/leads/${lead.id}`, {
+                isFavorite: !favorite,
+            });
+           if(res.success) {
+            showToast({
+                title: 'Success',
+                subTitle: 'Lead favorite status updated successfully',
+                variant: 'success',
+                duration: 2000,
+            });
+            setFavorite((prev) => !prev);
+           }
+        } catch (error) {
+            showToast({
+                title: 'Error',
+                subTitle: 'Failed to update lead favorite status',
+                variant: 'error',
+                duration: 3000,
+            });
+        } finally {
+            setLoading(false);
+        }
     };
 
     const priorityConfig = getPriorityCardConfig(lead.priority);
@@ -116,12 +144,16 @@ export const LeadDetails = ({ lead }: { lead: Lead }) => {
                             aria-label="Toggle favorite"
                             className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors border border-neutral-200"
                         >
-                            <Heart
-                                className={`w-5 h-5 cursor-pointer transition-colors ${favorite
-                                    ? "fill-red-500 text-red-500"
-                                    : "text-muted-foreground"
-                                    }`}
-                            />
+                            {loading ? (
+                                <div className="w-5 h-5 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
+                            ) : (
+                                <Heart
+                                    className={`w-5 h-5 cursor-pointer transition-colors ${favorite
+                                        ? "fill-red-500 text-red-500"
+                                        : "text-muted-foreground"
+                                        }`}
+                                />
+                            )}
                         </button>
 
                         <Image

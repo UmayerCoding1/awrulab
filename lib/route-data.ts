@@ -22,7 +22,6 @@ export const awruLabRoutes: AwruLabRoute[] = [
             { title: "Bookings", href: "/dashboard/bookings", icon: CalendarCheck },
             { title: "Availability", href: "/dashboard/availability", icon: Clock },
             { title: "Leads", href: "/dashboard/leads", icon: Users },
-            { title: "Proposals", href: "/dashboard/proposals", icon: FileText },
             { title: "Clients", href: "/dashboard/clients", icon: UserRound },
             { title: "Services", href: "/dashboard/services", icon: BriefcaseBusiness },
             {

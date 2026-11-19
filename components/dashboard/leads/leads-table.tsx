@@ -80,7 +80,7 @@ export function LeadsTable({ leads, onViewDetails }: LeadsTableProps) {
                                 key={lead.id}
                                 className="group transition-colors "
                             >
-                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap flex items-center gap-2">
+                                <td className="px-2 border border-neutral-200 dark:border-neutral-800 py-2 whitespace-nowrap flex items-center gap-2 bg-red-500">
                                     <input type="checkbox" name="" id="" />
                                     <Star size={13} className={cn(
                                         'cursor-pointer     ',

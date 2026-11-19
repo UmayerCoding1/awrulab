@@ -132,9 +132,9 @@ return (
                         <DropdownMenuCheckboxItem
                             key={option.value}
                             checked={searchBy.includes(option.value)}
-                            onCheckedChange={() =>
+                            onCheckedChange={() => {
                                 handleToggle(option.value)
-                            }
+                            }}
                         >
                             {option.label}
                         </DropdownMenuCheckboxItem>

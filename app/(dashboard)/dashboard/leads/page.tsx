@@ -48,7 +48,7 @@ export default function LeadsPage() {
         <div className="h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
             <div className="sticky top-0 z-20 shrink-0 bg-white dark:bg-neutral-900">
                 <LeadsHeader favoriteLeads={favoriteLeads} showModalFn={toggleShowAddLeadsModal} onSearch={onSearch} />
-                <LeadsFiltersAndActions showAddLeadsForm={toggleShowAddLeadsModal} />
+                <LeadsFiltersAndActions showAddLeadsForm={toggleShowAddLeadsModal} onFiltersSearch={onSearch} />
             </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">

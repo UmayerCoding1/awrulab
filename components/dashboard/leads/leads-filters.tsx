@@ -110,7 +110,24 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
     )
 }
 
-export function LeadsFilters() {
+interface LeadsFiltersProps {
+    onFiltersSearch: (data: {
+            statuses: string[];
+            priorities: string[];
+            sources: string[];
+            owners: string[];
+            countries: string[];
+            industries: string[];
+            tags: string[];
+            dateAdded: string;
+            lastContacted: string;
+            followUp: string;
+            dateFrom: string;
+            dateTo: string;
+        }) => void;
+}
+
+export function LeadsFilters({onFiltersSearch} : LeadsFiltersProps) {
     const [showFilterModal, setShowFilterModal] = useState<boolean>(false)
     const [activeNav, setActiveNav] = useState<string>('all')
     const modalRef = useRef<HTMLDivElement>(null)
@@ -175,10 +192,31 @@ export function LeadsFilters() {
         setDateTo('')
     }
 
-    const filteredOwners = ownerItems.filter((o) => o.label.toLowerCase().includes(ownerSearch.toLowerCase()))
-    const filteredCountries = countryItems.filter((c) => c.toLowerCase().includes(countrySearch.toLowerCase()))
-    const filteredIndustries = industryItems.filter((i) => i.toLowerCase().includes(industrySearch.toLowerCase()))
-    const filteredTags = tagItems.filter((t) => t.label.toLowerCase().includes(tagSearch.toLowerCase()))
+    const filteredCountries = countryItems.filter((c) => c.toLowerCase().includes(countrySearch.toLowerCase()));
+    const filteredOwners = ownerItems.filter((o) => o.label.toLowerCase().includes(ownerSearch.toLowerCase()));
+    const filteredIndustries = industryItems.filter((i) => i.toLowerCase().includes(industrySearch.toLowerCase()));
+    const filteredTags = tagItems.filter((t) => t.label.toLowerCase().includes(tagSearch.toLowerCase()));
+
+
+    const handleSubmitFilters = () => {
+        // TODO: Apply filters
+       const filters = {
+        statuses: selectedStatuses,
+        priorities: selectedPriorities,
+        sources: selectedSources,
+        owners: selectedOwners,
+        countries: selectedCountries,
+        industries: selectedIndustries,
+        tags: selectedTags,
+        dateAdded: dateAdded,
+        lastContacted: lastContacted,
+        followUp: followUp,
+        dateFrom: dateFrom,
+        dateTo: dateTo,
+       }
+       console.log('filter data : ', filters)
+       onFiltersSearch(filters);
+    }
 
     return (
         <div>
@@ -313,24 +351,7 @@ export function LeadsFilters() {
                                     </div>
 
                                     <div className='flex divide-x divide-neutral-100 dark:divide-neutral-800 border-b border-neutral-100 dark:border-neutral-800'>
-                                        {/* <div className='flex-1 p-4'>
-                                            <SectionHeader label='Owner' count={selectedOwners.length} />
-                                            <SearchBox value={ownerSearch} onChange={setOwnerSearch} placeholder='Search owner...' />
-                                            <div className='flex flex-col gap-0.5'>
-                                                {filteredOwners.map((owner) => (
-                                                    <CheckboxRow
-                                                        key={owner.value}
-                                                        checked={selectedOwners.includes(owner.value)}
-                                                        onChange={() => setSelectedOwners((p) => toggleItem(p, owner.value))}
-                                                    >
-                                                        <span className={cn('w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0', owner.color)}>
-                                                            {owner.initials}
-                                                        </span>
-                                                        <span className='text-xs font-medium text-neutral-700 dark:text-neutral-300'>{owner.label}</span>
-                                                    </CheckboxRow>
-                                                ))}
-                                            </div>
-                                        </div> */}
+                                       
 
                                         <div className='flex-1 p-4'>
                                             <SectionHeader label='Country' count={selectedCountries.length} />
@@ -348,39 +369,6 @@ export function LeadsFilters() {
                                             </div>
                                         </div>
 
-                                        {/* <div className='flex-1 p-4'>
-                                            <SectionHeader label='Industry' count={selectedIndustries.length} />
-                                            <SearchBox value={industrySearch} onChange={setIndustrySearch} placeholder='Search industry...' />
-                                            <div className='flex flex-col gap-0.5'>
-                                                {filteredIndustries.map((industry) => (
-                                                    <CheckboxRow
-                                                        key={industry}
-                                                        checked={selectedIndustries.includes(industry)}
-                                                        onChange={() => setSelectedIndustries((p) => toggleItem(p, industry))}
-                                                    >
-                                                        <span className='text-xs font-medium text-neutral-700 dark:text-neutral-300'>{industry}</span>
-                                                    </CheckboxRow>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        <div className='flex-1 p-4'>
-                                            <SectionHeader label='Tags' count={selectedTags.length} />
-                                            <SearchBox value={tagSearch} onChange={setTagSearch} placeholder='Search tags...' />
-                                            <div className='flex flex-col gap-0.5'>
-                                                {filteredTags.map((tag) => (
-                                                    <CheckboxRow
-                                                        key={tag.value}
-                                                        checked={selectedTags.includes(tag.value)}
-                                                        onChange={() => setSelectedTags((p) => toggleItem(p, tag.value))}
-                                                    >
-                                                        <span className={cn('inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border', tag.className)}>
-                                                            {tag.label}
-                                                        </span>
-                                                    </CheckboxRow>
-                                                ))}
-                                            </div>
-                                        </div> */}
 
                                         <div className='flex-1 p-4'>
                                             <SectionHeader label='Date Added' count={dateAdded ? 1 : 0} />
@@ -418,42 +406,7 @@ export function LeadsFilters() {
                                         <div className='flex-1'></div>
                                     </div>
 
-                                    {/* <div className='flex divide-x divide-neutral-100 dark:divide-neutral-800'>
-
-
-                                        <div className='flex-1 p-4'>
-                                            <SectionHeader label='Last Contacted' count={lastContacted ? 1 : 0} />
-                                            <div className='flex flex-col gap-0.5'>
-                                                {lastContactedOptions.map((option) => (
-                                                    <RadioRow
-                                                        key={option}
-                                                        name='lastContacted'
-                                                        checked={lastContacted === option}
-                                                        onChange={() => setLastContacted(option)}
-                                                    >
-                                                        <span className='text-xs font-medium text-neutral-700 dark:text-neutral-300'>{option}</span>
-                                                    </RadioRow>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        <div className='flex-1 p-4'>
-                                            <SectionHeader label='Follow-up' count={followUp ? 1 : 0} />
-                                            <div className='flex flex-col gap-0.5'>
-                                                {followUpItems.map((item) => (
-                                                    <RadioRow
-                                                        key={item.value}
-                                                        name='followUp'
-                                                        checked={followUp === item.value}
-                                                        onChange={() => setFollowUp(item.value)}
-                                                    >
-                                                        <span className={cn('w-2 h-2 rounded-full shrink-0', item.dotClass)} />
-                                                        <span className='text-xs font-medium text-neutral-700 dark:text-neutral-300'>{item.label}</span>
-                                                    </RadioRow>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div> */}
+                                  
 
                                 </div>
                             </div>
@@ -477,7 +430,10 @@ export function LeadsFilters() {
                                     </button>
                                     <button
                                         type='button'
-                                        onClick={() => setShowFilterModal(false)}
+                                        onClick={() => {
+                                            setShowFilterModal(false)
+                                            handleSubmitFilters()
+                                        }}
                                         className='inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors'
                                     >
                                         Apply Filters

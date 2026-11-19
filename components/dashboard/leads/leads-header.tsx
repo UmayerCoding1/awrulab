@@ -46,7 +46,7 @@ export function LeadsHeader({  favoriteLeads, showModalFn,onSearch }: LeadsHeade
                 <LeadSearch onSearch={onSearch} />
 
                 <div className='hidden md:flex items-center cursor-pointer shrink-0'>
-                    {favoriteLeads.slice(0, 5).map((lead: Lead, index) => (
+                    {favoriteLeads.slice(0, 4).map((lead: Lead, index) => (
                         <div
                             key={lead.id}
                             className={index !== 0 ? '-ml-2.5' : ''}
@@ -56,14 +56,16 @@ export function LeadsHeader({  favoriteLeads, showModalFn,onSearch }: LeadsHeade
                                 alt={`Avatar ${index + 1}`}
                                 width={100}
                                 height={100}
-                                className='w-7 h-7 rounded-full object-cover border-2 border-white dark:border-neutral-900'
+                                className='w-7 h-7 rounded-full object-cover  dark:border-neutral-900 border-[1px] border-blue-300'
                             />
                         </div>
                     ))}
 
-                    <div className='w-7 h-7 border border-neutral-200 dark:border-neutral-800 rounded-full -ml-2.5 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] font-semibold text-neutral-600 dark:text-neutral-400'>
-                        +{(favoriteLeads.length - 5)}
-                    </div>
+                    {favoriteLeads.length > 4 && (
+                        <div className='w-7 h-7 border border-neutral-200 dark:border-neutral-800 rounded-full -ml-2.5 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-[10px] font-semibold text-neutral-600 dark:text-neutral-400'>
+                            +{favoriteLeads.length - 4}
+                        </div>
+                    )}
                 </div>
 
                 <PrimaryButton

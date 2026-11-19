@@ -4,16 +4,32 @@ import { ChevronDown, Grid2X2, Package, Plus, RefreshCcw, SquareCheck, Upload } 
 import React, { useState } from 'react'
 import { LeadsFilters } from './leads-filters';
 import { PrimaryButton } from '@/components/primary-button';
+import useLeads from '@/hooks/useLeads';
 
 interface LeadsFiltersAndActionsProps {
     showAddLeadsForm?: (shor: boolean) => void;
+     onFiltersSearch: (data: {
+            statuses: string[];
+            priorities: string[];
+            sources: string[];
+            owners: string[];
+            countries: string[];
+            industries: string[];
+            tags: string[];
+            dateAdded: string;
+            lastContacted: string;
+            followUp: string;
+            dateFrom: string;
+            dateTo: string;
+        }) => void;
 }
 
 const chipClass = 'shrink-0 flex items-center gap-1.5 sm:gap-2 border px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors whitespace-nowrap text-xs font-medium'
 
-export const LeadsFiltersAndActions = ({ showAddLeadsForm }: LeadsFiltersAndActionsProps) => {
+export const LeadsFiltersAndActions = ({ showAddLeadsForm, onFiltersSearch }: LeadsFiltersAndActionsProps) => {
     const [isUpdateData, setIsUpdateData] = useState<boolean>(false);
-    const [totalSelectedLeads, setTotalSelectedLeads] = useState<number | null>(0)
+    const [totalSelectedLeads, setTotalSelectedLeads] = useState<number | null>(0);
+    const {refetch} = useLeads();
     return (
         <div className='border-b px-3 sm:px-4 py-2 sm:py-2.5 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-2 overflow-x-auto scrollbar-none bg-white dark:bg-neutral-900 select-none'>
             <div className='flex items-center gap-1.5 sm:gap-2 shrink-0'>
@@ -41,13 +57,16 @@ export const LeadsFiltersAndActions = ({ showAddLeadsForm }: LeadsFiltersAndActi
                             ? 'text-neutral-900 dark:text-white'
                             : 'text-neutral-500 dark:text-neutral-400'
                     )}
-                    onClick={() => setIsUpdateData((prev) => !prev)}
+                    onClick={() => {
+                        refetch();
+                        setIsUpdateData((prev) => !prev)
+                    }}
                 >
                     <RefreshCcw size={13} strokeWidth={2.5} className={cn(isUpdateData && 'animate-spin')} />
                     <p>Update</p>
                 </div>
 
-                <LeadsFilters />
+                <LeadsFilters onFiltersSearch={onFiltersSearch} />
 
                 <div className={cn(chipClass, 'text-neutral-700 dark:text-neutral-300')}>
                     <Grid2X2 size={13} strokeWidth={2} />

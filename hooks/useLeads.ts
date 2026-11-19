@@ -4,16 +4,41 @@ import { useQuery } from '@tanstack/react-query'
 import React, { useState } from 'react'
 
 interface ILeadSearch {
-    search: string
-    searchBy: SearchBy[]
+    search?: string;
+    searchBy?: SearchBy[];
+    statuses?: string[];
+    priorities?: string[];
+    sources?: string[];
+    owners?: string[];
+    countries?: string[];
+    industries?: string[];
+    tags?: string[];
+    dateAdded?: string;
+    lastContacted?: string;
+    followUp?: string;
+    dateFrom?: string;
+    dateTo?: string;
 }
 
 export default function useLeads() {
     const [filters, setFilters] = useState<ILeadSearch>({
         search: '',
         searchBy: ['all'],
-    })
+        statuses: [],
+        priorities: [],
+        sources: [],
+        owners: [],
+        countries: [],
+        industries: [],
+        tags: [],
+        dateAdded: '',
+        lastContacted: '',
+        followUp: '',
+        dateFrom: '',
+        dateTo: '',
+    });
 
+    console.log(filters);
     const {
         data: leads = [],
         isLoading,
