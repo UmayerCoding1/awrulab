@@ -19,7 +19,7 @@ interface AnalyticsData {
     sheader: React.ReactNode;
 }
 
-const ServiceAnalytics = () => {
+export const ServiceAnalytics = () => {
     const { ServiceAnalysisData } = useServiceAnalytics();
     console.log(ServiceAnalysisData);
 
@@ -112,4 +112,3 @@ const ServiceAnalytics = () => {
     )
 }
 
-export default ServiceAnalytics

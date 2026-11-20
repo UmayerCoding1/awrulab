@@ -6,7 +6,7 @@ export default function useService() {
     const { data: ServicesData = [], isLoading, error, refetch } = useQuery({
         queryKey: ['services'],
         queryFn: async () => {
-            const res: ApiResponse = await axiosInstance.get('/services')
+            const res: ApiResponse = await axiosInstance.get('/service')
             return res.data
         }
     })
@@ -33,3 +33,8 @@ export  function useServiceAnalytics() {
         error
     }
 }
+
+
+// <td colSpan={7} className='py-4 text-center'>
+//               Loading...
+//             </td>

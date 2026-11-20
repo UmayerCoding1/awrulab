@@ -1,12 +1,13 @@
-import ServiceAnalytics from '@/components/dashboard/service/service-analytics'
-import { ServiceHeader } from '@/components/dashboard/service/service-header'
-import React from 'react'
+'use client';
+import { ServiceAnalytics, ServiceFilter, ServiceHeader,ServiceTable } from "@/components/dashboard/service";
 
 export default function page() {
   return (
-    <div className=''>
+    <div className='space-y-2'>
       <ServiceHeader/>
       <ServiceAnalytics/>
+      <ServiceFilter/>
+      <ServiceTable/>
     </div>
   )
 }
