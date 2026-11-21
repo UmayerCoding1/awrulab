@@ -2,7 +2,7 @@ import React from 'react'
 
 export const ServiceFilter = () => {
   return (
-    <div>ServiceFilter</div>
+    <div className='h-40'>ServiceFilter</div>
   )
 }
 
