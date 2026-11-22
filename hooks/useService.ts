@@ -33,6 +33,24 @@ export  function useServiceAnalytics() {
         error
     }
 }
+export  function useServiceCategory() {
+    const { data: ServiceCategoryData = [], isLoading, error, refetch } = useQuery({
+        queryKey: ['service-category'],
+        queryFn: async () => {
+            const res: ApiResponse = await axiosInstance.get('/service/category')
+            return res.data
+        }
+    })
+    return {
+        ServiceCategoryData,
+        refetch,
+        isLoading,
+        error
+    }
+}
+
+
+
 
 
 // <td colSpan={7} className='py-4 text-center'>

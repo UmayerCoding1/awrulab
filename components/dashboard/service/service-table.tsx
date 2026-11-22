@@ -139,13 +139,13 @@ export const ServiceTable = () => {
     }
 
     return (
-        <div className='h-full max-h-[calc(100vh-20rem)] overflow-scroll scrollbar-hide'>
+        <div className='h-full max-h-[calc(100vh-25rem)] overflow-scroll scrollbar-hide'>
             <Table>
-                <TableHeader>
+                <TableHeader className="bg-neutral-200/80 dark:bg-neutral-950/60 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-semibold uppercase text-[10px] tracking-wider">
                     <TableRow>
                         {TableColumns.map((column) => (
                             <TableHead key={column.label} className={column.className}>
-                                {column.label}
+                                {column.label} { column.label === 'Service' && <span className="text-xs text-neutral-400">( {ServicesData?.length})</span>}
                             </TableHead>
                         ))}
                     </TableRow>
