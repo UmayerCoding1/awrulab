@@ -12,9 +12,10 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import useService from '@/hooks/useService';
+import useService, { useServiceAnalytics } from '@/hooks/useService';
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DynamicIconProps, Service, TableColumns } from './type';
+import axiosInstance, { ApiResponse } from '@/lib/axios';
 
 interface ServiceTableProps {
    openDeleteServiceModal: (value: {service: Service, action: boolean}) => void;
@@ -93,8 +94,26 @@ const ServiceCategory = ({ category }: { category?: string }) => {
 
 
 export const ServiceTable = ({ openDeleteServiceModal }: ServiceTableProps) => {
-    const { ServicesData, isLoading } = useService();
-    const [showServiceEditDailog, setShowServiceEditDailog] = useState(false);
+    const { ServicesData, isLoading, refetch } = useService();
+    const { refetch: refetchServiceAnalytics } = useServiceAnalytics();
+    const [isServiceActivityUpdating, setIsServiceActivityUpdating] = useState(false);
+    
+
+    const handleServiceActivity = async(service: Service) => {
+        try {
+            setIsServiceActivityUpdating(true);
+            const res :ApiResponse =await axiosInstance.patch(`/service/${service.id}/active`, {id: service.id, isActive: !service.isActive});
+            if (res.success) {
+                console.log('Service activity updated successfully');
+                refetch();
+                refetchServiceAnalytics();
+                setIsServiceActivityUpdating(false);
+            }
+        } catch (error) {
+            console.error('Error updating service activity:', error);
+            setIsServiceActivityUpdating(false);
+        }
+    };
 
     if (isLoading) {
         return (
@@ -159,11 +178,15 @@ export const ServiceTable = ({ openDeleteServiceModal }: ServiceTableProps) => {
                             </TableCell>
                             <TableCell>
                                 <div className="flex items-center justify-center">
-                                            <Switch
-                                                id={`service-active-${service.id || inx}`}
-                                                checked={service.isActive}
-                                                onCheckedChange={() => {}}
-                                            />
+                                    {/* {isServiceActivityUpdating ? (
+                                        <Loader2 className="size-4 animate-spin" />
+                                    ) : ( */}
+                                        <Switch
+                                            id={`service-active-${service.id || inx}`}
+                                            checked={service.isActive}
+                                            onCheckedChange={() => handleServiceActivity(service)}
+                                        />
+                                    {/* )} */}
                                         </div>
                             </TableCell>
                             <TableCell>{service.order}</TableCell>
