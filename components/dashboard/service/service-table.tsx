@@ -14,47 +14,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import useService from '@/hooks/useService';
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DynamicIconProps, Service, TableColumns } from './type';
 
-interface DynamicIconProps {
-    name: string;
-    size?: number;
+interface ServiceTableProps {
+   openDeleteServiceModal: (value: {service: Service, action: boolean}) => void;
 }
 
-interface Service {
-    id: string;
-    name: string;
-    description: string;
-    category: {
-        id: string;
-        name: string;
-        createdAt: string;
-        updatedAt: string;
-    };
-    icon: string;
-    price: string;
-    status: string;
-    isActive: boolean;
-    order: number;
-    createdAt: string;
-    updatedAt: string;
-}
-
-interface Column {
-    label: string;
-    align?: 'left' | 'center' | 'right';
-    className?: string;
-}
-
-const TableColumns: Column[] = [
-    { label: "No", align: "center", className: "w-14" },
-    { label: "Service", align: "left" },
-    { label: "Category", align: "left" },
-    { label: "Price", align: "left" },
-    { label: "Status", align: "center" },
-    { label: "Featured", align: "center" },
-    { label: "Order", align: "center", className: "w-20" },
-    { label: "Actions", align: "right", className: "w-20" }
-];
 
 
 
@@ -125,7 +90,9 @@ const ServiceCategory = ({ category }: { category?: string }) => {
     );
 };
 
-export const ServiceTable = () => {
+
+
+export const ServiceTable = ({ openDeleteServiceModal }: ServiceTableProps) => {
     const { ServicesData, isLoading } = useService();
     const [showServiceEditDailog, setShowServiceEditDailog] = useState(false);
 
@@ -217,7 +184,7 @@ export const ServiceTable = () => {
                                                     <Pencil className="mr-2 h-4 w-4" />
                                                     Edit
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem className="text-red-600 dark:text-red-400">
+                                                <DropdownMenuItem onClick={() => openDeleteServiceModal({service: service, action: true})} className="text-red-600 dark:text-red-400">
                                                     <Trash2 className="mr-2 h-4 w-4" />
                                                     Delete
                                                 </DropdownMenuItem>

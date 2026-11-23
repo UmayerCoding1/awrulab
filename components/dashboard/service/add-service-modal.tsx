@@ -94,7 +94,6 @@ const AddServiceModal = ({ openAddServiceModal }: AddServiceModalProps) => {
     };
 
 
-    console.log("ServiceCategoryData", selectedCategory);
     return (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] bg-white rounded-xl border shadow-lg">
 
@@ -107,9 +106,9 @@ const AddServiceModal = ({ openAddServiceModal }: AddServiceModalProps) => {
 
             <form onSubmit={handleSubmit} className="p-4 space-y-5">
 
-                <div className="space-y-2">
+                <div className="space-y-2 flex items-center gap-2">
                     <label className="text-sm font-medium">
-                        Category
+                        Category : 
                     </label>
 
                     <DropdownMenu>
