@@ -288,3 +288,29 @@ export const testimonials: TestimonialType[] = [
     //     verify: false,
     // },
 ];
+
+
+export interface DemoProjectType {
+    id: number;
+    name: string;
+    thumbnail: string;
+}
+
+
+export const DemoProject: DemoProjectType[] = [
+    {
+        id: 1,
+        name: "Project 1",
+        thumbnail: "/assets/project/project-3.webp",
+    },
+    {
+        id: 2,
+        name: "Project 2",
+        thumbnail: "/assets/project/project-4.webp",
+    },
+    {
+        id: 3,
+        name: "Sample Project",
+        thumbnail: "",
+    }
+]

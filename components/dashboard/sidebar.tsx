@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -20,6 +20,9 @@ import {
     X,
     ArrowLeft,
     Folder,
+    ChevronDown,
+    ChevronUp,
+    Plus,
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import ThemeToggle from "@/components/theme-toggle"
@@ -27,6 +30,8 @@ import { cn } from "@/lib/utils"
 import { useDashboard } from "@/components/dashboard/dashboard-context"
 import { useWorkspaceStore } from '@/store/Workspace.store'
 import { awruLabRoutes } from '@/lib/route-data'
+import { DemoProject, DemoProjectType } from '@/lib/mock-data'
+import Image from 'next/image'
 
 export const Sidebar = () => {
     const pathname = usePathname()
@@ -231,21 +236,26 @@ export const Sidebar = () => {
                                 <div className="space-y-0.5">
                                     {group.items.map((route) => {
                                         const active = isRouteActive(route.href)
-                                        const Icon = route.icon
+                                        const Icon = route.icon;
+                                        const isProjectTab = route.title === 'Projects';
                                         return (
-                                            <Link
-                                                key={route.href}
-                                                href={route.href}
-                                                title={!isOpen ? route.title : undefined}
-                                                className={cn(
-                                                    "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
-                                                    isOpen ? "px-3 py-2" : "p-2.5 justify-center",
-                                                    active ? "bg-neutral-900/5 dark:bg-neutral-100/10 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800" : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800'
-                                                )}
-                                            >
-                                                <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
-                                                {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
-                                            </Link>
+                                            isProjectTab ? (
+                                                <ProjectTab key={route.href} route={route} isOpen={isOpen} active={active} />
+                                            ) : (
+                                                <Link
+                                                    key={route.href}
+                                                    href={route.href}
+                                                    title={!isOpen ? route.title : undefined}
+                                                    className={cn(
+                                                        "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
+                                                        isOpen ? "px-3 py-2" : "p-2.5 justify-center",
+                                                        active ? "bg-neutral-900/5 dark:bg-neutral-100/10 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800" : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800 '
+                                                    )}
+                                                >
+                                                    <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
+                                                    {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
+                                                </Link>
+                                            )
                                         )
                                     })}
                                 </div>
@@ -293,3 +303,61 @@ export const Sidebar = () => {
         </>
     )
 }
+
+
+
+
+const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; active: boolean }) => {
+    const [showProjectList, setShowProjectList] = useState(true);
+    const Icon = route.icon;
+    return (
+        <div>
+            <Link
+                key={route.href}
+                href={route.href}
+                title={!isOpen ? route.title : undefined}
+                onClick={() => setShowProjectList(!showProjectList)}
+                className={cn(
+                    "flex flex-col gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
+                    isOpen ? "px-3 py-2" : "p-2.5 justify-center",
+                    active ? "bg-neutral-900/5 dark:bg-neutral-100/10 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800" : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800 '
+                )}
+            >
+                <div className='flex items-center justify-between w-full'>
+                    <div className="flex items-center gap-2">
+                        <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
+                        {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
+                    </div>
+                    <Plus onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        alert('Create new project');
+                    }} size={13} className="shrink-0 text-neutral-500 dark:text-neutral-400" />
+                </div>
+
+            </Link>
+
+            {showProjectList && (
+                <div className="ml-2 mt-1 space-y-0.5 animate-in slide-in-from-top-2 fade-in duration-300">
+                    {DemoProject.map((project) => (
+                        <Link
+                            key={project.id}
+                            href={`/dashboard/projects/${project.id}`}
+                            className={cn(
+                                "flex items-center gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
+                                "px-3 py-2",
+                                "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800"
+                            )}
+                        >
+                            {project.thumbnail.trim() === '' ? <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'>{project.name.charAt(0).toUpperCase()}</div> : <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'><Image src={project.thumbnail} alt={project.name} width={100} height={100} className="shrink-0 w-full h-full object-cover rounded-full" /></div>}
+                            <span className=" text-neutral-700 dark:text-neutral-400 text-[9px] font-semibold">{project.name}</span>
+                        </Link>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
+// <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
+//             {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}
