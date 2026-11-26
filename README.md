@@ -73,3 +73,4 @@ The application is configured for deployment on modern cloud hosting providers s
 1. Push your changes to your Git repository.
 2. Link the repository to your hosting platform.
 3. Configure environment variables if necessary and trigger deployment.
+rrrr
