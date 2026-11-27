@@ -1,5 +1,6 @@
 import { SearchBy } from '@/components/dashboard/leads/lead-search'
 import axiosInstance, { ApiResponse } from '@/lib/axios'
+import { useLeadStore } from '@/store/lead.store';
 import { useQuery } from '@tanstack/react-query'
 import React, { useState } from 'react'
 
@@ -21,6 +22,7 @@ interface ILeadSearch {
 }
 
 export default function useLeads() {
+    const {setLeads } = useLeadStore();
     const [filters, setFilters] = useState<ILeadSearch>({
         search: '',
         searchBy: ['all'],
@@ -38,7 +40,7 @@ export default function useLeads() {
         dateTo: '',
     });
 
-    console.log(filters);
+
     const {
         data: leads = [],
         isLoading,
@@ -59,9 +61,10 @@ export default function useLeads() {
             if (!res.success) {
                 throw new Error(res.message)
             }
-
+            setLeads(res.data);
             return res.data
         },
+        staleTime: 5 * 60 * 1000, // 5 minutes
 
         placeholderData: (previousData) => previousData,
     })

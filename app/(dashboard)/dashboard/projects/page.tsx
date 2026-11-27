@@ -1,7 +1,7 @@
-import React from 'react'
+import ProjectClient from '@/components/dashboard/project/project-client'
 
 export default function page() {
     return (
-        <div>page</div>
+       <ProjectClient />
     )
 }

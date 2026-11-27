@@ -316,7 +316,6 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
                 key={route.href}
                 href={route.href}
                 title={!isOpen ? route.title : undefined}
-                onClick={() => setShowProjectList(!showProjectList)}
                 className={cn(
                     "flex flex-col gap-1.5 rounded-lg text-sm font-medium transition-all group relative",
                     isOpen ? "px-3 py-2" : "p-2.5 justify-center",
