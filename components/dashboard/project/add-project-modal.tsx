@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { User, ChevronDown, ImagePlus, X } from 'lucide-react'
+import { User, ChevronsDown, ImagePlus, X, Tally2, ChevronDown, ChevronUp, ChevronsUp, AlertTriangle, CalendarIcon, Plus, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -11,7 +11,13 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { projects } from '@/lib/mock-data'
+import { PrimaryButton } from '@/components/primary-button'
+import useLeads from '@/hooks/useLeads'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Calendar } from '@/components/ui/calendar'
+import { format } from "date-fns";
+import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer'
+import { Lead } from '@/lib/lead-mock-data'
 
 export enum ProjectPriority {
     lowest = 'lowest',
@@ -22,21 +28,66 @@ export enum ProjectPriority {
     urgent = 'urgent',
 }
 
+
+const getPriorityLabel = (priority: ProjectPriority) => {
+    switch (priority) {
+        case ProjectPriority.lowest:
+            return <div className="flex items-center gap-1">
+                <ChevronsDown size={13} className='text-orange-500  mb-0.5' />
+                Lowest
+            </div>
+        case ProjectPriority.low:
+            return <div className="flex items-center gap-1">
+                <ChevronDown size={13} className='text-orange-500  mb-0.5' />
+                Low
+            </div>
+        case ProjectPriority.medium:
+            return <div className="flex items-center gap-1">
+                <Tally2 size={13} className='text-orange-500 rotate-90 mt-1.5' />
+                Medium
+            </div>
+        case ProjectPriority.high:
+            return <div className="flex items-center gap-1">
+                <ChevronUp size={13} className='text-orange-500  mb-0.5' />
+                High
+            </div>
+        case ProjectPriority.highest:
+            return <div className="flex items-center gap-1">
+                <ChevronsUp size={13} className='text-orange-500  mb-0.5' />
+                Highest
+            </div>
+        case ProjectPriority.urgent:
+            return <div className="flex items-center gap-1">
+                <AlertTriangle size={13} className='text-orange-500  mb-0.5' />
+                Urgent
+            </div>
+        default:
+            return 'Medium'
+    }
+}
+
 interface AddProjectModalProps {
     openAddProjectModal: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-const clients = projects.reduce<{ id: string; name: string }[]>((acc, project) => {
-    if (!acc.some((client) => client.id === project.client.id)) {
-        acc.push(project.client)
-    }
-    return acc
-}, [])
 
-const priorities = Object.values(ProjectPriority)
+const priorities = Object.values(ProjectPriority);
 
 const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
-    const fileInputRef = React.useRef<HTMLInputElement>(null)
+    const fileInputRef = React.useRef<HTMLInputElement>(null);
+    const [priority, setPriority] = React.useState<ProjectPriority>(ProjectPriority.medium);
+    const [openClientSelect, setOpenClientSelect] = React.useState(false);
+    const [client, setClient] = React.useState<{ id: string | undefined; name: string | undefined ,avatar?: string} | null>(null)
+    const [clientSearch, setClientSearch] = React.useState('')
+    const { leads, onSearch } = useLeads()
+
+    React.useEffect(() => {
+        const timeout = setTimeout(() => {
+            onSearch({ search: clientSearch.trim(), searchBy: ['name', 'email'] })
+        }, 400)
+
+        return () => clearTimeout(timeout)
+    }, [clientSearch, onSearch])
 
     const [formData, setFormData] = React.useState({
         thumbnail: null as string | null,
@@ -44,7 +95,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         description: '',
         client: '',
         priority: ProjectPriority.medium,
-        startDate: '',
+        startDate: new Date().toISOString().split('T')[0],
         endDate: '',
     })
 
@@ -69,193 +120,208 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        console.log(formData)
-        openAddProjectModal(false)
+        const projectData = {
+            ...formData,
+            client: client?.id,
+        }
+        console.log(projectData)
+        // openAddProjectModal(false)
     }
 
     return (
         <div
             onClick={() => openAddProjectModal(false)}
-            className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 bg-black/10 backdrop-blur-[2px]"
+            className="fixed top-0 left-0 w-full h-screen z-50 flex items-start justify-center p-4 pt-10 bg-black/20 backdrop-blur-[2px]"
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-lg bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-lg flex flex-col overflow-hidden max-h-[85vh]"
+                className="relative w-250 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-lg flex flex-col overflow-hidden p-4"
             >
-                <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-800">
-                    <div>
-                        <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-                            {formData.title || 'Add Project'}
-                        </h2>
-                        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                            Add a new project to your workspace.
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={() => openAddProjectModal(false)}
-                        className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 transition-colors"
-                    >
-                        <X className="size-5" />
-                    </button>
-                </div>
 
-                <form onSubmit={handleSubmit} className="flex flex-col overflow-y-auto">
-                    <div className="p-4 flex flex-col items-center gap-2 border-b border-neutral-200 dark:border-neutral-800">
-                        <label
-                            htmlFor="project-thumbnail"
-                            className="border border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl flex items-center justify-center cursor-pointer w-40 h-32 overflow-hidden group"
-                        >
-                            {formData.thumbnail ? (
-                                <img
-                                    src={formData.thumbnail}
-                                    alt="Project thumbnail preview"
-                                    className="w-full h-full object-cover"
+                <form onSubmit={handleSubmit} className="flex flex-col overflow-y-auto gap-2">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <div className="flex flex-col items-center gap-2">
+                                <label
+                                    htmlFor="project-thumbnail"
+                                    className="border border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl flex items-center justify-center cursor-pointer w-10 h-10 overflow-hidden group"
+                                >
+                                    {formData.thumbnail ? (
+                                        <img
+                                            src={formData.thumbnail}
+                                            alt="Project thumbnail preview"
+                                            className="w-full h-full object-cover"
+                                        />
+                                    ) : (
+                                        <div className="flex flex-col items-center gap-1 text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                                            <ImagePlus className="size-4" />
+                                        </div>
+                                    )}
+                                </label>
+                                <input
+                                    ref={fileInputRef}
+                                    id="project-thumbnail"
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    onChange={handleThumbnail}
                                 />
-                            ) : (
-                                <div className="flex flex-col items-center gap-1 text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
-                                    <ImagePlus className="size-6" />
-                                    <span className="text-xs">Upload thumbnail</span>
-                                </div>
-                            )}
-                        </label>
-                        <input
-                            ref={fileInputRef}
-                            id="project-thumbnail"
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={handleThumbnail}
-                        />
+                            </div>
+
+                            <div>
+                                <p className='text-neutral-500 font-medium'>{formData.title}</p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => openAddProjectModal(false)}
+                            className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 transition-colors"
+                        >
+                            <X className="size-5" />
+                        </button>
                     </div>
 
-                    <div className="p-4 space-y-4">
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Project Title</label>
+
+                    <div>
+                        <div>
+
                             <Input
                                 name="title"
-                                placeholder="Website Redesign"
+                                placeholder="Project Title"
                                 value={formData.title}
                                 onChange={handleChange}
                                 required
+                                className="border-none shadow-none placeholder:text-lg md:text-lg font-semibold dark:bg-transparent"
                             />
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Description</label>
+                        <div >
                             <Textarea
                                 name="description"
-                                placeholder="Describe your project..."
+                                placeholder="Add a description on your project....."
                                 value={formData.description}
                                 onChange={handleChange}
-                                rows={3}
+                                rows={5}
+                                className="border-none shadow-none resize-none dark:bg-transparent"
                             />
                         </div>
                     </div>
 
-                    <div className="p-4 space-y-4 border-t border-neutral-200 dark:border-neutral-800">
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Client</label>
-                            <DropdownMenu>
-                                <DropdownMenuTrigger>
-                                    <Button
+                    <div className="p-4 flex items-center gap-4">
+                        <div>
+                            <Drawer
+                                open={openClientSelect}
+                                onOpenChange={setOpenClientSelect}
+                                swipeDirection="right"
+                            >
+                                <DrawerTrigger render={
+                                    <PrimaryButton
                                         type="button"
                                         variant="outline"
-                                        className="w-full justify-start gap-2"
+                                        className='min-h-8 h-8 rounded-md font-medium' childBtnStyleClass='rounded-md'
                                     >
-                                        <User size={16} />
-                                        <span>{formData.client || 'Client'}</span>
-                                        <ChevronDown size={16} className="ml-auto" />
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent
-                                    align="start"
-                                    className="w-[var(--radix-dropdown-menu-trigger-width)]"
-                                >
-                                    {clients.map((client) => (
-                                        <DropdownMenuItem
-                                            key={client.id}
-                                            className="cursor-pointer"
-                                            onClick={() =>
-                                                setFormData((prev) => ({
-                                                    ...prev,
-                                                    client: client.name,
-                                                }))
-                                            }
-                                        >
-                                            {client.name}
-                                        </DropdownMenuItem>
-                                    ))}
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                                        {client?.avatar ? (
+                                            <img src={client.avatar} alt={client.name} className="w-4 h-4 rounded-full" />
+                                        ) : (
+                                            <User size={13} />
+                                        )}
+                                        {client?.name ? client.name : 'Client'}
+                                    </PrimaryButton>
+                                } />
+
+                                <DrawerContent>
+                                    <div className="p-4 flex items-center justify-between gap-4 border-b">
+                                        <div>
+                                            <h2 className="text-lg font-semibold">Select Client</h2>
+                                            <p className="text-sm text-muted-foreground">Choose a client for this project</p>
+                                        </div>
+
+                                        <div className="flex items-center gap-2">
+                                            <Plus size={13} onClick={() => setOpenClientSelect(false)} className="cursor-pointer text-muted-foreground" />
+                                            <X size={13} onClick={() => setOpenClientSelect(false)} className="cursor-pointer text-muted-foreground" />
+                                        </div>
+                                    </div>
+
+                                    <div className="p-4 border-b">
+                                        <div className="flex items-center gap-2 border border-neutral-200 dark:border-neutral-800 rounded-lg px-3 h-9 bg-white dark:bg-neutral-900 focus-within:border-neutral-400 dark:focus-within:border-neutral-600 transition-colors">
+                                            <Search size={13} className="text-neutral-400 dark:text-neutral-500 shrink-0" />
+                                            <input
+                                                type="text"
+                                                value={clientSearch}
+                                                onChange={(e) => setClientSearch(e.target.value)}
+                                                className="h-full w-full outline-none text-xs font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent min-w-0"
+                                                placeholder="Search by name or email..."
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="flex-1 overflow-y-auto p-2">
+                                        {leads.length === 0 ? (
+                                            <div className="flex flex-col items-center justify-center py-10 gap-1 text-center">
+                                                <p className="text-sm font-medium text-neutral-900 dark:text-white">No clients found</p>
+                                                <p className="text-xs text-neutral-500 dark:text-neutral-400">Try adjusting your search.</p>
+                                            </div>
+                                        ) : (
+                                            leads.map((lead: Lead) => (
+                                                <button
+                                                    key={lead.id}
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setClient({ id: lead.id || undefined, name: lead.name, avatar: lead.avatar || undefined })
+                                                        setOpenClientSelect(false)
+                                                    }}
+                                                    className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-left"
+                                                >
+                                                    {lead.avatar ? (
+                                                        <img src={lead.avatar} alt={lead.name} className="size-8 rounded-full object-cover shrink-0" />
+                                                    ) : (
+                                                        <div className="size-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shrink-0">
+                                                            <User size={14} className="text-neutral-500 dark:text-neutral-400" />
+                                                        </div>
+                                                    )}
+                                                    <div className="min-w-0">
+                                                        <p className="text-sm font-medium text-neutral-900 dark:text-white truncate">{lead.name}</p>
+                                                        <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">{lead.email}</p>
+                                                    </div>
+                                                </button>
+                                            ))
+                                        )}
+                                    </div>
+                                </DrawerContent>
+                            </Drawer>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Priority</label>
-                            <DropdownMenu>
-                                <DropdownMenuTrigger>
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        className="w-full justify-start gap-2 capitalize"
-                                    >
-                                        <span>{formData.priority}</span>
-                                        <ChevronDown size={16} className="ml-auto" />
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent
-                                    align="start"
-                                    className="w-[var(--radix-dropdown-menu-trigger-width)]"
-                                >
-                                    {priorities.map((priority) => (
-                                        <DropdownMenuItem
-                                            key={priority}
-                                            className="cursor-pointer capitalize"
-                                            onClick={() =>
-                                                setFormData((prev) => ({
-                                                    ...prev,
-                                                    priority,
-                                                }))
-                                            }
-                                        >
-                                            {priority}
-                                        </DropdownMenuItem>
-                                    ))}
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                        <div >
+                            <PrimaryButton type='button' variant='outline' className='min-h-8 h-8 rounded-md font-normal' childBtnStyleClass='rounded-md bg-transparent border-none font-normal hover:bg-transparent'>
+                                {getPriorityLabel(priority)}
+                            </PrimaryButton>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium">Start Date</label>
-                                <Input
-                                    name="startDate"
-                                    type="date"
-                                    value={formData.startDate}
-                                    onChange={handleChange}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium">End Date</label>
-                                <Input
-                                    name="endDate"
-                                    type="date"
-                                    value={formData.endDate}
-                                    onChange={handleChange}
+                        <div className="flex items-center gap-4">
+                            <div className="">
+                                <DatePicker
+                                    value={formData.endDate ? new Date(formData.endDate) : undefined}
+                                    onChange={(date) => setFormData({ ...formData, endDate: date?.toISOString() || '' })}
+                                    placeholder="Due Date"
                                 />
                             </div>
                         </div>
                     </div>
 
-                    <div className="flex justify-end gap-3 p-4 border-t border-neutral-200 dark:border-neutral-800">
-                        <Button
+                    <div className="flex justify-end gap-3 py-2 border-t border-neutral-200 dark:border-neutral-800">
+                        <PrimaryButton
                             type="button"
                             variant="outline"
                             onClick={() => openAddProjectModal(false)}
+                            className='min-h-8 h-8 rounded-md' childBtnStyleClass='rounded-md'
                         >
                             Cancel
-                        </Button>
-                        <Button type="submit">Create</Button>
+                        </PrimaryButton>
+
+                        <PrimaryButton type="submit" className='min-h-8 h-8 rounded-md' childBtnStyleClass='rounded-md'>
+                            Create
+                        </PrimaryButton>
                     </div>
                 </form>
             </div>
@@ -263,4 +329,43 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
     )
 }
 
-export default AddProjectModal
+export default AddProjectModal;
+
+
+
+
+
+interface DatePickerProps {
+    value?: Date;
+    onChange: (date: Date | undefined) => void;
+    placeholder?: string;
+}
+
+export function DatePicker({
+    value,
+    onChange,
+    placeholder = "Due Date",
+}: DatePickerProps) {
+    return (
+        <Popover>
+            <PopoverTrigger>
+                <Button
+                    variant="outline"
+                    className="w-full justify-between font-normal min-h-8 h-8"
+                >
+                    <CalendarIcon className="h-4 w-4 opacity-50" />
+                    {value ? format(value, "PPP") : placeholder}
+                </Button>
+            </PopoverTrigger>
+
+            <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                    mode="single"
+                    selected={value}
+                    onSelect={onChange}
+                //   initialFocus
+                />
+            </PopoverContent>
+        </Popover>
+    );
+}
