@@ -157,7 +157,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                         <div className="space-y-2">
                             <label className="text-sm font-medium">Client</label>
                             <DropdownMenu>
-                                <DropdownMenuTrigger className="w-full">
+                                <DropdownMenuTrigger>
                                     <Button
                                         type="button"
                                         variant="outline"
@@ -193,7 +193,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                         <div className="space-y-2">
                             <label className="text-sm font-medium">Priority</label>
                             <DropdownMenu>
-                                <DropdownMenuTrigger className="w-full">
+                                <DropdownMenuTrigger>
                                     <Button
                                         type="button"
                                         variant="outline"

@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { ProjectHeader } from './project-header'
 import { ProjectStats } from './project-stats'
 import { ProjectTable } from './project-table'
+import AddProjectModal from './add-project-modal'
 
 const ProjectClient = () => {
     const [showAddProjectModal, setShowAddProjectModal] = useState(false)
@@ -13,6 +14,10 @@ const ProjectClient = () => {
             <ProjectHeader onAddProject={() => setShowAddProjectModal(true)} />
             <ProjectStats />
             <ProjectTable />
+
+            {showAddProjectModal && (
+                <AddProjectModal openAddProjectModal={setShowAddProjectModal} />
+            )}
         </div>
     )
 }
