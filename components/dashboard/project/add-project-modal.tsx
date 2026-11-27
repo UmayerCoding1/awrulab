@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { User, ChevronsDown, ImagePlus, X, Tally2, ChevronDown, ChevronUp, ChevronsUp, AlertTriangle, CalendarIcon, Plus, Search } from 'lucide-react'
+import { User, ChevronsDown, ImagePlus, X, Tally2, ChevronDown, ChevronUp, ChevronsUp, AlertTriangle, CalendarIcon, Plus, Search, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -12,6 +12,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { PrimaryButton } from '@/components/primary-button'
+import { cn } from '@/lib/utils'
 import useLeads from '@/hooks/useLeads'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
@@ -73,10 +74,34 @@ interface AddProjectModalProps {
 
 const priorities = Object.values(ProjectPriority);
 
+const priorityColors: Record<ProjectPriority, string> = {
+    [ProjectPriority.lowest]: 'bg-slate-400',
+    [ProjectPriority.low]: 'bg-blue-500',
+    [ProjectPriority.medium]: 'bg-yellow-500',
+    [ProjectPriority.high]: 'bg-orange-500',
+    [ProjectPriority.highest]: 'bg-red-500',
+    [ProjectPriority.urgent]: 'bg-purple-600',
+};
+
 const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
     const fileInputRef = React.useRef<HTMLInputElement>(null);
     const [priority, setPriority] = React.useState<ProjectPriority>(ProjectPriority.medium);
     const [openClientSelect, setOpenClientSelect] = React.useState(false);
+    const [openPriority, setOpenPriority] = React.useState(false);
+    const priorityRef = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        if (!openPriority) return
+
+        const handleClickOutside = (e: MouseEvent) => {
+            if (priorityRef.current && !priorityRef.current.contains(e.target as Node)) {
+                setOpenPriority(false)
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside)
+        return () => document.removeEventListener('mousedown', handleClickOutside)
+    }, [openPriority]);
     const [client, setClient] = React.useState<{ id: string | undefined; name: string | undefined ,avatar?: string} | null>(null)
     const [clientSearch, setClientSearch] = React.useState('')
     const { leads, onSearch } = useLeads()
@@ -135,7 +160,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-250 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-lg flex flex-col overflow-hidden p-4"
+                className=" w-250 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-lg flex flex-col overflow-hidden p-4"
             >
 
                 <form onSubmit={handleSubmit} className="flex flex-col overflow-y-auto gap-2">
@@ -292,10 +317,57 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                             </Drawer>
                         </div>
 
-                        <div >
-                            <PrimaryButton type='button' variant='outline' className='min-h-8 h-8 rounded-md font-normal' childBtnStyleClass='rounded-md bg-transparent border-none font-normal hover:bg-transparent'>
+                        <div className="" ref={priorityRef}>
+                            <PrimaryButton
+                                type="button"
+                                variant="outline"
+                                onClick={() => setOpenPriority((prev) => !prev)}
+                                className='min-h-8 h-8 rounded-md font-normal'
+                                childBtnStyleClass='rounded-md bg-transparent border-none font-normal hover:bg-transparent'
+                            >
                                 {getPriorityLabel(priority)}
+                                <ChevronDown
+                                    size={13}
+                                    className={cn(
+                                        'text-neutral-400 transition-transform duration-200',
+                                        openPriority && 'rotate-180'
+                                    )}
+                                />
                             </PrimaryButton>
+
+                          {
+                            openPriority &&  <div
+                                className={cn(
+                                    'absolute z-999 mt-1 w-44 origin-top rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-md p-1 transition-all duration-150',
+                                   
+                                )}
+                            >
+                                {priorities.map((option) => (
+                                    <button
+                                        key={option}
+                                        type="button"
+                                        onClick={() => {
+                                            setPriority(option)
+                                            setOpenPriority(false)
+                                        }}
+                                        className={cn(
+                                            'w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-sm transition-colors',
+                                            priority === option
+                                                ? 'bg-neutral-100 dark:bg-neutral-800'
+                                                : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/60'
+                                        )}
+                                    >
+                                        <span className="flex items-center gap-2">
+                                            <span className={cn('size-2 rounded-full shrink-0', priorityColors[option])} />
+                                            {getPriorityLabel(option)}
+                                        </span>
+                                        {priority === option && (
+                                            <Check size={13} className="text-primary shrink-0" />
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
+                          }
                         </div>
 
                         <div className="flex items-center gap-4">
