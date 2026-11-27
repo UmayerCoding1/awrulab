@@ -30,8 +30,9 @@ import { cn } from "@/lib/utils"
 import { useDashboard } from "@/components/dashboard/dashboard-context"
 import { useWorkspaceStore } from '@/store/Workspace.store'
 import { awruLabRoutes } from '@/lib/route-data'
-import { DemoProject, DemoProjectType } from '@/lib/mock-data'
+
 import Image from 'next/image'
+import { projects, ProjectType } from '@/lib/mock-data'
 
 export const Sidebar = () => {
     const pathname = usePathname()
@@ -338,7 +339,7 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
 
             {showProjectList && (
                 <div className="ml-2 mt-1 space-y-0.5 animate-in slide-in-from-top-2 fade-in duration-300">
-                    {DemoProject.map((project) => (
+                    {projects.map((project: ProjectType) => (
                         <Link
                             key={project.id}
                             href={`/dashboard/projects/${project.id}`}
@@ -348,7 +349,7 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
                                 "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800"
                             )}
                         >
-                            {project.thumbnail.trim() === '' ? <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'>{project.name.charAt(0).toUpperCase()}</div> : <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'><Image src={project.thumbnail} alt={project.name} width={100} height={100} className="shrink-0 w-full h-full object-cover rounded-full" /></div>}
+                            { project.thumbnail && project.thumbnail.trim() !== '' ? <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'><Image src={project.thumbnail} alt={project.name} width={100} height={100} className="shrink-0 w-full h-full object-cover rounded-full" /></div> : <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'>{project.name.charAt(0).toUpperCase()}</div>}
                             <span className=" text-neutral-700 dark:text-neutral-400 text-[9px] font-semibold">{project.name}</span>
                         </Link>
                     ))}

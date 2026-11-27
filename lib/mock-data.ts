@@ -290,27 +290,100 @@ export const testimonials: TestimonialType[] = [
 ];
 
 
-export interface DemoProjectType {
-    id: number;
+export interface ProjectType {
+    id: string;
     name: string;
-    thumbnail: string;
+    description: string | null;
+    thumbnail: string | null;
+    category: string;
+    startDate: Date;
+    endDate: Date | null;
+    priority: string;
+    status: string;
+    clientId: string;
+    client: {
+        id: string;
+        name: string;
+    };
+    createdAt: Date;
+    updatedAt: Date;
 }
 
 
-export const DemoProject: DemoProjectType[] = [
+export const projects: ProjectType[] = [
     {
-        id: 1,
-        name: "Project 1",
+        id: "cuid_1",
+        name: "Website Redesign",
+        description: "Complete redesign of company website with modern UI/UX",
+        thumbnail: "/assets/project/project-1.webp",
+        category: "Web Development",
+        startDate: new Date("2024-01-15"),
+        endDate: new Date("2024-03-30"),
+        priority: "High",
+        status: "In Progress",
+        clientId: "client_1",
+        client: { id: "client_1", name: "Acme Corp" },
+        createdAt: new Date("2024-01-10"),
+        updatedAt: new Date("2024-01-20"),
+    },
+    {
+        id: "cuid_2",
+        name: "AI Chatbot Integration",
+        description: "Integrate AI chatbot for customer support automation",
+        thumbnail: "/assets/project/project-2.webp",
+        category: "AI Agents & Automation",
+        startDate: new Date("2024-02-01"),
+        endDate: new Date("2024-04-15"),
+        priority: "High",
+        status: "Planning",
+        clientId: "client_2",
+        client: { id: "client_2", name: "TechStart Inc" },
+        createdAt: new Date("2024-01-25"),
+        updatedAt: new Date("2024-02-01"),
+    },
+    {
+        id: "cuid_3",
+        name: "E-commerce Platform",
+        description: "Build scalable e-commerce platform with payment integration",
         thumbnail: "/assets/project/project-3.webp",
+        category: "Web Development",
+        startDate: new Date("2023-11-01"),
+        endDate: new Date("2024-02-28"),
+        priority: "Medium",
+        status: "Completed",
+        clientId: "client_3",
+        client: { id: "client_3", name: "Global Retail" },
+        createdAt: new Date("2023-10-20"),
+        updatedAt: new Date("2024-02-28"),
     },
     {
-        id: 2,
-        name: "Project 2",
-        thumbnail: "/assets/project/project-4.webp",
+        id: "cuid_4",
+        name: "Workflow Automation",
+        description: "Automate manual processes across departments",
+        thumbnail: null,
+        category: "Automation & Integration",
+        startDate: new Date("2024-03-01"),
+        endDate: null,
+        priority: "Medium",
+        status: "Active",
+        clientId: "client_4",
+        client: { id: "client_4", name: "Logistics Co" },
+        createdAt: new Date("2024-02-15"),
+        updatedAt: new Date("2024-03-01"),
     },
     {
-        id: 3,
-        name: "Sample Project",
-        thumbnail: "",
+        id: "cuid_5",
+        name: "Mobile App Development",
+        description: "Cross-platform mobile application for iOS and Android",
+        thumbnail: "/assets/project/project-5.webp",
+        category: "Web Development",
+        startDate: new Date("2024-04-01"),
+        endDate: new Date("2024-08-31"),
+        priority: "Low",
+        status: "On Hold",
+        clientId: "client_5",
+        client: { id: "client_5", name: "HealthPlus" },
+        createdAt: new Date("2024-03-15"),
+        updatedAt: new Date("2024-04-01"),
     }
 ]
