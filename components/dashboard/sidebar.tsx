@@ -5,23 +5,10 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
     LayoutDashboard,
-    Users,
-    UserRound,
-    BriefcaseBusiness,
-    LayoutTemplate,
-    MessageSquare,
-    ListTodo,
-    BarChart3,
-    Settings,
-    CreditCard,
-    FileText,
     PanelLeftClose,
     PanelLeftOpen,
     X,
     ArrowLeft,
-    Folder,
-    ChevronDown,
-    ChevronUp,
     Plus,
 } from "lucide-react"
 import { Logo } from "@/components/logo"
@@ -32,7 +19,7 @@ import { useWorkspaceStore } from '@/store/Workspace.store'
 import { awruLabRoutes } from '@/lib/route-data'
 
 import Image from 'next/image'
-import { projects, ProjectType } from '@/lib/mock-data'
+import { usePinProject } from '@/hooks/useProject'
 
 export const Sidebar = () => {
     const pathname = usePathname()
@@ -310,6 +297,7 @@ export const Sidebar = () => {
 
 const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; active: boolean }) => {
     const [showProjectList, setShowProjectList] = useState(true);
+    const { PinProjectData } = usePinProject();
     const Icon = route.icon;
     return (
         <div>
@@ -339,7 +327,7 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
 
             {showProjectList && (
                 <div className="ml-2 mt-1 space-y-0.5 animate-in slide-in-from-top-2 fade-in duration-300">
-                    {projects.map((project: ProjectType) => (
+                    {PinProjectData?.map((project: any) => (
                         <Link
                             key={project.id}
                             href={`/dashboard/projects/${project.id}`}
@@ -349,8 +337,8 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
                                 "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-neutral-800"
                             )}
                         >
-                            { project.thumbnail && project.thumbnail.trim() !== '' ? <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'><Image src={project.thumbnail} alt={project.name} width={100} height={100} className="shrink-0 w-full h-full object-cover rounded-full" /></div> : <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'>{project.name.charAt(0).toUpperCase()}</div>}
-                            <span className=" text-neutral-700 dark:text-neutral-400 text-[9px] font-semibold">{project.name}</span>
+                            {project.thumbnail && project.thumbnail.trim() !== '' ? <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'><Image src={project.thumbnail} alt={project.name} width={100} height={100} className="shrink-0 w-full h-full object-cover rounded-full" /></div> : <div className='w-7 h-7 bg-neutral-200 rounded-full flex items-center justify-center font-semibold'>{project.name.charAt(0).toUpperCase()}</div>}
+                            <span title={project.name} className=" text-neutral-700 dark:text-neutral-400 text-[9px] font-semibold">{project.name.substring(0, 20)}...</span>
                         </Link>
                     ))}
                 </div>
@@ -358,6 +346,3 @@ const ProjectTab = ({ route, isOpen, active }: { route: any; isOpen: boolean; ac
         </div>
     )
 }
-
-// <Icon size={13} className={cn("shrink-0 text-neutral-500 dark:text-neutral-400", active ? ' text-black dark:text-white' : 'fill-none')} />
-//             {isOpen && <span className={cn("truncate text-neutral-700 dark:text-neutral-400 text-[9px] font-medium")}>{route.title}</span>}

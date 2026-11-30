@@ -7,7 +7,7 @@ import { ProjectTable } from './project-table'
 import AddProjectModal from './add-project-modal'
 
 const ProjectClient = () => {
-    const [showAddProjectModal, setShowAddProjectModal] = useState(true)
+    const [showAddProjectModal, setShowAddProjectModal] = useState(false)
 
     return (
         <div className="flex-1 flex flex-col p-4 sm:p-6 w-full mx-auto space-y-6">

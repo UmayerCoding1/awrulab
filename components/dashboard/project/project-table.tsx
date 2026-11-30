@@ -11,6 +11,11 @@ import {
 } from '@/components/ui/table'
 import { format } from 'date-fns'
 import { projects } from '@/lib/mock-data'
+import useProject from '@/hooks/useProject'
+import { IProject } from '.'
+import { Pin } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import Image from 'next/image'
 
 const getPriorityColor = (priority: string) => {
     switch (priority) {
@@ -33,11 +38,42 @@ const getStatusColor = (status: string) => {
 }
 
 export function ProjectTable() {
+    const { ProjectData, isLoading, projectRefetch } = useProject();
+
+    if (isLoading) {
+        return (
+            <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Project</TableHead>
+                            <TableHead>Category</TableHead>
+                            <TableHead>Client</TableHead>
+                            <TableHead>Start Date</TableHead>
+                            <TableHead>End Date</TableHead>
+                            <TableHead>Priority</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Created</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell colSpan={8} className="text-center py-8">
+                                Loading...
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            </div>
+        )
+    }
+
     return (
         <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
             <Table>
                 <TableHeader>
                     <TableRow>
+                        <TableHead></TableHead>
                         <TableHead>Project</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Client</TableHead>
@@ -50,8 +86,27 @@ export function ProjectTable() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {projects.map((project) => (
+                    {ProjectData.map((project: IProject) => (
                         <TableRow key={project.id}>
+                            <TableCell>
+                                {project.isPinned ? (
+                                    <Image
+                                        src="/assets/icons/pin.svg"
+                                        alt="Pin"
+                                        width={14}
+                                        height={14}
+                                        className="cursor-pointer rotate-90"
+                                    />
+                                ) : (
+                                    <Image
+                                        src="/assets/icons/unpin.svg"
+                                        alt="Pin"
+                                        width={14}
+                                        height={14}
+                                        className="cursor-pointer rotate-90"
+                                    />
+                                )}
+                            </TableCell>
                             <TableCell className="font-medium">
                                 <div>
                                     <p>{project.name}</p>
@@ -64,7 +119,7 @@ export function ProjectTable() {
                             </TableCell>
                             <TableCell>{project.category}</TableCell>
                             <TableCell>{project.client.name}</TableCell>
-                            <TableCell>{format(project.startDate, 'MMM d, yyyy')}</TableCell>
+                            <TableCell>{project.startDate ? format(project.startDate, 'MMM d, yyyy') : '—'}</TableCell>
                             <TableCell>
                                 {project.endDate ? format(project.endDate, 'MMM d, yyyy') : '—'}
                             </TableCell>
