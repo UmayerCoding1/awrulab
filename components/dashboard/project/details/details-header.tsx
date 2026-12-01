@@ -13,7 +13,7 @@ interface DetailsHeaderProps {
 
 const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [openOptions, setOpenOptions] = useState(true);
+  const [openOptions, setOpenOptions] = useState(false);
   const [openBackground, setOpenBackground] = useState(false);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,7 +25,7 @@ const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps
   }
   return (
     <div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5 p-3">
         <div className="relative w-8 h-8 group">
           <input
             ref={inputRef}
@@ -58,7 +58,7 @@ const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps
         </div>
 
         <div className="">
-          <h1 className="text-[11.5px] font-semibold">{projectName}</h1>
+          <h1 className="text-[13.5px] font-semibold">{projectName}</h1>
         </div>
 
         <DropdownMenu open={openOptions} onOpenChange={setOpenOptions}>

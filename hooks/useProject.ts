@@ -1,5 +1,7 @@
 import axiosInstance, { ApiResponse } from '@/lib/axios'
 import { useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { useProjectStore } from '@/store/project.store'
 
 export default function useProject() {
 
@@ -19,10 +21,24 @@ export function useProjectById(id: string) {
         queryKey: ['project', id],
         queryFn: async () => {
             const response: ApiResponse = await axiosInstance.get(`/project/${id}`);
+            console.log(response.data);
             return response.data
         }
     })
-    return { ProjectData, isLoading, projectRefetch }
+
+    const setProject = useProjectStore((s) => s.setProject);
+    const setTasks = useProjectStore((s) => s.setTasks);
+    const setSummary = useProjectStore((s) => s.setSummary);
+
+    useEffect(() => {
+        if (ProjectData?.project) {
+            setProject(ProjectData.project);
+            setTasks(ProjectData.project.tasks ?? []);
+            setSummary(ProjectData.summary ?? null);
+        }
+    }, [ProjectData, setProject, setTasks, setSummary]);
+
+    return { ProjectData: ProjectData?.project ?? null, isLoading, projectRefetch }
 }
 
 
