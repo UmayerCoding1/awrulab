@@ -1,7 +1,12 @@
+import { PrimaryButton } from '@/components/primary-button';
+import { UserIconSvg } from '@/components/svg';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronRight, EllipsisIcon, ImagePlus, PaintBucket, Settings, Star, Trash2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import { ChevronRight, Copy, Ellipsis, EllipsisIcon, ImagePlus, PaintBucket, Settings, Star, Trash2 } from 'lucide-react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import React, { useRef, useState } from 'react'
 
 
@@ -9,12 +14,20 @@ interface DetailsHeaderProps {
   projectName: string;
   projectId: string;
   thumbnail?: string;
+  client: {
+    id: string;
+    name: string;
+    email: string;
+    avatar: string;
+  }
 }
 
-const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps) => {
+const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHeaderProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [openOptions, setOpenOptions] = useState(false);
+  const [openClientDetails, setOpenClientDetails] = useState(false);
   const [openBackground, setOpenBackground] = useState(false);
+  const router = useRouter();
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -60,7 +73,12 @@ const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps
         <div className="">
           <h1 className="text-[13.5px] font-semibold">{projectName}</h1>
         </div>
-
+        <div
+          onClick={() => setOpenClientDetails(true)}
+          className="border w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 cursor-pointer"
+        >
+          <UserIconSvg />
+        </div>
         <DropdownMenu open={openOptions} onOpenChange={setOpenOptions}>
           <DropdownMenuTrigger render={
             <div className="mx-2 cursor-pointer hover:bg-gray-100 rounded-sm p-1">
@@ -75,7 +93,7 @@ const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps
               Add to favorites
             </DropdownMenuItem>
 
-            <DropdownMenuSub  open={openBackground} onOpenChange={setOpenBackground}>
+            <DropdownMenuSub open={openBackground} onOpenChange={setOpenBackground}>
               <DropdownMenuSubTrigger>
                 <DropdownMenuItem closeOnClick={false} className="flex items-center gap-4 font-medium  cursor-pointer">
                   <PaintBucket className="w-4 h-4 mb-0.5" strokeWidth={2.3} />
@@ -119,7 +137,57 @@ const DetailsHeader = ({ projectName, projectId, thumbnail }: DetailsHeaderProps
         </DropdownMenu>
 
 
+
       </div>
+
+      {openClientDetails && (
+        <div
+          onClick={() => setOpenClientDetails(false)}
+          className="fixed inset-0 z-50 flex justify-center bg-black/15 backdrop-blur-[2px] w-full h-screen">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-lg max-w-150 h-90 mt-10 w-full mx-4">
+            <Image
+              src="/assets/bg/project-client-details.png"
+              alt="Client Details"
+              width={500}
+              height={250}
+              className=" rounded-t-lg"
+            />
+            <div className="rounded-xl  p-2">
+              <div className="flex items-center gap-4">
+                <Avatar className="size-16">
+                  <AvatarImage src={client?.avatar} />
+                  <AvatarFallback>
+                    {client?.name.charAt(0)}
+                  </AvatarFallback>
+                </Avatar>
+
+                <div className="flex-1 min-w-0">
+                  <h3>{client.name}</h3>
+                  <p>{client.email}</p>
+                </div>
+
+                <Button variant="ghost" size="icon" className="cursor-pointer">
+                  <Ellipsis />
+                </Button>
+                <Button variant="ghost" size="icon" className="cursor-pointer">
+                  <Copy />
+                </Button>
+              </div>
+
+              <Separator className="my-4" />
+            </div>
+            <div className="flex items-center justify-end px-3">
+              <PrimaryButton onClick={() => {
+                router.push(`/dashboard/leads/${client.id}`);
+              }} className="min-h-10 h-10 rounded-md" childBtnStyleClass='rounded-md'>
+                Client Details
+              </PrimaryButton>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

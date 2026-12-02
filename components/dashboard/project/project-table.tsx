@@ -13,9 +13,11 @@ import { format } from 'date-fns'
 import { projects } from '@/lib/mock-data'
 import useProject from '@/hooks/useProject'
 import { IProject } from '.'
-import { Pin } from 'lucide-react'
+import { LinkIcon, Pin, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
+import { UseTorph } from '@/components/torph'
+import Link from 'next/link'
 
 const getPriorityColor = (priority: string) => {
     switch (priority) {
@@ -82,7 +84,7 @@ export function ProjectTable() {
                         <TableHead>Priority</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Created</TableHead>
-                        <TableHead>Updated</TableHead>
+                        <TableHead>Action</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -125,16 +127,20 @@ export function ProjectTable() {
                             </TableCell>
                             <TableCell>
                                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getPriorityColor(project.priority)}`}>
-                                    {project.priority}
+                                    <UseTorph>{project.priority}</UseTorph>
                                 </span>
                             </TableCell>
                             <TableCell>
+                                
                                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
-                                    {project.status}
+                                    <UseTorph>{project.status}</UseTorph>
                                 </span>
                             </TableCell>
                             <TableCell>{format(project.createdAt, 'MMM d, yyyy')}</TableCell>
-                            <TableCell>{format(project.updatedAt, 'MMM d, yyyy')}</TableCell>
+                            <TableCell className="flex gap-2 items-center justify-center">
+                               <Link href={`/dashboard/projects/${project.id}`}><LinkIcon className="w-4 h-4"/></Link>
+                                <Trash2 className="w-4 h-4"/>
+                            </TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
