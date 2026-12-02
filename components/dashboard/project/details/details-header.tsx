@@ -8,6 +8,7 @@ import { ChevronRight, Copy, Ellipsis, EllipsisIcon, ImagePlus, PaintBucket, Set
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'motion/react'
 
 
 interface DetailsHeaderProps {
@@ -140,55 +141,68 @@ const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHea
 
       </div>
 
-      {openClientDetails && (
-        <div
-          onClick={() => setOpenClientDetails(false)}
-          className="fixed inset-0 z-50 flex justify-center bg-black/15 backdrop-blur-[2px] w-full h-screen">
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-lg max-w-150 h-90 mt-10 w-full mx-4">
-            <Image
-              src="/assets/bg/project-client-details.png"
-              alt="Client Details"
-              width={500}
-              height={250}
-              className=" rounded-t-lg"
-            />
-            <div className="rounded-xl  p-2">
-              <div className="flex items-center gap-4">
-                <Avatar className="size-16">
-                  <AvatarImage src={client?.avatar} />
-                  <AvatarFallback>
-                    {client?.name.charAt(0)}
-                  </AvatarFallback>
-                </Avatar>
+      <AnimatePresence>
+        {openClientDetails && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setOpenClientDetails(false)}
+            className="fixed inset-0 z-50 flex justify-center bg-black/15 backdrop-blur-[2px] w-full h-screen"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-lg max-w-150 h-90 mt-10 w-full mx-4"
+            >
+              <Image
+                src="/assets/bg/project-client-details.png"
+                alt="Client Details"
+                width={500}
+                height={250}
+                className=" rounded-t-lg"
+              />
+              <div className="rounded-xl  p-2">
+                <div className="flex items-center gap-4">
+                  <Avatar className="size-16">
+                    <AvatarImage src={client?.avatar} />
+                    <AvatarFallback>
+                      {client?.name.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
 
-                <div className="flex-1 min-w-0">
-                  <h3>{client.name}</h3>
-                  <p>{client.email}</p>
+                  <div className="flex-1 min-w-0">
+                    <h3>{client.name}</h3>
+                    <p>{client.email}</p>
+                  </div>
+
+                  <Button variant="ghost" size="icon" className="cursor-pointer">
+                    <Ellipsis />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="cursor-pointer">
+                    <Copy />
+                  </Button>
                 </div>
 
-                <Button variant="ghost" size="icon" className="cursor-pointer">
-                  <Ellipsis />
-                </Button>
-                <Button variant="ghost" size="icon" className="cursor-pointer">
-                  <Copy />
-                </Button>
+                <Separator className="my-4" />
               </div>
-
-              <Separator className="my-4" />
-            </div>
-            <div className="flex items-center justify-end px-3">
-              <PrimaryButton onClick={() => {
-                router.push(`/dashboard/leads/${client.id}`);
-              }} className="min-h-10 h-10 rounded-md" childBtnStyleClass='rounded-md'>
-                Client Details
-              </PrimaryButton>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex items-center justify-end px-3">
+                <PrimaryButton onClick={() => {
+                  router.push(`/dashboard/leads/${client.id}`);
+                }} className="min-h-10 h-10 rounded-md" childBtnStyleClass='rounded-md'>
+                  Client Details
+                </PrimaryButton>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
+
   )
 }
 
