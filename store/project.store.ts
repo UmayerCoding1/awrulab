@@ -85,7 +85,7 @@ export interface IActivity {
     action: string;
     entityId: string;
     projectId: string;
-    createdAt: Date;
+    createdAt: string;
 }
 
 export interface IProjectSummary {

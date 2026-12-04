@@ -5,6 +5,7 @@ import { useProjectStore } from '@/store/project.store'
 import { CheckCircle, Clock, AlertCircle, LayoutList } from 'lucide-react'
 import { ChartPieSimple } from './test-chart'
 import { StatusChart } from './status-chart'
+import { ProjectActivity } from './projext-activity'
 
 interface SummaryProps {
   setActiveTab: (tab: 'summary' | 'board' | 'docs' | 'attachments' | 'api') => void;
@@ -100,45 +101,11 @@ const Summary = ({ setActiveTab }: SummaryProps) => {
             setActiveTab={setActiveTab}
           />
         </div>
-
-        <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 bg-white dark:bg-neutral-900 shadow-xs flex-1">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">Recent Activity</h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">Latest project activities</p>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {activitys.length === 0 ? (
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">No recent activities.</p>
-            ) : (
-              activitys.map((activity) => (
-                <div
-                  key={activity.id}
-                  className="flex items-start gap-3"
-                >
-                  <div className="flex items-center justify-center w-5 h-5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 text-[10px] font-semibold">
-                    {activity.action.charAt(0).toUpperCase()}
-                  </div>
-                  <div className="flex-1 min-w-0 space-y-0.5">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100 truncate">
-                        {activity.title}
-                      </span>
-                      <span className="text-[10px] text-neutral-400 dark:text-neutral-500">
-                        {new Date(activity.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
-                      {activity.description}
-                    </p>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+        <div className="flex-1 min-w-0 w-full border  rounded-md ">
+          <ProjectActivity activitys={activitys}/>
         </div>
+
+      
       </div>
     </div>
   )
