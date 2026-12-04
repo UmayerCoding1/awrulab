@@ -19,7 +19,7 @@ export const ProjectDetailsClient = ({ id }: { id: string }) => {
 
 
   const tabComponentsMap = {
-    summary: <Summary />,
+    summary: <Summary setActiveTab={setActiveTab} />,
     board: <Board />,
     docs: <Docs />,
     attachments: <Attachments />,
@@ -35,7 +35,7 @@ export const ProjectDetailsClient = ({ id }: { id: string }) => {
 
   return (
     <div className="">
-      <div className=" flex flex-col gap-4">
+      <div className=" flex flex-col gap-4 px-2 border-b">
         <DetailsHeader projectName={ProjectData?.name || ''} projectId={ProjectData?.id || ''} thumbnail={ProjectData?.thumbnail || ''} client={ProjectData?.client || { id: '', name: '', email: '', avatar: '' }} />
         <ProjectDetailsNav activeTab={activeTab} setActiveTab={setActiveTab} />
 

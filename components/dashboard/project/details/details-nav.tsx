@@ -37,7 +37,7 @@ interface ProjectDetailsNavProps {
 const ProjectDetailsNav = ({ activeTab, setActiveTab }: ProjectDetailsNavProps) => {
 
     return (
-        <div className="flex gap-8 border-b px-">
+        <div className="flex gap-8  px-3">
             {navItems.map((item) => {
                 const value = item.label.toLowerCase() as 'summary' | 'board' | 'docs' | 'attachments' | 'api'
                 const isActive = activeTab === value
