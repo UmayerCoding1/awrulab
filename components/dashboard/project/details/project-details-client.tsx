@@ -13,14 +13,14 @@ import Api from "./api";
 import Development from "./development";
 
 export const ProjectDetailsClient = ({ id }: { id: string }) => {
-  const [activeTab, setActiveTab] = useState<'summary' | 'board' | 'docs' | 'attachments' | 'api'>('summary');
+  const [activeTab, setActiveTab] = useState<'summary' | 'board' | 'docs' | 'attachments' | 'api'>('board');
   const { ProjectData, isLoading } = useProjectById(id);
-  const { summary } = useProjectStore();
+  const { summary,tasks } = useProjectStore();
 
 
   const tabComponentsMap = {
     summary: <Summary setActiveTab={setActiveTab} />,
-    board: <Board />,
+    board: <Board tasks={tasks} />,
     docs: <Docs />,
     attachments: <Attachments />,
     api: <Api />,

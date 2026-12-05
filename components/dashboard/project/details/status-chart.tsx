@@ -63,7 +63,7 @@ export function StatusChart({ chartsData, setActiveTab }: StatusChartProps) {
     const chartData = [
         { status: "To do", value: chartsData.todo, fill: "#f97316" },
         { status: "In progress", value: chartsData.inProgress, fill: "#3b82f6" },
-        { status: "Done", value: chartsData.done, fill: "#10b981" },
+        { status: "Completed", value: chartsData.done, fill: "#10b981" },
         { status: "In review", value: chartsData.inReview, fill: "#a855f7" },
     ]
     return (
