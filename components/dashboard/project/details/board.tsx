@@ -3,7 +3,7 @@ import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { useSensors, useSensor, PointerSensor, KeyboardSensor, DragEndEvent, DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
 import { ITask, useProjectStore } from '@/store/project.store';
 import { DatePicker, getPriorityLabel } from '../add-project-modal';
-import { Plus, Redo2, Undo2 } from 'lucide-react';
+import { Plus, Redo2, Undo2, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DoneIconSvg } from '@/components/svg';
@@ -35,7 +35,7 @@ function Card({ task, onDelete }: { task: ITask; onDelete: (id: string) => void 
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className={`relative flex flex-col cursor-grab touch-none items-start justify-between gap-2 rounded-lg border border-gray-200 bg-white  text-sm text-gray-900 shadow-sm hover:shadow-md ${isDragging ? "z-10 opacity-80 shadow-lg" : ""
+      className={`relative flex flex-col cursor-grab touch-none items-start justify-between gap-2 rounded-lg border border-gray-200 bg-white  text-sm text-gray-900 shadow-sm hover:shadow-md group ${isDragging ? "z-10 opacity-80 shadow-lg" : ""
         }`}
       style={{
         transform: transform ? `translate(${transform.x}px, ${transform.y}px)` : undefined,
@@ -54,6 +54,18 @@ function Card({ task, onDelete }: { task: ITask; onDelete: (id: string) => void 
           <p>{getPriorityLabel(task.priority)}</p>
         </div>
       </div>
+
+      <button
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onDelete(task.id);
+        }}
+        className="absolute top-2 right-2 cursor-pointer hidden group-hover:block"
+      >
+        <X size={16} />
+      </button>
     </div>
   );
 }
@@ -263,27 +275,74 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
 }
 
 const Board = ({ tasks }: { tasks: ITask[] }) => {
-  const [title, setTitle] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor));
   const params = useParams();
-
   const projectId = params.id as string;
+  const { projectRefetch } = useProjectById(projectId);
+  const { showToast } = useToast();
 
 
-  function handleDragEnd({ active, over }: DragEndEvent) {
-    if (!over) return;
-    const status = over.id as Status;
-    // setTasks((prev) => prev.map((t) => (t.id === active.id ? { ...t, status } : t)));
+  async function handleDragEnd({ active, over }: DragEndEvent) {
+    try {
+      if (!over) return;
+      setIsLoading(true);
+      const status = over.id as Status;
+
+      const response: ApiResponse = await axiosInstance.put(`/project/task/${active.id}/status`, {
+        status
+      });
+
+      if (response.success) {
+        showToast({
+          title: "Task status updated successfully",
+          subTitle: "The task status has been updated successfully.",
+          variant: "success",
+          duration: 2000,
+        });
+        projectRefetch();
+      }
+    } catch (error) {
+      console.error(error);
+      showToast({
+        title: "Failed to update task status",
+        subTitle: "An error occurred while updating the task status.",
+        variant: "error",
+        duration: 2000,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
-  function addTask(e: FormEvent) {
-    e.preventDefault();
-    if (!title.trim()) return;
-    // setTasks((prev) => [...prev, { id: crypto.randomUUID(), name: title.trim(), status: "todo" }]);
-    setTitle("");
+  const handleDeleteTask = async (id: string) => {
+     try {
+       setIsLoading(true);
+       const response: ApiResponse = await axiosInstance.delete(`/project/task/${id}`);
+       
+       if (response.success) {
+         showToast({
+           title: "Task deleted successfully",
+           subTitle: "The task has been deleted successfully.",
+           variant: "success",
+           duration: 2000,
+         });
+         projectRefetch();
+       }
+     } catch (error) {
+       console.error(error);
+       showToast({
+         title: "Failed to delete task",
+         subTitle: "An error occurred while deleting the task.",
+         variant: "error",
+         duration: 2000,
+       });
+     } finally {
+       setIsLoading(false);
+     }
   }
 
-  // const deleteTask = (id: string) => setTasks((prev) => prev.filter((t) => t.id !== id));
+  
   return (
     <main className="max-h-150 h-full bg-white p-6 ">
 
@@ -295,9 +354,17 @@ const Board = ({ tasks }: { tasks: ITask[] }) => {
             const items = tasks.filter((t) => t.status === col.id);
             return (
               <Column key={col.id} id={col.id} projectId={projectId} tasks={items} title={`${col.title} (${items.length})`}>
-                {items.map((task: ITask) => (
-                  <Card key={task.id} task={task} onDelete={() => { }} />
-                ))}
+                {isLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  </div>
+                ) : (
+                  items.map((task: ITask) => (
+                    <Card key={task.id} task={task} onDelete={() => {
+                      handleDeleteTask(task.id);
+                    }} />
+                  ))
+                )}
               </Column>
             );
           })}
