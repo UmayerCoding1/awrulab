@@ -30,7 +30,7 @@ export enum ProjectPriority {
 }
 
 
-const getPriorityLabel = (priority: ProjectPriority) => {
+export const getPriorityLabel = (priority: ProjectPriority) => {
     switch (priority) {
         case ProjectPriority.lowest:
             return <div className="flex items-center gap-1">
@@ -404,19 +404,21 @@ interface DatePickerProps {
     value?: Date;
     onChange: (date: Date | undefined) => void;
     placeholder?: string;
+    className?: string;
 }
 
 export function DatePicker({
     value,
     onChange,
     placeholder = "Due Date",
+    className
 }: DatePickerProps) {
     return (
         <Popover>
             <PopoverTrigger>
                 <Button
                     variant="outline"
-                    className="w-full justify-between font-normal min-h-8 h-8"
+                    className={cn(className, "w-full justify-between font-normal min-h-8 h-8")}
                 >
                     <CalendarIcon className="h-4 w-4 opacity-50" />
                     {value ? format(value, "PPP") : placeholder}
