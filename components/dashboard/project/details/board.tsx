@@ -1,13 +1,17 @@
 'use client';
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { useSensors, useSensor, PointerSensor, KeyboardSensor, DragEndEvent, DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
-import { ITask } from '@/store/project.store';
+import { ITask, useProjectStore } from '@/store/project.store';
 import { DatePicker, getPriorityLabel } from '../add-project-modal';
 import { Plus, Redo2, Undo2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DoneIconSvg } from '@/components/svg';
 import { generateBranch } from '..';
+import axiosInstance, { ApiResponse } from '@/lib/axios';
+import { useProjectById } from '@/hooks/useProject';
+import { useToast } from '@/provider/toster-provider';
+import { useParams, useSearchParams } from 'next/navigation';
 
 const COLUMNS = [
   { id: "todo", title: "To Do" },
@@ -67,6 +71,8 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
     dueDate: undefined,
   });
   const formRef = useRef<HTMLDivElement>(null);
+  const { projectRefetch } = useProjectById(projectId);
+  const { showToast } = useToast();
 
 
 
@@ -75,23 +81,93 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
   };
 
 
-  const handleAddTask = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleAddTask = async (e: React.MouseEvent) => {
+    try {
+      e.preventDefault();
+      console.log(projectId);
+      if (!taskFormData.name || !taskFormData.category || !taskFormData.priority || !taskFormData.type) {
+        showToast({
+          title: "Please fill all fields",
+          subTitle: "Please fill all fields",
+          variant: "error",
+          duration: 2000,
+        });
+        return;
+      }
 
-    const branch = generateBranch(
-      taskFormData.type,
-      taskFormData.name,
-      tasks
-    );
-    const taskData = {
-      ...taskFormData,
-      status: id,
-      projectId: projectId,
-      branch: branch
-    };
-    console.log("Adding task:", id);
-    console.log("Task data:", taskData);
-    // setIsAddingTask(false);
+      const branch = generateBranch(
+        taskFormData.type,
+        taskFormData.name,
+        tasks
+      );
+
+      if (!branch) {
+        showToast({
+          title: "Failed to generate branch",
+          subTitle: "Failed to generate branch",
+          variant: "error",
+          duration: 2000,
+        });
+        return;
+      }
+
+      if (!projectId) {
+        showToast({
+          title: "Project ID is required",
+          subTitle: "Project ID is required",
+          variant: "error",
+          duration: 2000,
+        });
+        return;
+      }
+
+      if (!id) {
+        showToast({
+          title: "Status is required",
+          subTitle: "Status is required",
+          variant: "error",
+          duration: 2000,
+        });
+        return;
+      }
+
+      const taskData = {
+        ...taskFormData,
+        status: id,
+        projectId: projectId,
+        branch: branch
+      };
+
+
+      const response: ApiResponse<ITask> = await axiosInstance.post('/project/task', taskData)
+      if (response.success) {
+        showToast({
+          title: "Task created successfully",
+          subTitle: "Task has been created successfully",
+          variant: "success",
+          duration: 2000,
+        });
+        projectRefetch();
+        setIsAddingTask(false);
+      }
+    } catch (error) {
+      console.log(error);
+      showToast({
+        title: "Failed to create task",
+        subTitle: "Failed to create task",
+        variant: "error",
+        duration: 2000,
+      });
+    }
+
+    setTaskFormData({
+      name: "",
+      category: "",
+      priority: "",
+      type: "",
+      dueDate: undefined,
+    });
+
   };
 
   useEffect(() => {
@@ -126,7 +202,7 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
 
       {isAddingTask ? (
         <div ref={formRef} className="border border-neutral-400 bg-white p-2 w-full rounded-lg cursor-pointer flex flex-col gap-2">
-          <Input placeholder="What needs to be done?" className="border-0 shadow-none" value={taskFormData.name} onChange={(e) => handleTaskFormChange('name', e.target.value)} />
+          <Input placeholder="What needs to be done?" className="border-0 shadow-none" value={taskFormData.name} onChange={(e) => handleTaskFormChange('name', e.target.value)} required />
 
           <div className="flex flex-col gap-2">
             <Select value={taskFormData.category} onValueChange={(value) => handleTaskFormChange('category', value as string)}>
@@ -189,6 +265,9 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
 const Board = ({ tasks }: { tasks: ITask[] }) => {
   const [title, setTitle] = useState("");
   const sensors = useSensors(useSensor(PointerSensor), useSensor(KeyboardSensor));
+  const params = useParams();
+
+  const projectId = params.id as string;
 
 
   function handleDragEnd({ active, over }: DragEndEvent) {
@@ -215,7 +294,7 @@ const Board = ({ tasks }: { tasks: ITask[] }) => {
           {COLUMNS.map((col) => {
             const items = tasks.filter((t) => t.status === col.id);
             return (
-              <Column key={col.id} id={col.id} projectId={items[0]?.projectId || ''} tasks={items} title={`${col.title} (${items.length})`}>
+              <Column key={col.id} id={col.id} projectId={projectId} tasks={items} title={`${col.title} (${items.length})`}>
                 {items.map((task: ITask) => (
                   <Card key={task.id} task={task} onDelete={() => { }} />
                 ))}

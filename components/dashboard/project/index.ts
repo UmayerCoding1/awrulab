@@ -52,6 +52,7 @@ const generateBranch = (type: string, name: string, tasks: ITask[]) => {
     const typePrefix = type.charAt(0).toUpperCase();
 
     const namePrefix = name
+        .replace(/[^a-zA-Z0-9\s]/g, "")
         .trim()
         .split(/\s+/)
         .map(word => word.charAt(0).toUpperCase())
@@ -62,7 +63,7 @@ const generateBranch = (type: string, name: string, tasks: ITask[]) => {
     ).length;
 
     return `${typePrefix}${namePrefix}-${taskCount + 1}`;
-}
+};
 export {
     ProjectHeader,
     ProjectClient,
