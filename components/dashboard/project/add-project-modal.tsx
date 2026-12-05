@@ -405,34 +405,39 @@ interface DatePickerProps {
     onChange: (date: Date | undefined) => void;
     placeholder?: string;
     className?: string;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
 }
 
 export function DatePicker({
-    value,
-    onChange,
-    placeholder = "Due Date",
-    className
+  value,
+  onChange,
+  placeholder = "Due Date",
+  className,
+  open,
+  onOpenChange,
 }: DatePickerProps) {
-    return (
-        <Popover>
-            <PopoverTrigger>
-                <Button
-                    variant="outline"
-                    className={cn(className, "w-full justify-between font-normal min-h-8 h-8")}
-                >
-                    <CalendarIcon className="h-4 w-4 opacity-50" />
-                    {value ? format(value, "PPP") : placeholder}
-                </Button>
-            </PopoverTrigger>
+  return (
+    <Popover open={open} onOpenChange={onOpenChange}>
+      <PopoverTrigger>
+        <Button
+          variant="outline"
+          className={cn(className, "w-full justify-between font-normal min-h-8 h-8")}
+        >
+          <CalendarIcon className="h-4 w-4 opacity-50" />
+          {value ? format(value, "P") : placeholder}
+        </Button>
+      </PopoverTrigger>
 
-            <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                    mode="single"
-                    selected={value}
-                    onSelect={onChange}
-                //   initialFocus
-                />
-            </PopoverContent>
-        </Popover>
-    );
+      <PopoverContent className="w-auto p-0" align="start" onPointerDown={(e) => {
+         e.preventDefault()
+      }}>
+        <Calendar
+          mode="single"
+          selected={value}
+          onSelect={onChange}
+        />
+      </PopoverContent>
+    </Popover>
+  );
 }

@@ -1,11 +1,13 @@
 'use client';
-import React, { FormEvent, useRef, useState } from 'react';
+import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { useSensors, useSensor, PointerSensor, KeyboardSensor, DragEndEvent, DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
 import { ITask } from '@/store/project.store';
 import { DatePicker, getPriorityLabel } from '../add-project-modal';
 import { Plus, Redo2, Undo2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DoneIconSvg } from '@/components/svg';
+import { generateBranch } from '..';
 
 const COLUMNS = [
   { id: "todo", title: "To Do" },
@@ -53,28 +55,65 @@ function Card({ task, onDelete }: { task: ITask; onDelete: (id: string) => void 
 }
 
 
-function Column({ id, title, children }: { id: Status; title: string; children: React.ReactNode }) {
+function Column({ id, title, children, projectId, tasks }: { id: Status; title: string; children: React.ReactNode; projectId: string; tasks: ITask[] }) {
   const { setNodeRef, isOver } = useDroppable({ id });
   const [isAddingTask, setIsAddingTask] = useState(false);
-  const [dueDate, setDueDate] = useState<Date | undefined>(undefined);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [taskFormData, setTaskFormData] = useState<{ name: string; category: string; priority: string; type: string; dueDate: Date | undefined; }>({
+    name: "",
+    category: "",
+    priority: "",
+    type: "",
+    dueDate: undefined,
+  });
   const formRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    if (!isAddingTask) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (formRef.current && !formRef.current.contains(event.target as Node)) {
-        setIsAddingTask(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isAddingTask]);
 
-  const handleAddTask = () => {
-    setIsAddingTask(false);
+
+  const handleTaskFormChange = (field: keyof typeof taskFormData, value: string | Date | undefined) => {
+    setTaskFormData(prev => ({ ...prev, [field]: value }));
   };
 
 
+  const handleAddTask = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    const branch = generateBranch(
+      taskFormData.type,
+      taskFormData.name,
+      tasks
+    );
+    const taskData = {
+      ...taskFormData,
+      status: id,
+      projectId: projectId,
+      branch: branch
+    };
+    console.log("Adding task:", id);
+    console.log("Task data:", taskData);
+    // setIsAddingTask(false);
+  };
+
+  useEffect(() => {
+    if (!isAddingTask) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (isDatePickerOpen) return;
+
+      if (
+        formRef.current &&
+        !formRef.current.contains(event.target as Node)
+      ) {
+        setIsAddingTask(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isAddingTask, isDatePickerOpen]);
 
   return (
     <section
@@ -87,13 +126,54 @@ function Column({ id, title, children }: { id: Status; title: string; children: 
 
       {isAddingTask ? (
         <div ref={formRef} className="border border-neutral-400 bg-white p-2 w-full rounded-lg cursor-pointer flex flex-col gap-2">
-          <Input placeholder="What needs to be done?" className="border-0 shadow-none" />
+          <Input placeholder="What needs to be done?" className="border-0 shadow-none" value={taskFormData.name} onChange={(e) => handleTaskFormChange('name', e.target.value)} />
+
+          <div className="flex flex-col gap-2">
+            <Select value={taskFormData.category} onValueChange={(value) => handleTaskFormChange('category', value as string)}>
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent onPointerDown={(e) => e.preventDefault()}>
+                <SelectGroup>
+                  {["design", "frontend", "backend", "api", "database", "ai_agent", "automation", "integration", "testing", "deployment", "documentation"].map((v) => (
+                    <SelectItem key={v} value={v}>{v}</SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+
+            <Select value={taskFormData.type} onValueChange={(value) => handleTaskFormChange('type', value as string)}>
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue placeholder="Type" />
+              </SelectTrigger>
+              <SelectContent onPointerDown={(e) => e.preventDefault()}>
+                <SelectGroup>
+                  {["feature", "bug", "improvement", "research", "maintenance"].map((v) => (
+                    <SelectItem key={v} value={v}>{v}</SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+
+            <Select value={taskFormData.priority} onValueChange={(value) => handleTaskFormChange('priority', value as string)}>
+              <SelectTrigger className="w-full h-8 text-xs">
+                <SelectValue placeholder="Priority" />
+              </SelectTrigger>
+              <SelectContent onPointerDown={(e) => e.preventDefault()}>
+                <SelectGroup>
+                  {["lowest", "low", "medium", "high", "highest", "urgent"].map((v) => (
+                    <SelectItem key={v} value={v}>{v}</SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
 
           <div className="flex items-center justify-between">
-            <DatePicker value={dueDate} onChange={setDueDate} placeholder="" className="border-0 shadow-none " />
+            <DatePicker value={taskFormData.dueDate ? new Date(taskFormData.dueDate) : undefined} onChange={(date) => handleTaskFormChange('dueDate', date)} open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen} placeholder="" className="border-0 shadow-none " />
 
             <div className="bg-primary p-2 rounded-lg">
-              <Redo2 size={13}  className="cursor-pointer rotate-180 self-end text-white" />
+              <Redo2 onClick={handleAddTask} size={13} className="cursor-pointer rotate-180 self-end text-white" />
             </div>
           </div>
         </div>
@@ -135,7 +215,7 @@ const Board = ({ tasks }: { tasks: ITask[] }) => {
           {COLUMNS.map((col) => {
             const items = tasks.filter((t) => t.status === col.id);
             return (
-              <Column key={col.id} id={col.id} title={`${col.title} (${items.length})`}>
+              <Column key={col.id} id={col.id} projectId={items[0]?.projectId || ''} tasks={items} title={`${col.title} (${items.length})`}>
                 {items.map((task: ITask) => (
                   <Card key={task.id} task={task} onDelete={() => { }} />
                 ))}

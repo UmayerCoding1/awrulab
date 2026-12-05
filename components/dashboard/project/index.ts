@@ -1,5 +1,6 @@
 import { ProjectHeader } from './project-header'
 import ProjectClient from './project-client'
+import { ITask } from '@/store/project.store';
 
 export enum ProjectCategory {
     web = 'web',
@@ -46,7 +47,24 @@ export interface IProject {
     updatedAt: Date;
 }
 
+
+const generateBranch = (type: string, name: string, tasks: ITask[]) => {
+    const typePrefix = type.charAt(0).toUpperCase();
+
+    const namePrefix = name
+        .trim()
+        .split(/\s+/)
+        .map(word => word.charAt(0).toUpperCase())
+        .join("");
+
+    const taskCount = tasks.filter(
+        task => task.type === type
+    ).length;
+
+    return `${typePrefix}${namePrefix}-${taskCount + 1}`;
+}
 export {
     ProjectHeader,
     ProjectClient,
+    generateBranch
 }
