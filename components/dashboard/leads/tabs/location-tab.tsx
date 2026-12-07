@@ -103,7 +103,7 @@ export const LocationTab = ({ formData, handleChange }: LocationTabProps) => {
                     </div>
                 </div>
 
-                <div>
+                {/* <div>
                     <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                         Latitude
                     </label>
@@ -129,7 +129,7 @@ export const LocationTab = ({ formData, handleChange }: LocationTabProps) => {
                         placeholder="-122.3999"
                         className="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 outline-none focus:border-primary transition-colors"
                     />
-                </div>
+                </div> */}
             </div>
         </div>
     )

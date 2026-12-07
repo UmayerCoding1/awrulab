@@ -1,22 +1,20 @@
+
 import { getLeadData } from '@/api/lead.api';
 import { LeadEdit } from '@/components/dashboard/leads/edit-lead';
 import { Metadata } from 'next';
-import React from 'react'
+import { notFound } from 'next/navigation';
 
 type Props = {
     params: Promise<{ id: string }>;
 };
 
-
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
-
     const lead = await getLeadData(id);
 
     if (!lead) {
         return {
-            title: "Lead Not Found",
+            title: "Lead Not Found | AwruLab",
             robots: {
                 index: false,
                 follow: false,
@@ -25,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 
     return {
-        title: `Edit ${lead.name} | Awrulab`,
+        title: `Edit ${lead.name} | AwruLab`,
         description: `Edit ${lead.name}'s lead information, contact details, company, budget and project requirements.`,
         robots: {
             index: false,
@@ -34,19 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default async function page({ params }: Props) {
+export default async function Page({ params }: Props) {
     const { id } = await params;
     const lead = await getLeadData(id);
 
     if (!lead) {
-        return {
-            title: "Lead Not Found",
-            description: "The requested lead could not be found.",
-        };
+        notFound();
     }
-    return (
-        <>
-            <LeadEdit lead={lead} />
-        </>
-    )
+
+    return <LeadEdit lead={lead} />;
 }
