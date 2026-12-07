@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Calendar, Plus } from 'lucide-react'
 import { PrimaryButton } from '@/components/primary-button'
+import { playSound } from '@/lib/sound'
 
 export function OverviewHeader() {
     return (
@@ -20,13 +21,13 @@ export function OverviewHeader() {
                     <span>Last 30 Days</span>
                 </div>
                 <Link href="/dashboard/leads">
-                    <PrimaryButton variant="outline" childBtnStyleClass='px-3 '>
+                    <PrimaryButton onClick={() => playSound('tap')} variant="outline" childBtnStyleClass='px-3 '>
                         <Plus size={13} />
                         <span>New Lead</span>
                     </PrimaryButton>
                 </Link>
                 <Link href="/dashboard/projects">
-                    <PrimaryButton childBtnStyleClass='px-3'>
+                    <PrimaryButton onClick={() => playSound('tap')} childBtnStyleClass='px-3'>
                         <Plus size={13} />
                         <span>New Project</span>
                     </PrimaryButton>

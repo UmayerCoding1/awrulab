@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Interval, WeeklyScheduleProps } from "./types";
+import { playSound } from "@/lib/sound";
 
 interface WeeklyScheduleDayRowProps {
   day: WeeklyScheduleProps;
@@ -26,7 +27,10 @@ export function WeeklyScheduleDayRow({
           type="checkbox"
           id={`day-${day.id}`}
           checked={day.isEnabled}
-          onChange={() => onToggleDay(day.id, day.isEnabled)}
+          onChange={() => {
+            playSound(day.isEnabled ? "close" : "open");
+            onToggleDay(day.id, day.isEnabled);
+          }}
           className="size-4 rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-neutral-900 dark:focus:ring-white"
         />
         <label
@@ -70,7 +74,10 @@ export function WeeklyScheduleDayRow({
               {day.intervals.length > 1 && (
                 <button
                   type="button"
-                  onClick={() => onRemoveInterval?.(day.id, interval.id)}
+                  onClick={() => {
+                    playSound("close");
+                    onRemoveInterval?.(day.id, interval.id);
+                  }}
                   className="p-1.5 rounded-md text-neutral-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
                   title="Delete interval"
                 >
@@ -88,7 +95,10 @@ export function WeeklyScheduleDayRow({
             type="button"
             variant="ghost"
             size="xs"
-            onClick={() => onOpenAddInterval(day.id)}
+            onClick={() => {
+              playSound("open");
+              onOpenAddInterval(day.id);
+            }}
             className="flex items-center gap-1 text-[11px] text-neutral-600 dark:text-neutral-400 border border-dashed border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 cursor-pointer"
           >
             <Plus className="size-3" />

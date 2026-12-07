@@ -1,5 +1,6 @@
 import { CalendarCheck, CalendarDays, List } from 'lucide-react'
 import { cn } from "@/lib/utils";
+import { playSound } from '@/lib/sound';
 
 
 
@@ -25,7 +26,10 @@ export default function BookingHeader({ viewMode, setViewMode }: BookingHeaderPr
                 <div className="flex rounded-lg border border-neutral-200 dark:border-neutral-800 p-0.5 bg-neutral-100 dark:bg-neutral-900">
                     <button
                         type="button"
-                        onClick={() => setViewMode("table")}
+                        onClick={() => {
+                            playSound('tap')
+                            setViewMode("table")
+                        }}
                         className={cn(
                             "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
                             viewMode === "table"
@@ -38,7 +42,10 @@ export default function BookingHeader({ viewMode, setViewMode }: BookingHeaderPr
                     </button>
                     <button
                         type="button"
-                        onClick={() => setViewMode("calendar")}
+                        onClick={() => {
+                            playSound('tap')
+                            setViewMode("calendar")
+                        }}
                         className={cn(
                             "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all",
                             viewMode === "calendar"

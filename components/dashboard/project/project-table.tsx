@@ -27,6 +27,7 @@ import { Input } from '@/components/ui/input'
 import useProject from '@/hooks/useProject'
 import { IProject } from '.'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/sound'
 
 type StatusFilter = 'all' | 'active' | 'inactive' | 'overdue'
 
@@ -164,7 +165,10 @@ export function ProjectTable() {
               <button
                 key={filter.key}
                 type="button"
-                onClick={() => setStatusFilter(filter.key)}
+                onClick={() => {
+                  playSound('tap');
+                  setStatusFilter(filter.key)
+                }}
                 className={cn(
                   'relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                   isActive

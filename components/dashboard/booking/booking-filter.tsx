@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { Search } from 'lucide-react'
 import React from 'react'
 import { Input } from '@/components/ui/input'
+import { playSound } from '@/lib/sound'
 
 
 interface BookingFilterProps {
@@ -31,7 +32,10 @@ export const BookingFilter = ({ searchTerm, setSearchTerm, statusFilter, setStat
                     <button
                         key={status}
                         type="button"
-                        onClick={() => setStatusFilter(status)}
+                        onClick={() => {
+                            playSound('tap')
+                            setStatusFilter(status)
+                        }}
                         className={cn(
                             "px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors",
                             statusFilter === status

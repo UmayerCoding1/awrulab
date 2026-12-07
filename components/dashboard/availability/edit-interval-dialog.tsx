@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import axiosInstance, { ApiResponse } from "@/lib/axios";
+import { playSound } from "@/lib/sound";
 
 export interface Interval {
   date: string;
@@ -92,6 +93,7 @@ export function EditIntervalDialog({
         console.log(data.data)
         setError("");
         onOpenChange(false);
+        playSound("success");
         refetch();
       }
     } catch (error: any) {

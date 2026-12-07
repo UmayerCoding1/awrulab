@@ -7,6 +7,7 @@ import { DateOverrideForm } from "./date-override-form";
 import { DateOverrideList } from "./date-override-list";
 import { useToast } from "@/provider/toster-provider";
 import axiosInstance, { ApiResponse } from "@/lib/axios";
+import { playSound } from "@/lib/sound";
 
 export const DateOverrides = () => {
   const [overrideDate, setOverrideDate] = useState<string>("");
@@ -19,6 +20,7 @@ export const DateOverrides = () => {
   const handleOverideSublit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsCreateOverrideLoading(true);
+    playSound("tap");
     const payload = {
       date: overrideDate,
       isUnavailable: overrideUnavailable,
@@ -36,6 +38,7 @@ export const DateOverrides = () => {
     try {
       const data: ApiResponse = await axiosInstance.post('/availability/date-override', payload);
       if (data.success) {
+        playSound("success");
         refetch()
         setOverrideDate("")
         setOverrideUnavailable(true)

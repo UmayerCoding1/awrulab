@@ -19,6 +19,7 @@ import { Calendar } from '@/components/ui/calendar'
 import { format } from "date-fns";
 import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer'
 import { Lead } from '@/lib/lead-mock-data'
+import { playSound } from '@/lib/sound'
 
 export enum ProjectPriority {
     lowest = 'lowest',
@@ -378,13 +379,16 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                         <PrimaryButton
                             type="button"
                             variant="outline"
-                            onClick={() => openAddProjectModal(false)}
+                            onClick={() => {
+                                playSound('tap');
+                                openAddProjectModal(false);
+                            }}
                             className='min-h-8 h-8 rounded-md' childBtnStyleClass='rounded-md'
                         >
                             Cancel
                         </PrimaryButton>
 
-                        <PrimaryButton type="submit" className='min-h-8 h-8 rounded-md' childBtnStyleClass='rounded-md'>
+                        <PrimaryButton onClick={() => playSound('tap')} type="submit" className='min-h-8 h-8 rounded-md' childBtnStyleClass='rounded-md'>
                             Create
                         </PrimaryButton>
                     </div>

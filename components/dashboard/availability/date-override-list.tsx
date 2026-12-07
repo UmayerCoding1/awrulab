@@ -10,6 +10,7 @@ import { useState } from "react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { PrimaryButton } from "@/components/primary-button";
 import { Button } from "@/components/ui/button";
+import { playSound } from "@/lib/sound";
 
 interface DateOverrideListProps {
   overrides: DateOverrideType[];
@@ -29,6 +30,7 @@ export function DateOverrideList({
       const data: ApiResponse = await axiosInstance.delete(`/availability/date-override/${id}`);
 
       if (data.success) {
+        
         showToast({
           title: "Delete Date Override",
           subTitle: `Override deleted successfully`,
@@ -37,6 +39,7 @@ export function DateOverrideList({
         });
         refetch();
         setIsLoading(false)
+        playSound("close");
       }
 
     } catch (error: any) {

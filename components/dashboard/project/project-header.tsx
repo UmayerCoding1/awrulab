@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { FolderKanban, Plus } from 'lucide-react'
 import { PrimaryButton } from '@/components/primary-button'
 import useProject from '@/hooks/useProject'
+import { playSound } from '@/lib/sound'
 
 interface ProjectHeaderProps {
   onAddProject?: () => void
@@ -43,7 +44,10 @@ export const ProjectHeader = ({ onAddProject }: ProjectHeaderProps) => {
       <PrimaryButton
         className="h-10 min-h-10 rounded-lg text-sm shrink-0"
         childBtnStyleClass="rounded-lg px-4"
-        onClick={onAddProject}
+        onClick={() => {
+          playSound('tap');
+          onAddProject?.();
+        }}
       >
         <Plus className="size-4" />
         <span>Add Project</span>

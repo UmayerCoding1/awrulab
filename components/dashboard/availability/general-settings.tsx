@@ -6,6 +6,7 @@ import { Clock, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AvailabilitySettings } from "@/moke-data/booking-data";
 import { durations, timezones } from "./types";
+import { playSound } from "@/lib/sound";
 
 interface GeneralSettingsProps {
   settings: AvailabilitySettings | null;
@@ -51,7 +52,10 @@ export function GeneralSettings({
         </Label>
         <select
           value={settings?.timezone || ""}
-          onChange={(e) => onTimezoneChange?.(e.target.value)}
+          onChange={(e) => {
+            playSound("select");
+            onTimezoneChange?.(e.target.value);
+          }}
           className="w-full h-9 px-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs font-medium outline-none focus:border-neutral-400 dark:focus:border-neutral-600"
         >
           {timezones.map((tz) => (
