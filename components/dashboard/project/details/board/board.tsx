@@ -12,7 +12,7 @@ import {
   type DragStartEvent,
 } from '@dnd-kit/core'
 import { Loader2, Search, X } from 'lucide-react'
-import { useParams } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { ITask } from '@/store/project.store'
 import axiosInstance, { ApiResponse } from '@/lib/axios'
 import { useProjectById } from '@/hooks/useProject'
@@ -22,13 +22,12 @@ import { Card as CardUI } from '@/components/ui/card'
 import { COLUMNS, type Status } from './board-constants'
 import { BoardColumn } from './board-column'
 import { TaskCard, TaskCardContent } from './task-card'
-import { TaskDetailsModal } from './task-details-modal'
 
 export function Board({ tasks }: { tasks: ITask[] }) {
+  const router = useRouter()
   const [isUpdating, setIsUpdating] = useState(false)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null)
-  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -54,11 +53,6 @@ export function Board({ tasks }: { tasks: ITask[] }) {
   const activeTask = useMemo(
     () => tasks.find((task) => task.id === activeTaskId) ?? null,
     [tasks, activeTaskId]
-  )
-
-  const selectedTask = useMemo(
-    () => tasks.find((task) => task.id === selectedTaskId) ?? null,
-    [tasks, selectedTaskId]
   )
 
   const updateTaskStatus = async (taskId: string, targetStatus: Status) => {
@@ -121,9 +115,6 @@ export function Board({ tasks }: { tasks: ITask[] }) {
           variant: 'success',
           duration: 2000,
         })
-        if (selectedTaskId === id) {
-          setSelectedTaskId(null)
-        }
         projectRefetch()
       }
     } catch {
@@ -157,7 +148,7 @@ export function Board({ tasks }: { tasks: ITask[] }) {
             )}
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Drag tasks between stages or click any card to view full task details.
+            Drag tasks between stages or click any card to open its task details page.
           </p>
         </div>
 
@@ -207,7 +198,11 @@ export function Board({ tasks }: { tasks: ITask[] }) {
                     key={task.id}
                     task={task}
                     isDeleting={deletingId === task.id}
-                    onSelect={(clickedTask) => setSelectedTaskId(clickedTask.id)}
+                    onSelect={(clickedTask) =>
+                      router.push(
+                        `/dashboard/projects/${projectId}/tasks/${clickedTask.id}`
+                      )
+                    }
                     onDelete={handleDeleteTask}
                   />
                 ))}
@@ -224,19 +219,6 @@ export function Board({ tasks }: { tasks: ITask[] }) {
           ) : null}
         </DragOverlay>
       </DndContext>
-
-      <TaskDetailsModal
-        key={selectedTask?.id ?? 'none'}
-        task={selectedTask}
-        open={Boolean(selectedTask)}
-        isUpdatingStatus={isUpdating}
-        isDeleting={Boolean(selectedTask && deletingId === selectedTask.id)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedTaskId(null)
-        }}
-        onStatusChange={updateTaskStatus}
-        onDelete={handleDeleteTask}
-      />
     </main>
   )
 }
