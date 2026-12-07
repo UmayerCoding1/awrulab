@@ -99,7 +99,7 @@ export function TaskDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl p-0 overflow-hidden gap-0">
+      <DialogContent className="sm:max-w-2xl max-w-7xl w-full p-0 gap-0 ">
         {task.cover && (
           <div className="h-44 w-full overflow-hidden border-b border-border bg-neutral-100 dark:bg-neutral-800">
             <img
@@ -304,7 +304,7 @@ export function TaskDetailsModal({
               ) : (
                 <Trash2 className="size-3.5" />
               )}
-              <span>Delete Task</span>
+              <span>Delete Tasks</span>
             </Button>
 
             <Button

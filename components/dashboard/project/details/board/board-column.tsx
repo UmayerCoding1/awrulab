@@ -37,12 +37,12 @@ export function BoardColumn({
     <section
       ref={setNodeRef}
       className={cn(
-        'flex flex-col min-w-72 flex-1 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/50 transition-colors',
+        'flex flex-col min-w-72 h-125 flex-1 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/50 transition-colors overflow-hidden',
         isOver &&
           'border-primary/50 bg-primary/5 dark:bg-primary/10 ring-1 ring-primary/20'
       )}
     >
-      <div className="flex items-center justify-between gap-2 px-3.5 py-3 border-b border-border/50">
+      <div className="flex shrink-0 items-center justify-between gap-2 px-3.5 py-3 border-b border-border/50">
         <div className="flex items-center gap-2 min-w-0">
           <span className={cn('h-2 w-2 rounded-full shrink-0', dotClass)} />
           <h3 className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 truncate">
@@ -64,7 +64,7 @@ export function BoardColumn({
         </Button>
       </div>
 
-      <div className="flex flex-col gap-2.5 p-3 max-h-[calc(100vh-19rem)] min-h-40 overflow-y-auto scrollbar-hide">
+      <div className="flex flex-1 min-h-0 flex-col gap-2.5 p-3 overflow-y-scroll scrollbar-hide">
         {itemCount === 0 && !isAddingTask ? (
           <div className="rounded-lg border border-dashed border-neutral-200 dark:border-neutral-800 py-8 px-3 text-center">
             <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">

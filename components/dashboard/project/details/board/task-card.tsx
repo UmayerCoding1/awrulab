@@ -31,13 +31,18 @@ export function TaskCardContent({
         <img
           src={task.cover}
           alt={task.name}
-          className="h-32 w-full object-cover border-b border-border/50"
+          className="h-14 w-full shrink-0 object-cover border-b border-border/50"
         />
       )}
 
-      <CardContent className="p-3.5 gap-2.5 w-full">
+      <CardContent className="p-3.5 gap-2 w-full flex-1 min-h-0 justify-between">
         <div className="flex items-start justify-between gap-2">
-          <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100 leading-snug line-clamp-2">
+          <p
+            className={cn(
+              'text-sm font-medium text-neutral-900 dark:text-neutral-100 leading-snug',
+              task.cover ? 'line-clamp-1' : 'line-clamp-2'
+            )}
+          >
             {task.name}
           </p>
           {!isOverlay && onDelete && (
@@ -130,7 +135,7 @@ export function TaskCard({
       {...attributes}
       onClick={() => onSelect(task)}
       className={cn(
-        'group relative flex flex-col gap-0 py-0 cursor-pointer active:cursor-grabbing touch-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs transition-all hover:border-blue-300 dark:hover:border-blue-700/70 hover:shadow-sm',
+        'group relative shrink-0 h-40 flex flex-col gap-0 py-0 overflow-hidden cursor-pointer active:cursor-grabbing touch-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs transition-all hover:border-blue-300 dark:hover:border-blue-700/70 hover:shadow-sm',
         isDragging && 'opacity-35 border-dashed shadow-none',
         isDeleting && 'opacity-60 pointer-events-none'
       )}
