@@ -7,7 +7,7 @@ import {
   getFileTypeLabel,
   isPreviewableImage,
 } from '@/lib/project-docs-mock'
-import { DocFileIcon } from './doc-file-icon'
+import { AttachmentFileIcon } from './attachment-file-icon'
 import { FileContextMenu } from './file-context-menu'
 import type { DocFile } from '@/types/project-docs'
 
@@ -58,7 +58,7 @@ export function FileCard({
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <DocFileIcon mimeType={file.mimeType} fileName={file.name} size="lg" />
+          <AttachmentFileIcon mimeType={file.mimeType} fileName={file.name} size="lg" />
         )}
 
         <div className="absolute top-2 right-2 rounded-md bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs shadow-xs">

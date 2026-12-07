@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { formatFileSize, getFileTypeLabel } from '@/lib/project-docs-mock'
-import { DocFileIcon } from './doc-file-icon'
+import { AttachmentFileIcon } from './attachment-file-icon'
 import type { DocFile } from '@/types/project-docs'
 
 interface FileDetailsDialogProps {
@@ -55,11 +55,11 @@ export function FileDetailsDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-3 pr-6">
-            <DocFileIcon mimeType={file.mimeType} fileName={file.name} size="md" />
+            <AttachmentFileIcon mimeType={file.mimeType} fileName={file.name} size="md" />
             <div className="min-w-0">
               <DialogTitle className="truncate text-base">{file.name}</DialogTitle>
               <DialogDescription className="text-xs">
-                Document metadata and properties
+                Attachment metadata and properties
               </DialogDescription>
             </div>
           </div>

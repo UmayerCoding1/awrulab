@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
-interface DocsEmptyStateProps {
+interface AttachmentsEmptyStateProps {
   variant: 'empty-folder' | 'no-results' | 'error'
   onNewFolder?: () => void
   onUploadFiles?: () => void
@@ -21,14 +21,14 @@ interface DocsEmptyStateProps {
   errorMessage?: string
 }
 
-export function DocsEmptyState({
+export function AttachmentsEmptyState({
   variant,
   onNewFolder,
   onUploadFiles,
   onClearFilters,
   onRetry,
   errorMessage,
-}: DocsEmptyStateProps) {
+}: AttachmentsEmptyStateProps) {
   if (variant === 'error') {
     return (
       <Card className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs gap-0 py-0">
@@ -37,7 +37,7 @@ export function DocsEmptyState({
             <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400" />
           </div>
           <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-            Unable to load documents
+            Unable to load attachments
           </h3>
           <p className="mt-1 text-xs text-muted-foreground max-w-72">
             {errorMessage || 'An unexpected error occurred while loading this folder.'}
@@ -98,7 +98,7 @@ export function DocsEmptyState({
           This folder is empty
         </h3>
         <p className="mt-1 text-xs text-muted-foreground max-w-72">
-          Drag and drop files anywhere here, upload documents, or create a subfolder to organize assets.
+          Drag and drop files anywhere here, upload attachments, or create a subfolder to organize assets.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {onNewFolder && (
@@ -130,7 +130,7 @@ export function DocsEmptyState({
   )
 }
 
-export function DocsLoadingSkeleton({ viewMode }: { viewMode: 'grid' | 'list' }) {
+export function AttachmentsLoadingSkeleton({ viewMode }: { viewMode: 'grid' | 'list' }) {
   if (viewMode === 'list') {
     return (
       <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden">

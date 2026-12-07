@@ -533,7 +533,7 @@ export function useDeleteProjectFile(projectId: string) {
       })
       showToast({
         title: 'File deleted',
-        subTitle: 'The document has been removed.',
+        subTitle: 'The attachment has been removed.',
         variant: 'success',
         duration: 2000,
       })

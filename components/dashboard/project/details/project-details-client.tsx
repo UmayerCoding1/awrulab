@@ -7,13 +7,12 @@ import { useState } from "react";
 import { useProjectStore } from "@/store/project.store";
 import Summary from "./summary";
 import Board from "./board";
-import Docs from "./docs";
 import Attachments from "./attachments";
 import Api from "./api";
 import Development from "./development";
 
 export const ProjectDetailsClient = ({ id }: { id: string }) => {
-  const [activeTab, setActiveTab] = useState<'summary' | 'board' | 'docs' | 'attachments' | 'api'>('board');
+  const [activeTab, setActiveTab] = useState<'summary' | 'board' | 'attachments' | 'api' | 'development'>('board');
   const { ProjectData, isLoading } = useProjectById(id);
   const { summary,tasks } = useProjectStore();
 
@@ -21,8 +20,7 @@ export const ProjectDetailsClient = ({ id }: { id: string }) => {
   const tabComponentsMap = {
     summary: <Summary setActiveTab={setActiveTab} />,
     board: <Board tasks={tasks} />,
-    docs: <Docs projectId={id} />,
-    attachments: <Attachments />,
+    attachments: <Attachments projectId={id} />,
     api: <Api />,
     development: <Development />,
   }

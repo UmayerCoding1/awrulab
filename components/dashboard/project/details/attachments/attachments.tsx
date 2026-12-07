@@ -21,11 +21,14 @@ import {
   useRenameFolder,
   useRenameProjectFile,
 } from '@/hooks/useProjectDocs'
-import { DocsHeader } from './docs-header'
-import { DocsToolbar } from './docs-toolbar'
-import { DocsGrid } from './docs-grid'
-import { DocsList } from './docs-list'
-import { DocsEmptyState, DocsLoadingSkeleton } from './docs-empty-state'
+import { AttachmentsHeader } from './attachments-header'
+import { AttachmentsToolbar } from './attachments-toolbar'
+import { AttachmentsGrid } from './attachments-grid'
+import { AttachmentsList } from './attachments-list'
+import {
+  AttachmentsEmptyState,
+  AttachmentsLoadingSkeleton,
+} from './attachments-empty-state'
 import { CreateFolderDialog } from './create-folder-dialog'
 import { FileUploadDialog } from './file-upload-dialog'
 import { RenameDialog } from './rename-dialog'
@@ -42,7 +45,7 @@ import type {
   DocViewMode,
 } from '@/types/project-docs'
 
-interface DocsProps {
+interface AttachmentsProps {
   projectId?: string
 }
 
@@ -53,7 +56,7 @@ type TargetItem =
 const EMPTY_FOLDERS: DocFolder[] = []
 const EMPTY_FILES: DocFile[] = []
 
-export function Docs({ projectId: propProjectId }: DocsProps) {
+export function Attachments({ projectId: propProjectId }: AttachmentsProps) {
   const params = useParams()
   const projectId = propProjectId || (params?.id as string) || 'default-project'
   const { showToast } = useToast()
@@ -93,10 +96,10 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
   const allFolders = foldersQuery.data ?? EMPTY_FOLDERS
   const allFiles = filesQuery.data ?? EMPTY_FILES
   const breadcrumbs = contentsQuery.data?.breadcrumbs ?? [
-    { id: null, name: 'Project Docs' },
+    { id: null, name: 'Project Attachments' },
   ]
   const currentFolderName =
-    contentsQuery.data?.folder?.name ?? 'Project Docs'
+    contentsQuery.data?.folder?.name ?? 'Project Attachments'
 
   const hasSearch = searchQuery.trim().length > 0
   const hasFilters = hasSearch || fileTypeFilter !== 'all'
@@ -183,7 +186,7 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
   const handleCopyFileLink = async (file: DocFile) => {
     const shareUrl =
       typeof window !== 'undefined'
-        ? `${window.location.origin}/dashboard/projects/${projectId}?doc=${file.id}`
+        ? `${window.location.origin}/dashboard/projects/${projectId}?attachment=${file.id}`
         : file.url
 
     try {
@@ -207,7 +210,7 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
   }
 
   const detailsLocationPath = useMemo(() => {
-    if (!detailsFile) return 'Project Docs'
+    if (!detailsFile) return 'Project Attachments'
     return buildBreadcrumbTrail(allFolders, detailsFile.folderId)
       .map((item) => item.name)
       .join(' / ')
@@ -257,14 +260,14 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
         </div>
       )}
 
-      <DocsHeader
+      <AttachmentsHeader
         totalFolders={allFolders.length}
         totalFiles={allFiles.length}
         onNewFolder={() => setCreateFolderOpen(true)}
         onUploadFiles={() => setUploadDialogOpen(true)}
       />
 
-      <DocsToolbar
+      <AttachmentsToolbar
         breadcrumbs={breadcrumbs}
         onNavigate={(folderId) => {
           setCurrentFolderId(folderId)
@@ -285,9 +288,9 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
       />
 
       {isLoading ? (
-        <DocsLoadingSkeleton viewMode={viewMode} />
+        <AttachmentsLoadingSkeleton viewMode={viewMode} />
       ) : isError ? (
-        <DocsEmptyState
+        <AttachmentsEmptyState
           variant="error"
           errorMessage={
             contentsQuery.error instanceof Error
@@ -297,7 +300,7 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
           onRetry={() => contentsQuery.refetch()}
         />
       ) : isEmpty ? (
-        <DocsEmptyState
+        <AttachmentsEmptyState
           variant={hasFilters ? 'no-results' : 'empty-folder'}
           onNewFolder={() => setCreateFolderOpen(true)}
           onUploadFiles={() => setUploadDialogOpen(true)}
@@ -307,7 +310,7 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
           }}
         />
       ) : viewMode === 'grid' ? (
-        <DocsGrid
+        <AttachmentsGrid
           folders={visibleFolders}
           files={visibleFiles}
           onOpenFolder={(folder) => {
@@ -332,7 +335,7 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
           onDeleteFile={(file) => setDeleteTarget({ kind: 'file', item: file })}
         />
       ) : (
-        <DocsList
+        <AttachmentsList
           folders={visibleFolders}
           files={visibleFiles}
           sortField={sortField}
@@ -485,4 +488,4 @@ export function Docs({ projectId: propProjectId }: DocsProps) {
   )
 }
 
-export default Docs
+export default Attachments

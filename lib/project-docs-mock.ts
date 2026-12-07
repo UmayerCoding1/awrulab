@@ -137,7 +137,7 @@ export function buildBreadcrumbTrail(
   folders: DocFolder[],
   currentFolderId: string | null
 ): DocBreadcrumbItem[] {
-  const trail: DocBreadcrumbItem[] = [{ id: null, name: 'Project Docs' }]
+  const trail: DocBreadcrumbItem[] = [{ id: null, name: 'Project Attachments' }]
   if (!currentFolderId) return trail
 
   const byId = new Map(folders.map((folder) => [folder.id, folder]))

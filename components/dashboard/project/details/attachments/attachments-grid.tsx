@@ -5,7 +5,7 @@ import { FolderCard } from './folder-card'
 import { FileCard } from './file-card'
 import type { DocFile, DocFolder } from '@/types/project-docs'
 
-interface DocsGridProps {
+interface AttachmentsGridProps {
   folders: DocFolder[]
   files: DocFile[]
   onOpenFolder: (folder: DocFolder) => void
@@ -21,7 +21,7 @@ interface DocsGridProps {
   onDeleteFile: (file: DocFile) => void
 }
 
-export function DocsGrid({
+export function AttachmentsGrid({
   folders,
   files,
   onOpenFolder,
@@ -35,7 +35,7 @@ export function DocsGrid({
   onRenameFile,
   onMoveFile,
   onDeleteFile,
-}: DocsGridProps) {
+}: AttachmentsGridProps) {
   return (
     <div className="space-y-6">
       {folders.length > 0 && (

@@ -22,7 +22,7 @@ import {
 import { cn } from '@/lib/utils'
 
 interface SummaryProps {
-  setActiveTab: (tab: 'summary' | 'board' | 'docs' | 'attachments' | 'api') => void
+  setActiveTab: (tab: 'summary' | 'board' | 'attachments' | 'api' | 'development') => void
 }
 
 interface StatCardItem {

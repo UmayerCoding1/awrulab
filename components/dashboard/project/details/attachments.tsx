@@ -1,9 +1,14 @@
-import React from 'react'
+'use client'
 
-const Attachments = () => {
-  return (
-    <div>Attachments</div>
-  )
+import React from 'react'
+import { Attachments as ProjectAttachments } from './attachments/attachments'
+
+interface AttachmentsProps {
+  projectId?: string
+}
+
+const Attachments = ({ projectId }: AttachmentsProps) => {
+  return <ProjectAttachments projectId={projectId} />
 }
 
 export default Attachments

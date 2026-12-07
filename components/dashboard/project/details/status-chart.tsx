@@ -55,7 +55,7 @@ interface StatusChartProps {
         done: number,
         inReview: number,
     }
-    setActiveTab: (tab: 'summary' | 'board' | 'docs' | 'attachments' | 'api') => void;
+    setActiveTab: (tab: 'summary' | 'board' | 'attachments' | 'api' | 'development') => void;
 }
 
 export function StatusChart({ chartsData, setActiveTab }: StatusChartProps) {

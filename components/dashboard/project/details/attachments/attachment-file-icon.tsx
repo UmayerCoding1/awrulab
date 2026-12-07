@@ -55,19 +55,19 @@ const CATEGORY_STYLES: Record<DocFileCategory, CategoryStyle> = {
   },
 }
 
-interface DocFileIconProps {
+interface AttachmentFileIconProps {
   mimeType: string
   fileName?: string
   size?: 'sm' | 'md' | 'lg'
   className?: string
 }
 
-export function DocFileIcon({
+export function AttachmentFileIcon({
   mimeType,
   fileName = '',
   size = 'md',
   className,
-}: DocFileIconProps) {
+}: AttachmentFileIconProps) {
   const category = getFileCategory(mimeType, fileName)
   const style = CATEGORY_STYLES[category]
   const Icon = style.icon

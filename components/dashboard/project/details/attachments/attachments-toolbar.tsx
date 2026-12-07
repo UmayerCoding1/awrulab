@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { DocsBreadcrumb } from './docs-breadcrumb'
+import { AttachmentsBreadcrumb } from './attachments-breadcrumb'
 import type {
   DocBreadcrumbItem,
   DocFileCategory,
@@ -28,7 +28,7 @@ import type {
 } from '@/types/project-docs'
 import { cn } from '@/lib/utils'
 
-interface DocsToolbarProps {
+interface AttachmentsToolbarProps {
   breadcrumbs: DocBreadcrumbItem[]
   onNavigate: (folderId: string | null) => void
   searchQuery: string
@@ -66,7 +66,7 @@ const SORT_OPTIONS: {
   { value: 'size-asc', label: 'Smallest first', field: 'size', order: 'asc' },
 ]
 
-export function DocsToolbar({
+export function AttachmentsToolbar({
   breadcrumbs,
   onNavigate,
   searchQuery,
@@ -78,13 +78,13 @@ export function DocsToolbar({
   onSortChange,
   viewMode,
   onViewModeChange,
-}: DocsToolbarProps) {
+}: AttachmentsToolbarProps) {
   const currentSortValue = `${sortField}-${sortOrder}`
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 shadow-xs">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <DocsBreadcrumb items={breadcrumbs} onNavigate={onNavigate} />
+        <AttachmentsBreadcrumb items={breadcrumbs} onNavigate={onNavigate} />
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 sm:flex-none sm:w-56 min-w-44">

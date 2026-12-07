@@ -1,7 +1,6 @@
 'use client';
 import React, { useState } from 'react';
 import { CodeXml, Columns3, Folder, Globe, LucideIcon } from 'lucide-react'
-import { FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'motion/react';
 
@@ -15,23 +14,23 @@ const navItems: { label: string, icon: LucideIcon }[] = [
         icon: Columns3
     },
     {
-        label: "Docs",
-        icon: FileText
+        label: "Attachments",
+        icon: Folder
     },
     {
         label: "API",
         icon: CodeXml
     },
     {
-        label: "Attachments",
-        icon: Folder
+        label: "Development",
+        icon: Columns3
     }
 ];
 
 
 interface ProjectDetailsNavProps {
-    activeTab: 'summary' | 'board' | 'docs' | 'attachments' | 'api';
-    setActiveTab: (tab: 'summary' | 'board' | 'docs' | 'attachments' | 'api') => void;
+    activeTab: 'summary' | 'board' | 'attachments' | 'api' | 'development';
+    setActiveTab: (tab: 'summary' | 'board' | 'attachments' | 'api' | 'development') => void;
 }
 
 const ProjectDetailsNav = ({ activeTab, setActiveTab }: ProjectDetailsNavProps) => {
@@ -39,7 +38,7 @@ const ProjectDetailsNav = ({ activeTab, setActiveTab }: ProjectDetailsNavProps) 
     return (
         <div className="flex gap-8  px-3">
             {navItems.map((item) => {
-                const value = item.label.toLowerCase() as 'summary' | 'board' | 'docs' | 'attachments' | 'api'
+                const value = item.label.toLowerCase() as 'summary' | 'board' | 'attachments' | 'api' | 'development'
                 const isActive = activeTab === value
 
                 return (

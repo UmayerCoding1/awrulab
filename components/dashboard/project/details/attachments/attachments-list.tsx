@@ -16,7 +16,7 @@ import {
   getFileTypeLabel,
   isPreviewableImage,
 } from '@/lib/project-docs-mock'
-import { DocFileIcon } from './doc-file-icon'
+import { AttachmentFileIcon } from './attachment-file-icon'
 import { FileContextMenu, FolderContextMenu } from './file-context-menu'
 import type {
   DocFile,
@@ -25,7 +25,7 @@ import type {
   DocSortOrder,
 } from '@/types/project-docs'
 
-interface DocsListProps {
+interface AttachmentsListProps {
   folders: DocFolder[]
   files: DocFile[]
   sortField: DocSortField
@@ -66,7 +66,7 @@ function formatModifiedDate(value: string): string {
   return isValid(date) ? format(date, 'MMM d, yyyy') : '—'
 }
 
-export function DocsList({
+export function AttachmentsList({
   folders,
   files,
   sortField,
@@ -83,7 +83,7 @@ export function DocsList({
   onRenameFile,
   onMoveFile,
   onDeleteFile,
-}: DocsListProps) {
+}: AttachmentsListProps) {
   return (
     <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs overflow-hidden">
       <Table>
@@ -191,7 +191,7 @@ export function DocsList({
                         className="h-8 w-8 shrink-0 rounded-lg object-cover border border-border/60"
                       />
                     ) : (
-                      <DocFileIcon
+                      <AttachmentFileIcon
                         mimeType={file.mimeType}
                         fileName={file.name}
                         size="sm"

@@ -111,7 +111,7 @@ export function MoveDialog({
           >
             <span className="flex items-center gap-2">
               <Home className="size-3.5 shrink-0" />
-              <span>Project Docs (Root)</span>
+              <span>Project Attachments (Root)</span>
             </span>
             {selectedFolderId === null && <Check className="size-3.5 text-primary" />}
           </button>

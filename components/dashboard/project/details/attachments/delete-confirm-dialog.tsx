@@ -46,8 +46,8 @@ export function DeleteConfirmDialog({
             Are you sure you want to delete{' '}
             <span className="font-medium text-foreground">{itemName}</span>?{' '}
             {itemKind === 'folder'
-              ? 'All nested folders and documents inside it will also be permanently removed.'
-              : 'This document will be permanently removed from the project.'}
+              ? 'All nested folders and attachments inside it will also be permanently removed.'
+              : 'This attachment will be permanently removed from the project.'}
           </DialogDescription>
         </DialogHeader>
 

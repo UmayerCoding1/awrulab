@@ -17,7 +17,7 @@ import {
   isPreviewableImage,
   isPreviewablePdf,
 } from '@/lib/project-docs-mock'
-import { DocFileIcon } from './doc-file-icon'
+import { AttachmentFileIcon } from './attachment-file-icon'
 import type { DocFile } from '@/types/project-docs'
 
 interface FilePreviewDialogProps {
@@ -66,7 +66,7 @@ export function FilePreviewDialog({
             />
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-8 space-y-3">
-              <DocFileIcon
+              <AttachmentFileIcon
                 mimeType={file.mimeType}
                 fileName={file.name}
                 size="lg"
@@ -76,7 +76,7 @@ export function FilePreviewDialog({
                   Preview unavailable for {typeLabel} files
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground max-w-sm">
-                  Download this document to open it in its native application.
+                  Download this attachment to open it in its native application.
                 </p>
               </div>
               <Button

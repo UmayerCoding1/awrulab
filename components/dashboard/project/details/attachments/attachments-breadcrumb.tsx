@@ -5,12 +5,12 @@ import { ChevronRight, Home } from 'lucide-react'
 import type { DocBreadcrumbItem } from '@/types/project-docs'
 import { cn } from '@/lib/utils'
 
-interface DocsBreadcrumbProps {
+interface AttachmentsBreadcrumbProps {
   items: DocBreadcrumbItem[]
   onNavigate: (folderId: string | null) => void
 }
 
-export function DocsBreadcrumb({ items, onNavigate }: DocsBreadcrumbProps) {
+export function AttachmentsBreadcrumb({ items, onNavigate }: AttachmentsBreadcrumbProps) {
   return (
     <nav
       aria-label="Folder navigation"

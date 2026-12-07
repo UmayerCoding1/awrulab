@@ -4,7 +4,7 @@ import React from 'react'
 import { CheckCircle2, RefreshCw, X, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatFileSize, getFileTypeLabel } from '@/lib/project-docs-mock'
-import { DocFileIcon } from './doc-file-icon'
+import { AttachmentFileIcon } from './attachment-file-icon'
 import type { UploadQueueItem } from '@/types/project-docs'
 import { cn } from '@/lib/utils'
 
@@ -38,7 +38,7 @@ export function UploadProgress({
           >
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <DocFileIcon
+                <AttachmentFileIcon
                   mimeType={item.mimeType}
                   fileName={item.name}
                   size="sm"
