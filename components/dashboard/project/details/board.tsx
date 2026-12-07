@@ -3,9 +3,11 @@ import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { useSensors, useSensor, PointerSensor, KeyboardSensor, DragEndEvent, DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
 import { ITask, useProjectStore } from '@/store/project.store';
 import { DatePicker, getPriorityLabel } from '../add-project-modal';
-import { Plus, Redo2, Undo2, X } from 'lucide-react';
+import { Plus, Redo2, Trash2, Undo2, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { Card as CardUI, CardContent } from '@/components/ui/card';
 import { DoneIconSvg } from '@/components/svg';
 import { generateBranch } from '..';
 import axiosInstance, { ApiResponse } from '@/lib/axios';
@@ -31,11 +33,11 @@ function Card({ task, onDelete }: { task: ITask; onDelete: (id: string) => void 
   });
 
   return (
-    <div
+    <CardUI
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className={`relative flex flex-col cursor-grab touch-none items-start justify-between gap-2 rounded-lg border border-gray-200 bg-white  text-sm text-gray-900 shadow-sm hover:shadow-md group ${isDragging ? "z-10 opacity-80 shadow-lg" : ""
+      className={`relative flex flex-col cursor-grab touch-none items-start justify-between gap-2 group ${isDragging ? "z-10 opacity-80 shadow-lg" : ""
         }`}
       style={{
         transform: transform ? `translate(${transform.x}px, ${transform.y}px)` : undefined,
@@ -44,29 +46,31 @@ function Card({ task, onDelete }: { task: ITask; onDelete: (id: string) => void 
       {task.cover && (
         <img src={task.cover} alt={task.name} className="h-40 w-full rounded-t-lg object-cover" />
       )}
-      <div className="px-2 py-3 space-y-2">
-        <p className="text-[11px] font-semibold text-gray-900">{task.name}</p>
-        <p className='text-[10px] text-gray-500'>{new Date(task.createdAt).toLocaleDateString()}</p>
+      <CardContent className="px-2 py-3 space-y-2 w-full">
+        <p className="text-sm font-medium text-card-foreground">{task.name}</p>
+        <p className='text-xs text-muted-foreground'>{new Date(task.createdAt).toLocaleDateString()}</p>
 
 
         <div className="flex items-center justify-between ">
-          <p className='text-[10px] font-medium border inline-block px-2 py-1 rounded'>{task.branch}</p>
+          <p className='text-xs font-medium border inline-block px-2 py-1 rounded bg-accent text-accent-foreground'>{task.branch}</p>
           <p>{getPriorityLabel(task.priority)}</p>
         </div>
-      </div>
+      </CardContent>
 
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon-xs"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => {
           e.stopPropagation();
           onDelete(task.id);
         }}
-        className="absolute top-2 right-2 cursor-pointer hidden group-hover:block"
+        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive hover:bg-destructive/10"
       >
-        <X size={16} />
-      </button>
-    </div>
+        <Trash2 size={13} />
+      </Button>
+      </CardUI>
   );
 }
 
@@ -206,15 +210,15 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
   return (
     <section
       ref={setNodeRef}
-      className={`flex max-h-120 h-full overflow-y-auto flex-1 shrink-0 basis-56 flex-col gap-2 rounded-xl  px-2 py-2 transition-colors ${isOver ? "bg-blue-100" : "bg-gray-100"
+      className={`flex max-h-120 h-full overflow-y-auto flex-1 shrink-0 basis-56 flex-col gap-2 rounded-xl  px-2 py-2 transition-colors ${isOver ? "bg-primary/10 dark:bg-primary/20" : "bg-card"
         }`}
     >
-      <h2 className="text-sm font-semibold text-gray-700">{title}</h2>
+      <h2 className="text-sm font-semibold text-card-foreground">{title}</h2>
       {children}
 
       {isAddingTask ? (
-        <div ref={formRef} className="border border-neutral-400 bg-white p-2 w-full rounded-lg cursor-pointer flex flex-col gap-2">
-          <Input placeholder="What needs to be done?" className="border-0 shadow-none" value={taskFormData.name} onChange={(e) => handleTaskFormChange('name', e.target.value)} required />
+        <div ref={formRef} className="border border-border bg-card p-2 w-full rounded-lg cursor-pointer flex flex-col gap-2">
+          <Input placeholder="What needs to be done?" className="border-none shadow-none bg-transparent" value={taskFormData.name} onChange={(e) => handleTaskFormChange('name', e.target.value)} required />
 
           <div className="flex flex-col gap-2">
             <Select value={taskFormData.category} onValueChange={(value) => handleTaskFormChange('category', value as string)}>
@@ -258,15 +262,15 @@ function Column({ id, title, children, projectId, tasks }: { id: Status; title: 
           </div>
 
           <div className="flex items-center justify-between">
-            <DatePicker value={taskFormData.dueDate ? new Date(taskFormData.dueDate) : undefined} onChange={(date) => handleTaskFormChange('dueDate', date)} open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen} placeholder="" className="border-0 shadow-none " />
+            <DatePicker value={taskFormData.dueDate ? new Date(taskFormData.dueDate) : undefined} onChange={(date) => handleTaskFormChange('dueDate', date)} open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen} placeholder="" className="border-none shadow-none bg-transparent " />
 
-            <div className="bg-primary p-2 rounded-lg">
-              <Redo2 onClick={handleAddTask} size={13} className="cursor-pointer rotate-180 self-end text-white" />
-            </div>
+            <Button variant="default" size="icon-sm" onClick={handleAddTask} className="bg-primary text-primary-foreground hover:bg-primary/80">
+              <Redo2 size={13} className="rotate-180" />
+            </Button>
           </div>
         </div>
       ) : (
-        <div onClick={() => setIsAddingTask(true)} className="border border-neutral-400 p-2 w-full rounded-lg flex items-center justify-center cursor-pointer">
+        <div onClick={() => setIsAddingTask(true)} className="border border-border bg-card/50 p-2 w-full rounded-lg flex items-center justify-center cursor-pointer hover:bg-accent transition-colors">
           <Plus size={13} />
         </div>
       )}
@@ -342,9 +346,9 @@ const Board = ({ tasks }: { tasks: ITask[] }) => {
      }
   }
 
-  
+
   return (
-    <main className="max-h-150 h-full bg-white p-6 ">
+    <main className="max-h-150 h-full bg-background p-6 ">
 
 
 
