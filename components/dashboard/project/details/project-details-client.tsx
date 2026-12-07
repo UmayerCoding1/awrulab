@@ -21,7 +21,7 @@ export const ProjectDetailsClient = ({ id }: { id: string }) => {
     summary: <Summary setActiveTab={setActiveTab} />,
     board: <Board tasks={tasks} />,
     attachments: <Attachments projectId={id} />,
-    api: <Api />,
+    api: <Api projectId={id} />,
     development: <Development />,
   }
 
