@@ -20,6 +20,9 @@ import { format } from "date-fns";
 import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer'
 import { Lead } from '@/lib/lead-mock-data'
 import { playSound } from '@/lib/sound'
+import axiosInstance, { ApiResponse } from '@/lib/axios'
+import { useToast } from '@/provider/toster-provider'
+import useProject from '@/hooks/useProject'
 
 export enum ProjectPriority {
     lowest = 'lowest',
@@ -28,6 +31,12 @@ export enum ProjectPriority {
     high = 'high',
     highest = 'highest',
     urgent = 'urgent',
+}
+
+export enum ProjectCategory {
+    web = 'web',
+    agent = 'agent',
+    automation = 'automation',
 }
 
 
@@ -80,9 +89,12 @@ const priorities = Object.values(ProjectPriority);
 const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
     const fileInputRef = React.useRef<HTMLInputElement>(null);
     const [priority, setPriority] = React.useState<ProjectPriority>(ProjectPriority.medium);
+    const [category, setCategory] = React.useState<ProjectCategory>(ProjectCategory.web);
     const [openClientSelect, setOpenClientSelect] = React.useState(false);
     const [openPriority, setOpenPriority] = React.useState(false);
+    const [openCategory, setOpenCategory] = React.useState(false);
     const priorityRef = React.useRef<HTMLDivElement>(null);
+    const categoryRef = React.useRef<HTMLDivElement>(null);
 
     React.useEffect(() => {
         if (!openPriority) return
@@ -96,9 +108,24 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         document.addEventListener('mousedown', handleClickOutside)
         return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [openPriority]);
+
+    React.useEffect(() => {
+        if (!openCategory) return
+
+        const handleClickOutside = (e: MouseEvent) => {
+            if (categoryRef.current && !categoryRef.current.contains(e.target as Node)) {
+                setOpenCategory(false)
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside)
+        return () => document.removeEventListener('mousedown', handleClickOutside)
+    }, [openCategory]);
     const [client, setClient] = React.useState<{ id: string | undefined; name: string | undefined, avatar?: string } | null>(null)
     const [clientSearch, setClientSearch] = React.useState('')
-    const { leads, onSearch } = useLeads()
+    const { leads, onSearch } = useLeads();
+    const { showToast } = useToast();
+    const {projectRefetch} = useProject();
 
     React.useEffect(() => {
         const timeout = setTimeout(() => {
@@ -109,12 +136,13 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
     }, [clientSearch, onSearch])
 
     const [formData, setFormData] = React.useState({
-        thumbnail: null as string | null,
-        title: '',
+        thumbnail: '',
+        name: '',
         description: '',
-        client: '',
+        clientId: '',
         priority: ProjectPriority.medium,
-        startDate: new Date().toISOString().split('T')[0],
+        category: ProjectCategory.web,
+        startDate: new Date(),
         endDate: '',
     })
 
@@ -137,14 +165,29 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         }))
     }
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        const projectData = {
-            ...formData,
-            client: client?.id,
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        try {
+            e.preventDefault()
+            const projectData = {
+                ...formData,
+                clientId: client?.id,
+                category: category,
+            }
+            const response: ApiResponse = await axiosInstance.post('/project', projectData)
+            if (!response.success) {
+                showToast({ title: 'Failed to create project', subTitle: response.message || 'An error occurred while creating the project.', duration: 1500, variant: 'error' });
+                throw new Error('Failed to create project')
+            }
+
+            showToast({ title: 'Project created successfully', subTitle: 'The project has been added to your list.', duration: 1500, variant: 'success' });
+            projectRefetch()
+
+        } catch (error) {
+            showToast({ title: 'Failed to create project', subTitle: 'An error occurred while creating the project.', duration: 1500, variant: 'error' });
+            console.error(error)
+        } finally {
+            openAddProjectModal(false)
         }
-        console.log(projectData)
-        // openAddProjectModal(false)
     }
 
     return (
@@ -188,7 +231,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                             </div>
 
                             <div>
-                                <p className='text-neutral-500 font-medium'>{formData.title}</p>
+                                <p className='text-neutral-500 font-medium'>{formData.name}</p>
                             </div>
                         </div>
 
@@ -206,9 +249,9 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                         <div>
 
                             <Input
-                                name="title"
+                                name="name"
                                 placeholder="Project Title"
-                                value={formData.title}
+                                value={formData.name}
                                 onChange={handleChange}
                                 required
                                 className="border-none shadow-none placeholder:text-lg md:text-lg font-semibold dark:bg-transparent"
@@ -364,6 +407,58 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                             }
                         </div>
 
+                        <div className="" ref={categoryRef}>
+                            <PrimaryButton
+                                type="button"
+                                variant="outline"
+                                onClick={() => setOpenCategory((prev) => !prev)}
+                                className='min-h-8 h-8 rounded-md font-normal'
+                                childBtnStyleClass='rounded-md bg-transparent border-none font-normal hover:bg-transparent'
+                            >
+                                {category}
+                                <ChevronDown
+                                    size={13}
+                                    className={cn(
+                                        'text-neutral-400 transition-transform duration-200',
+                                        openCategory && 'rotate-180'
+                                    )}
+                                />
+                            </PrimaryButton>
+
+                            {
+                                openCategory && <div
+                                    className={cn(
+                                        'absolute z-999 mt-1 w-44 origin-top rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-md p-1 transition-all duration-150',
+
+                                    )}
+                                >
+                                    {Object.values(ProjectCategory).map((option) => (
+                                        <button
+                                            key={option}
+                                            type="button"
+                                            onClick={() => {
+                                                setCategory(option)
+                                                setOpenCategory(false)
+                                            }}
+                                            className={cn(
+                                                'w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-sm transition-colors',
+                                                category === option
+                                                    ? 'bg-neutral-100 dark:bg-neutral-800'
+                                                    : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/60'
+                                            )}
+                                        >
+                                            <span className="flex items-center gap-2">
+                                                {option}
+                                            </span>
+                                            {category === option && (
+                                                <Check size={13} className="text-primary shrink-0" />
+                                            )}
+                                        </button>
+                                    ))}
+                                </div>
+                            }
+                        </div>
+
                         <div className="flex items-center gap-4">
                             <div className="">
                                 <DatePicker
@@ -414,34 +509,34 @@ interface DatePickerProps {
 }
 
 export function DatePicker({
-  value,
-  onChange,
-  placeholder = "Due Date",
-  className,
-  open,
-  onOpenChange,
+    value,
+    onChange,
+    placeholder = "Due Date",
+    className,
+    open,
+    onOpenChange,
 }: DatePickerProps) {
-  return (
-    <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger>
-        <Button
-          variant="outline"
-          className={cn(className, "w-full justify-between font-normal min-h-8 h-8")}
-        >
-          <CalendarIcon className="h-4 w-4 opacity-50" />
-          {value ? format(value, "P") : placeholder}
-        </Button>
-      </PopoverTrigger>
+    return (
+        <Popover open={open} onOpenChange={onOpenChange}>
+            <PopoverTrigger>
+                <Button
+                    variant="outline"
+                    className={cn(className, "w-full justify-between font-normal min-h-8 h-8")}
+                >
+                    <CalendarIcon className="h-4 w-4 opacity-50" />
+                    {value ? format(value, "P") : placeholder}
+                </Button>
+            </PopoverTrigger>
 
-      <PopoverContent className="w-auto p-0" align="start" onPointerDown={(e) => {
-         e.preventDefault()
-      }}>
-        <Calendar
-          mode="single"
-          selected={value}
-          onSelect={onChange}
-        />
-      </PopoverContent>
-    </Popover>
-  );
+            <PopoverContent className="w-auto p-0" align="start" onPointerDown={(e) => {
+                e.preventDefault()
+            }}>
+                <Calendar
+                    mode="single"
+                    selected={value}
+                    onSelect={onChange}
+                />
+            </PopoverContent>
+        </Popover>
+    );
 }

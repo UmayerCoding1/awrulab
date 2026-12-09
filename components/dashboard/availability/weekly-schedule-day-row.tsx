@@ -28,7 +28,7 @@ export function WeeklyScheduleDayRow({
           id={`day-${day.id}`}
           checked={day.isEnabled}
           onChange={() => {
-            playSound(day.isEnabled ? "close" : "open");
+            playSound('toggle');
             onToggleDay(day.id, day.isEnabled);
           }}
           className="size-4 rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-neutral-900 dark:focus:ring-white"

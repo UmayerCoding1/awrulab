@@ -35,9 +35,6 @@ export const awruLabRoutes: AwruLabRoute[] = [
         category: "Delivery",
         items: [
             { title: "Projects", href: "/dashboard/projects", icon: Folder },
-            { title: "Tasks", href: "/dashboard/tasks", icon: ListTodo },
-            { title: "Automations", href: "/dashboard/automations", icon: Workflow },
-            { title: "AI Agents", href: "/dashboard/agents", icon: Bot },
             { title: "Media", href: "/dashboard/media", icon: Image },
             { title: "Support", href: "/dashboard/support", icon: LifeBuoy },
         ],
