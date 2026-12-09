@@ -28,6 +28,8 @@ import useProject from '@/hooks/useProject'
 import { IProject } from '.'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/sound'
+import axiosInstance, { ApiResponse } from '@/lib/axios'
+import { useToast } from '@/provider/toster-provider'
 
 type StatusFilter = 'all' | 'active' | 'inactive' | 'overdue'
 
@@ -77,10 +79,10 @@ function formatSafeDate(value: Date | string | undefined): string {
 
 export function ProjectTable() {
   const router = useRouter()
-  const { ProjectData, isLoading } = useProject()
+  const { ProjectData, isLoading, projectRefetch } = useProject()
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
-
+  const { showToast } = useToast()
   const projectsList = useMemo<IProject[]>(
     () => (Array.isArray(ProjectData) ? ProjectData : []),
     [ProjectData]
@@ -111,14 +113,33 @@ export function ProjectTable() {
 
       const matchesQuery = query
         ? project.name.toLowerCase().includes(query) ||
-          project.description?.toLowerCase().includes(query) ||
-          project.client?.name?.toLowerCase().includes(query) ||
-          project.category?.toLowerCase().includes(query)
+        project.description?.toLowerCase().includes(query) ||
+        project.client?.name?.toLowerCase().includes(query) ||
+        project.category?.toLowerCase().includes(query)
         : true
 
       return matchesStatus && matchesQuery
     })
   }, [projectsList, searchQuery, statusFilter])
+
+  const handleProjectDelete = async (projectId: string) => {
+    try {
+      console.log('Deleting project:', projectId)
+      if (!projectId) {
+        console.error('Project ID is required')
+        return
+      }
+      const response: ApiResponse = await axiosInstance.delete(`/project/${projectId}`);
+
+      if (response.success) {
+        showToast({ title: 'Project deleted successfully', subTitle: response.message || 'The project has been deleted.', duration: 1500, variant: 'success' });
+        projectRefetch();
+      }
+    } catch (error) {
+      showToast({ title: 'Failed to delete project', subTitle: 'An error occurred while deleting the project.', duration: 1500, variant: 'error' });
+      console.error('Failed to delete project:', error)
+    }
+  }
 
   if (isLoading) {
     return (
@@ -280,8 +301,8 @@ export function ProjectTable() {
               const progressPct =
                 project.totalTasks > 0
                   ? Math.round(
-                      (project.completedTasks / project.totalTasks) * 100
-                    )
+                    (project.completedTasks / project.totalTasks) * 100
+                  )
                   : 0
 
               return (
@@ -423,6 +444,10 @@ export function ProjectTable() {
                         <ArrowUpRight className="size-4" />
                       </Link>
                       <Button
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleProjectDelete(project.id)
+                        }}
                         type="button"
                         variant="ghost"
                         size="icon-xs"
