@@ -1,7 +1,7 @@
 'use client'
 
-import React from 'react'
-import { User, ChevronsDown, ImagePlus, X, Tally2, ChevronDown, ChevronUp, ChevronsUp, AlertTriangle, CalendarIcon, Plus, Search, Check } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { User, ChevronsDown, ImagePlus, X, Tally2, ChevronDown, ChevronUp, ChevronsUp, AlertTriangle, CalendarIcon, Plus, Search, Check, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -23,6 +23,16 @@ import { playSound } from '@/lib/sound'
 import axiosInstance, { ApiResponse } from '@/lib/axios'
 import { useToast } from '@/provider/toster-provider'
 import useProject from '@/hooks/useProject'
+import { upload } from '@imagekit/next'
+import { uploadSingleImageInImageKit } from '@/utils/uploadImageKit'
+
+
+interface ImageKitAuth {
+    token: string;
+    expire: number;
+    signature: string;
+    publicKey: string;
+}
 
 export enum ProjectPriority {
     lowest = 'lowest',
@@ -87,16 +97,32 @@ const priorities = Object.values(ProjectPriority);
 
 
 const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
-    const fileInputRef = React.useRef<HTMLInputElement>(null);
-    const [priority, setPriority] = React.useState<ProjectPriority>(ProjectPriority.medium);
-    const [category, setCategory] = React.useState<ProjectCategory>(ProjectCategory.web);
-    const [openClientSelect, setOpenClientSelect] = React.useState(false);
-    const [openPriority, setOpenPriority] = React.useState(false);
-    const [openCategory, setOpenCategory] = React.useState(false);
-    const priorityRef = React.useRef<HTMLDivElement>(null);
-    const categoryRef = React.useRef<HTMLDivElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [priority, setPriority] = useState<ProjectPriority>(ProjectPriority.medium);
+    const [category, setCategory] = useState<ProjectCategory>(ProjectCategory.web);
+    const [openClientSelect, setOpenClientSelect] = useState(false);
+    const [openPriority, setOpenPriority] = useState(false);
+    const [openCategory, setOpenCategory] = useState(false);
+    const priorityRef = useRef<HTMLDivElement>(null);
+    const categoryRef = useRef<HTMLDivElement>(null);
+    const [client, setClient] = useState<{ id: string | undefined; name: string | undefined, avatar?: string } | null>(null)
+    const [clientSearch, setClientSearch] = useState('')
+    const { leads, onSearch } = useLeads();
+    const { showToast } = useToast();
+    const { projectRefetch } = useProject();
+    const [isThumbnailUploading, setIsThumbnailUploading] = useState<boolean>(false);
+    const [formData, setFormData] = useState({
+        thumbnail: '',
+        name: '',
+        description: '',
+        clientId: '',
+        priority: ProjectPriority.medium,
+        category: ProjectCategory.web,
+        startDate: new Date(),
+        endDate: '',
+    });
 
-    React.useEffect(() => {
+    useEffect(() => {
         if (!openPriority) return
 
         const handleClickOutside = (e: MouseEvent) => {
@@ -109,7 +135,7 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [openPriority]);
 
-    React.useEffect(() => {
+    useEffect(() => {
         if (!openCategory) return
 
         const handleClickOutside = (e: MouseEvent) => {
@@ -121,30 +147,15 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         document.addEventListener('mousedown', handleClickOutside)
         return () => document.removeEventListener('mousedown', handleClickOutside)
     }, [openCategory]);
-    const [client, setClient] = React.useState<{ id: string | undefined; name: string | undefined, avatar?: string } | null>(null)
-    const [clientSearch, setClientSearch] = React.useState('')
-    const { leads, onSearch } = useLeads();
-    const { showToast } = useToast();
-    const {projectRefetch} = useProject();
 
-    React.useEffect(() => {
+
+    useEffect(() => {
         const timeout = setTimeout(() => {
             onSearch({ search: clientSearch.trim(), searchBy: ['name', 'email'] })
         }, 400)
 
         return () => clearTimeout(timeout)
     }, [clientSearch, onSearch])
-
-    const [formData, setFormData] = React.useState({
-        thumbnail: '',
-        name: '',
-        description: '',
-        clientId: '',
-        priority: ProjectPriority.medium,
-        category: ProjectCategory.web,
-        startDate: new Date(),
-        endDate: '',
-    })
 
     const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -156,13 +167,23 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
         }))
     }
 
-    const handleThumbnail = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0]
-        if (!file) return
-        setFormData((prev) => ({
-            ...prev,
-            thumbnail: URL.createObjectURL(file),
-        }))
+    const handleThumbnail = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        try {
+            setIsThumbnailUploading(true)
+            const result = await uploadSingleImageInImageKit(e.target.files?.[0] as File)
+            if (!result) {
+                return;
+            }
+            setIsThumbnailUploading(false)
+
+            setFormData((prev) => ({
+                ...prev,
+                thumbnail: result.url as string,
+            }))
+        } catch (error) {
+            setIsThumbnailUploading(false)
+            console.error('Error uploading thumbnail:', error)
+        }
     }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -207,18 +228,24 @@ const AddProjectModal = ({ openAddProjectModal }: AddProjectModalProps) => {
                                 <label
                                     htmlFor="project-thumbnail"
                                     className="border border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl flex items-center justify-center cursor-pointer w-10 h-10 overflow-hidden group"
-                                >
-                                    {formData.thumbnail ? (
-                                        <img
-                                            src={formData.thumbnail}
-                                            alt="Project thumbnail preview"
-                                            className="w-full h-full object-cover"
-                                        />
-                                    ) : (
-                                        <div className="flex flex-col items-center gap-1 text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
-                                            <ImagePlus className="size-4" />
-                                        </div>
-                                    )}
+                                >{isThumbnailUploading ? <>
+                                    <div className="flex flex-col items-center gap-1 ">
+                                        <Loader2 className="size-4 animate-spin" />
+                                    </div></> :
+                                    <>
+                                        {formData.thumbnail ? (
+                                            <img
+                                                src={formData.thumbnail}
+                                                alt="Project thumbnail preview"
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <div className="flex flex-col items-center gap-1 text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                                                <ImagePlus className="size-4" />
+                                            </div>
+                                        )}
+                                    </>
+                                    }
                                 </label>
                                 <input
                                     ref={fileInputRef}
