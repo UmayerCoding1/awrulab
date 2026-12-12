@@ -4,11 +4,13 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Separator } from '@/components/ui/separator';
-import { ChevronRight, Copy, Ellipsis, EllipsisIcon, ImagePlus, PaintBucket, Settings, Star, Trash2 } from 'lucide-react';
+import { ChevronRight, Copy, Ellipsis, EllipsisIcon, ImagePlus, Loader2, PaintBucket, Settings, Star, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
+import { uploadSingleImageInImageKit } from '@/utils/uploadImageKit';
+import axiosInstance, { ApiResponse } from '@/lib/axios';
 
 
 interface DetailsHeaderProps {
@@ -25,16 +27,36 @@ interface DetailsHeaderProps {
 
 const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHeaderProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(thumbnail || null);
   const [openOptions, setOpenOptions] = useState(false);
   const [openClientDetails, setOpenClientDetails] = useState(false);
   const [openBackground, setOpenBackground] = useState(false);
   const router = useRouter();
+  const [isThumbnailUploading, setIsThumbnailUploading] = useState<boolean>(false);
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    try {
+      setIsThumbnailUploading(true);
 
-    if (file) {
-      // onImageChange(file)
+      const result = await uploadSingleImageInImageKit(e.target.files?.[0] as File)
+      if (!result) {
+        setIsThumbnailUploading(false)
+        return;
+      }
+      console.log(result);
+      //update project data : 
+      const response: ApiResponse = await axiosInstance.put(`/project/${projectId}`, {
+        thumbnail: result.url
+      });
+
+
+      if (response.success) {
+        setThumbnailUrl(result.url as string);
+        setIsThumbnailUploading(false);
+      }
+    } catch (error) {
+      setIsThumbnailUploading(false);
+      console.log(error);
     }
   }
   return (
@@ -53,21 +75,26 @@ const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHea
             onClick={() => inputRef.current?.click()}
             className="w-8 h-8 rounded-md overflow-hidden bg-gray-200 flex items-center justify-center cursor-pointer relative border border-gray-200"
           >
-            {thumbnail ? (
-              <img
-                src={thumbnail}
-                alt={projectName}
-                className="w-full h-full object-cover"
-              />
+            {isThumbnailUploading ? (
+              <div className="w-full h-full flex items-center justify-center">
+                <Loader2 className="w-4 h-4 animate-spin" />
+              </div>
             ) : (
-              <span className="font-medium text-lg text-gray-600">
-                {projectName.charAt(0).toUpperCase()}
-              </span>
+              <>
+                {thumbnailUrl ? (
+                  <img
+                    src={thumbnailUrl}
+                    alt={projectName}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="font-medium text-lg text-gray-600">
+                    {projectName.charAt(0).toUpperCase()}
+                  </span>
+                )}
+              </>
             )}
 
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <ImagePlus className="w-4 h-4 text-white" />
-            </div>
           </div>
         </div>
 

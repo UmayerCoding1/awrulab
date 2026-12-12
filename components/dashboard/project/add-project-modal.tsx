@@ -27,13 +27,6 @@ import { upload } from '@imagekit/next'
 import { uploadSingleImageInImageKit } from '@/utils/uploadImageKit'
 
 
-interface ImageKitAuth {
-    token: string;
-    expire: number;
-    signature: string;
-    publicKey: string;
-}
-
 export enum ProjectPriority {
     lowest = 'lowest',
     low = 'low',
