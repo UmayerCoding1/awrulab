@@ -11,12 +11,14 @@ import Attachments from "./attachments";
 import Api from "./api";
 import Development from "./development";
 
+
 export const ProjectDetailsClient = ({ id }: { id: string }) => {
   const [activeTab, setActiveTab] = useState<'summary' | 'board' | 'attachments' | 'api' | 'development'>('board');
   const { ProjectData, isLoading } = useProjectById(id);
   const { summary,tasks } = useProjectStore();
 
-
+  
+  console.log('main tasks : ', tasks);
   const tabComponentsMap = {
     summary: <Summary setActiveTab={setActiveTab} />,
     board: <Board tasks={tasks} />,

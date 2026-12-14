@@ -24,7 +24,7 @@ export function TaskCardContent({
   isDeleting = false,
 }: TaskCardContentProps) {
   const dateInfo = formatTaskDate(task)
-
+  console.log('task : ', task)
   return (
     <>
       {task.cover && (

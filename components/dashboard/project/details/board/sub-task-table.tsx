@@ -32,7 +32,7 @@ const statusVariant = {
 const SubTaskTable = ({ tasks }: TaskTableProps) => {
     
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border max-h-[calc(100vh-300px)] overflow-y-scroll">
       <Table>
         <TableHeader>
           <TableRow>

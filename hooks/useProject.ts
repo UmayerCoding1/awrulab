@@ -21,6 +21,7 @@ export function useProjectById(id: string) {
         queryKey: ['project', id],
         queryFn: async () => {
             const response: ApiResponse = await axiosInstance.get(`/project/${id}`);
+            console.log('hook',response.data);
             return response.data
         }
     })

@@ -14,17 +14,43 @@ import {
 } from 'lucide-react'
 import axiosInstance, { ApiResponse } from '@/lib/axios'
 import { useProjectById } from '@/hooks/useProject'
-import { useProjectStore } from '@/store/project.store'
+import { ProjectPriority, useProjectStore } from '@/store/project.store'
 import { useToast } from '@/provider/toster-provider'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ISubTask } from '../..'
 import { PrimaryButton } from '@/components/primary-button'
+import { DatePicker } from '../../add-project-modal'
+import { COLUMNS, formatOptionLabel } from './board-constants'
 import SubTaskTable from './sub-task-table'
+
+enum TaskStatus {
+  todo = 'todo',
+  in_progress = 'in_progress',
+  in_review = 'in_review',
+  completed = 'completed',
+}
+
+enum TaskPriority {
+  low = 'low',
+  medium = 'medium',
+  high = 'high',
+  urgent = 'urgent',
+}
+
+const TASK_PRIORITY_OPTIONS = Object.values(TaskPriority)
 
 interface TaskDetailsPageProps {
   projectId: string
@@ -136,6 +162,42 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
     handleGetSubData()
   }, [taskData])
 
+
+  const handleStatusChange = async (nextStatus: TaskStatus) => {
+    const previousStatus = taskData?.status
+    setTaskData((prev) => (prev ? { ...prev, status: nextStatus } : prev))
+
+    try {
+      const response: ApiResponse = await axiosInstance.put(
+        `/project/task/${taskId}/status`,
+        {
+          status: nextStatus,
+        }
+      )
+
+      if (response.success) {
+        showToast({
+          title: 'Task status updated successfully',
+          subTitle: 'The task status has been updated successfully.',
+          variant: 'success',
+          duration: 2000,
+        })
+        projectRefetch()
+      }
+    } catch {
+      setTaskData((prev) =>
+        prev ? { ...prev, status: previousStatus ?? prev.status } : prev
+      )
+      showToast({
+        title: 'Failed to update task status',
+        subTitle: 'An error occurred while updating the task status.',
+        variant: 'error',
+        duration: 2000,
+      })
+    }
+  }
+
+  const selectedStatus = COLUMNS.find((col) => col.id === taskData?.status)
 
   if (isLoading && !taskData) {
     return (
@@ -263,13 +325,119 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
                 </>
               ) : (
                 <SubTaskTable tasks={subTasks} />
-              )}  
+              )}
             </div>
           </div>
         </div>
 
-        <div className="w-120 border h-10">
-          {taskData?.name}
+        <div className="w-120 shrink-0 space-y-4 p-4">
+          <Select
+            value={taskData?.status ?? ''}
+            onValueChange={(value) => handleStatusChange(value as TaskStatus)}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select status">
+                {selectedStatus ? (
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={cn(
+                        'size-2 rounded-full',
+                        selectedStatus.dotClass
+                      )}
+                    />
+                    {selectedStatus.title}
+                  </span>
+                ) : (
+                  'Select status'
+                )}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {COLUMNS.map((col) => (
+                  <SelectItem key={col.id} value={col.id}>
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={cn('size-2 rounded-full', col.dotClass)}
+                      />
+                      {col.title}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
+          <Card size="sm">
+            <CardHeader className="border-b">
+              <CardTitle>Details</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3.5">
+              <div className="grid grid-cols-3 items-center gap-2">
+                <span className="text-sm text-muted-foreground">Category</span>
+                <div className="col-span-2">
+                  <span className="inline-flex items-center rounded-md bg-neutral-100 dark:bg-neutral-800 px-2 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                    {taskData?.category
+                      ? formatOptionLabel(taskData.category)
+                      : 'Not set'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 items-center gap-2">
+                <span className="text-sm text-muted-foreground">Priority</span>
+                <div className="col-span-2">
+                  <Select
+                    value={taskData?.priority ?? ''}
+                    onValueChange={(value) =>
+                      setTaskData((prev) =>
+                        prev
+                          ? { ...prev, priority: value as ProjectPriority }
+                          : prev
+                      )
+                    }
+                  >
+                    <SelectTrigger size="sm" className="w-full">
+                      <SelectValue placeholder="Select priority">
+                        {taskData?.priority
+                          ? formatOptionLabel(taskData.priority)
+                          : 'Select priority'}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {TASK_PRIORITY_OPTIONS.map((priority) => (
+                          <SelectItem key={priority} value={priority}>
+                            {formatOptionLabel(priority)}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 items-center gap-2">
+                <span className="text-sm text-muted-foreground">Due Date</span>
+                <div className="col-span-2">
+                  <DatePicker
+                    value={
+                      taskData?.dueDate && isValid(new Date(taskData.dueDate))
+                        ? new Date(taskData.dueDate)
+                        : undefined
+                    }
+                    onChange={(date) =>
+                      setTaskData((prev) =>
+                        prev ? { ...prev, dueDate: date as Date } : prev
+                      )
+                    }
+                    placeholder="Select due date"
+                    className="text-xs px-2.5"
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
