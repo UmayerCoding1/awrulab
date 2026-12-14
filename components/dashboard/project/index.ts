@@ -48,6 +48,23 @@ export interface IProject {
 }
 
 
+export interface ISubTask {
+  id: string;
+  name: string;
+  description: string | null;
+  dueDate: string | null;
+  cover: string | null;
+  branch: string | null;
+  projectId: string;
+  parentId: string | null;
+  status: "todo" | "in_progress" | "done";
+  priority: "low" | "medium" | "high";
+  type: string | null;
+  category: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 const generateBranch = (type: string, name: string, tasks: ITask[]) => {
     const typePrefix = type.charAt(0).toUpperCase();
 
