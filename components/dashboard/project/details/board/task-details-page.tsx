@@ -1,14 +1,16 @@
 'use client'
 
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { Activity, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { format, isValid, set } from 'date-fns'
 import {
   ArrowLeft,
   CheckIcon,
+  CornerDownLeft,
   Ellipsis,
   FolderKanban,
+  Loader2,
   Plus,
   X,
 } from 'lucide-react'
@@ -73,9 +75,13 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
   const { showToast } = useToast()
 
 
+  const [subTasks, setSubTasks] = useState<ISubTask[]>([]);
+  const [subTaskModalInfo, setSubTaskModalInfo] = useState<{ action: boolean; actionType: 'table' | 'button' }>({ action: false, actionType: 'table' });
+  const [newSubTaskName, setNewSubTaskName] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const [isEditingDescription, setIsEditingDescription] = useState(false);
-  const [subTasks, setSubTasks] = useState<ISubTask[]>([]);
+  const [isAddingSubTask, setIsAddingSubTask] = useState(false);
+
 
   const nameEditRef = useRef<HTMLDivElement>(null);
   const descriptionEditRef = useRef<HTMLDivElement>(null);
@@ -197,6 +203,27 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
     }
   }
 
+  const handleAddSubTask = async () => {
+    try {
+      setIsAddingSubTask(true);
+      const response: ApiResponse = await axiosInstance.post(`/project/task/${taskId}/subtask`, {
+        name: newSubTaskName,
+      });
+
+      if (response.success) {
+        setSubTasks((prev) => [...prev, response.data]);
+        setNewSubTaskName('');
+        setSubTaskModalInfo({ action: false, actionType: 'button' });
+
+      }
+      console.log(response)
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setIsAddingSubTask(false);
+    }
+  }
+
   const selectedStatus = COLUMNS.find((col) => col.id === taskData?.status)
 
   if (isLoading && !taskData) {
@@ -217,6 +244,10 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
 
   return (
     <div >
+
+      {subTaskModalInfo.action && (
+        <div onClick={() => setSubTaskModalInfo({ action: false, actionType: 'button' })} className="fixed inset-0 bg-black/20 z-50"></div>
+      )}
       {taskData?.cover && (
         <img
           src={taskData.cover}
@@ -314,18 +345,56 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <div className="flex items-center justify-between">
                 <p>Subtasks</p>
-                <Plus size={13} className="cursor-pointer mt-1 text-neutral-500 hover:text-neutral-700 transition-colors" />
+                {subTasks.length !== 0 && <Plus size={16} onClick={() => setSubTaskModalInfo({ action: !subTaskModalInfo.action, actionType: 'table' })} className="cursor-pointer mt-1 text-neutral-500 hover:text-neutral-700 transition-colors" />}
               </div>
               {subTasks.length === 0 ? (
                 <>
-                  <Button variant='outline' className='min-h-8 h-8 text-neutral-500 hover:text-neutral-700 cursor-pointer '><Plus size={16} /> Add Subtask</Button>
+                  <Button
+                    onClick={() => setSubTaskModalInfo({ action: !subTaskModalInfo.action, actionType: 'button' })}
+                    variant='outline'
+                    className='min-h-8 h-8 text-neutral-500 hover:text-neutral-700 cursor-pointer '
+                  >
+                    <Plus size={16} /> Add Subtask
+                  </Button>
                 </>
               ) : (
                 <SubTaskTable tasks={subTasks} />
               )}
+
+              <Activity mode={subTaskModalInfo.action ? 'visible' : 'hidden'}>
+                <div className={cn(
+                  "w-150 h-14 bg-white shadow-lg border border-neutral-200 rounded-md absolute  z-999 flex items-center gap-2 ",
+                  subTaskModalInfo.actionType === 'button' && 'left-0',
+                  subTaskModalInfo.actionType === 'table' && 'right-0 top-8'
+                )}>
+                  <Input
+                    value={newSubTaskName}
+                    onChange={(e) => setNewSubTaskName(e.target.value)}
+                    placeholder="Subtask name"
+                    autoComplete="off"
+                    className="flex-1 pr-8 h-full border border-transparent shadow-none focus-visible:border-blue-500 focus-visible:ring-0 focus-visible:ring-offset-0" />
+
+                  <div className={cn(
+                    'absolute right-0 mx-1.5 p-2 rounded-lg',
+                    newSubTaskName ? 'bg-blue-500 cursor-pointer' : 'bg-neutral-200 cursor-not-allowed'
+                  )}
+                    onClick={() => {
+                      if (newSubTaskName) {
+                        handleAddSubTask();
+                      }
+                    }}
+                  >
+                    {isAddingSubTask ? (
+                      <Loader2 size={16} className="animate-spin" color={newSubTaskName ? 'white' : '#6b7280'} />
+                    ) : (
+                      <CornerDownLeft size={16} color={newSubTaskName ? 'white' : '#6b7280'} />
+                    )}
+                  </div>
+                </div>
+              </Activity>
             </div>
           </div>
         </div>
