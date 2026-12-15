@@ -77,6 +77,8 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
 
   const [subTasks, setSubTasks] = useState<ISubTask[]>([]);
   const [subTaskModalInfo, setSubTaskModalInfo] = useState<{ action: boolean; actionType: 'table' | 'button' }>({ action: false, actionType: 'table' });
+  const [newTaskName, setNewTaskName] = useState('');
+  const [newTaskDescription, setNewTaskDescription] = useState('');
   const [newSubTaskName, setNewSubTaskName] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const [isEditingDescription, setIsEditingDescription] = useState(false);
@@ -108,7 +110,8 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
       ...prev!,
       name: task?.name || ''
     }))
-    setIsEditingName(false)
+    setIsEditingName(false);
+    setNewTaskName('');
   }
 
   const handleCancelDescription = () => {
@@ -116,7 +119,8 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
       ...prev!,
       description: task?.description || ''
     }))
-    setIsEditingDescription(false)
+    setIsEditingDescription(false);
+    setNewTaskDescription('');
   }
 
   useEffect(() => {
@@ -203,6 +207,32 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
     }
   }
 
+  const handleTaskEdit = async (actionType: 'name' | 'description') => {
+    if (actionType === 'name') {
+      if (!newTaskName) return;
+      const response: ApiResponse = await axiosInstance.put(`/project/task/${taskId}`, {
+        name: newTaskName,
+      });
+
+      if (response.success) {
+        setTaskData((prev) => ({ ...prev!, name: newTaskName }));
+        setIsEditingName(false);
+        setNewTaskName('');
+      }
+    } else {
+      if (!newTaskDescription) return;
+      const response: ApiResponse = await axiosInstance.put(`/project/task/${taskId}`, {
+        description: newTaskDescription,
+      });
+
+      if (response.success) {
+        setTaskData((prev) => ({ ...prev!, description: newTaskDescription }));
+        setIsEditingDescription(false);
+        setNewTaskDescription('');
+      }
+    }
+  }
+
   const handleAddSubTask = async () => {
     try {
       setIsAddingSubTask(true);
@@ -216,7 +246,6 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
         setSubTaskModalInfo({ action: false, actionType: 'button' });
 
       }
-      console.log(response)
     } catch (error) {
       console.log(error)
     } finally {
@@ -295,6 +324,7 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
                       ...prev!,
                       name: e.target.value
                     }))
+                    setNewTaskName(e.target.value)
                   }}
                   placeholder="Task name"
                   className={cn(
@@ -311,7 +341,7 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
 
               {isEditingName && (
                 <div className="flex items-center gap-1 absolute -bottom-6 right-0">
-                  <CheckIcon size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
+                  <CheckIcon onClick={() => handleTaskEdit('name')} size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
                   <X onClick={handleCancelName} size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
                 </div>
               )}
@@ -329,6 +359,7 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
                       ...prev!,
                       description: e.target.value
                     }))
+                    setNewTaskDescription(e.target.value)
                   }}
                   placeholder="Task description"
                   className="border   bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none h-10"
@@ -339,7 +370,7 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
 
               {isEditingDescription && (
                 <div className="flex items-center gap-1 absolute -bottom-6 right-0">
-                  <CheckIcon size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
+                  <CheckIcon onClick={() => handleTaskEdit('description')} size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
                   <X onClick={() => setIsEditingDescription(false)} size={18} className="border shadow-sm rounded-md p-1 bg-white cursor-pointer" />
                 </div>
               )}

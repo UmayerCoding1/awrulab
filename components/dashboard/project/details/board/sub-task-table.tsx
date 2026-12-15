@@ -1,11 +1,13 @@
 'use client';
 
+'use client';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ISubTask } from "../..";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Trash2 } from "lucide-react";
 import axiosInstance, { ApiResponse } from "@/lib/axios";
+import { useState } from "react";
 
 
 interface TaskTableProps {
@@ -32,9 +34,14 @@ const statusVariant = {
 } as const;
 
 const SubTaskTable = ({ tasks, setSubTasks }: TaskTableProps) => {
-  const taskId = tasks[0];
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+ const [isDeleteLoading, setIsDeleteLoading] = useState(false);
+ const [isEditLoading, setIsEditLoading] = useState(false);
+ 
   const handleDeleteSubTask = async (id: string, taskId: string) => {
     try {
+      setIsDeleteLoading(true);
+      setSelectedTaskId(id);
       const response: ApiResponse = await axiosInstance.delete(`/project/task/${taskId}/subtask/${id}`);
       if (response.success) {
         setSubTasks((prev) => {
@@ -45,10 +52,21 @@ const SubTaskTable = ({ tasks, setSubTasks }: TaskTableProps) => {
       console.log(response);
     } catch (error) {
       console.error('Error deleting sub-task:', error);
-    }
+    } finally {
+      setIsDeleteLoading(false);
+    } 
   };
 
-  console.log(taskId);
+  const handleEditSubTask = async (id: string, taskId: string) => {
+    try {
+      const response: ApiResponse = await axiosInstance.get(`/project/task/${taskId}/subtask/${id}`);
+      if (response.success) {
+        console.log(response);
+      }
+    } catch (error) {
+      console.error('Error editing sub-task:', error);
+    }
+  };
   return (
     <div className="rounded-md border max-h-[calc(100vh-300px)] overflow-y-scroll z-50">
       <Table>
@@ -67,7 +85,7 @@ const SubTaskTable = ({ tasks, setSubTasks }: TaskTableProps) => {
           {tasks.length > 0 ? (
             tasks.map((task) => (
               <TableRow key={task.id}>
-                <TableCell className="font-medium">
+                <TableCell className="font-medium max-w-[200px]  break-words whitespace-normal">
                   {task.name}
                 </TableCell>
 
@@ -96,20 +114,15 @@ const SubTaskTable = ({ tasks, setSubTasks }: TaskTableProps) => {
                     <Button
                       size="icon"
                       variant="ghost"
-                      //   onClick={() => onEdit(task)}
-                      title="Edit task"
-                    >
-                      <Pencil size={16} />
-                    </Button>
-
-                    <Button
-                      size="icon"
-                      variant="ghost"
                       className="text-destructive hover:text-destructive"
                       onClick={() => handleDeleteSubTask(task.id, task.parentId as string)}
                       title="Delete task"
                     >
-                      <Trash2 size={16} />
+                      {isDeleteLoading && selectedTaskId === task.id ? (
+                        <Loader2 size={16} className="animate-spin" />
+                      ) : (
+                        <Trash2 size={16} />
+                      )}
                     </Button>
                   </div>
                 </TableCell>
