@@ -361,7 +361,7 @@ export function TaskDetailsPage({ projectId, taskId }: TaskDetailsPageProps) {
                   </Button>
                 </>
               ) : (
-                <SubTaskTable tasks={subTasks} />
+                <SubTaskTable tasks={subTasks} setSubTasks={setSubTasks} />
               )}
 
               <Activity mode={subTaskModalInfo.action ? 'visible' : 'hidden'}>
