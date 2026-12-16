@@ -18,8 +18,17 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useAuthStore } from "@/store/auth.store"
+import { authApis } from "@/api/auth.api"
 
 export function UserDropdown() {
+    const { user, clearAuth } = useAuthStore();
+
+     const handleLogout = async () => {
+    await authApis.logout();
+    clearAuth()
+  }
+    
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
@@ -31,7 +40,7 @@ export function UserDropdown() {
                         className="size-9 rounded-lg"
                     >
                         <div className="flex size-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-semibold text-white dark:bg-white dark:text-neutral-900">
-                            U
+                            {user?.name?.charAt(0).toUpperCase()}
                         </div>
                     </Button>
                 }
@@ -46,15 +55,15 @@ export function UserDropdown() {
                     <DropdownMenuLabel className="font-normal">
                         <div className="flex items-center gap-3 py-1">
                             <div className="flex size-9 items-center justify-center rounded-lg bg-neutral-900 text-sm font-semibold text-white dark:bg-white dark:text-neutral-900">
-                                U
+                                {user?.name?.charAt(0).toUpperCase()}
                             </div>
 
                             <div className="grid flex-1">
                                 <span className="text-sm font-medium">
-                                    Umayer Hossain
+                                    {user?.name}
                                 </span>
                                 <span className="truncate text-xs text-muted-foreground">
-                                    umayer@example.com
+                                    {user?.email}
                                 </span>
                             </div>
                         </div>
@@ -86,9 +95,7 @@ export function UserDropdown() {
 
                 <DropdownMenuItem
                     variant="destructive"
-                    onClick={() => {
-                        console.log("Logout clicked")
-                    }}
+                    onClick={handleLogout}
                 >
                     <LogOut />
                     Log out

@@ -130,7 +130,6 @@ export function Board({ tasks }: { tasks: ITask[] }) {
       setDeletingId(null)
     }
   }
-  console.log('all task : ', tasks);
   return (
     <main className="space-y-5 p-4 sm:p-6 bg-background">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

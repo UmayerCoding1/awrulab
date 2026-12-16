@@ -26,7 +26,7 @@ export const Footer = () => {
   const [subscribed, setSubscribed] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const notShowFooterInRoute = ["/dashboard", "/login"];
+  const notShowFooterInRoute = ["/dashboard", "/login",'/u/dashboard'];
 
   if (notShowFooterInRoute.some((route) => pathname?.startsWith(route))) {
     return null;

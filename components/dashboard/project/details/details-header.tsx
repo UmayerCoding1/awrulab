@@ -23,9 +23,10 @@ interface DetailsHeaderProps {
     email: string;
     avatar: string;
   }
+  isPinProject?: boolean;
 }
 
-const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHeaderProps) => {
+const DetailsHeader = ({ projectName, projectId, thumbnail, client, isPinProject }: DetailsHeaderProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(thumbnail || null);
   const [openOptions, setOpenOptions] = useState(false);
@@ -56,6 +57,22 @@ const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHea
       }
     } catch (error) {
       setIsThumbnailUploading(false);
+      console.log(error);
+    }
+  }
+
+
+  const handleProjectPin = async () => {
+    try {
+      if (!projectId) return;
+      const response: ApiResponse = await axiosInstance.put(`/project/${projectId}/pin`, {
+        isPinned: !isPinProject
+      });
+
+      if (response.success) {
+        console.log(response);
+      }
+    } catch (error) {
       console.log(error);
     }
   }
@@ -116,6 +133,7 @@ const DetailsHeader = ({ projectName, projectId, thumbnail, client }: DetailsHea
 
           <DropdownMenuContent className="w-fit "   >
             <DropdownMenuItem
+              onClick={handleProjectPin}
               className="flex items-center gap-4 font-medium px-3 h-10  cursor-pointer ">
               <Star className="w-4 h-4 mb-0.5" strokeWidth={2.3} />
               Add to favorites

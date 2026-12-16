@@ -36,7 +36,7 @@ export const ProjectDetailsClient = ({ id }: { id: string }) => {
   return (
     <div className="">
       <div className=" flex flex-col gap-4 px-2 border-b">
-        <DetailsHeader projectName={ProjectData?.name || ''} projectId={ProjectData?.id || ''} thumbnail={ProjectData?.thumbnail || ''} client={ProjectData?.client || { id: '', name: '', email: '', avatar: '' }} />
+        <DetailsHeader projectName={ProjectData?.name || ''} projectId={ProjectData?.id || ''} thumbnail={ProjectData?.thumbnail || ''} client={ProjectData?.client || { id: '', name: '', email: '', avatar: '' }} isPinProject={ProjectData?.isPinned} />
         <ProjectDetailsNav activeTab={activeTab} setActiveTab={setActiveTab} />
 
       </div>

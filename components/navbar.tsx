@@ -88,7 +88,7 @@ export const Navbar = () => {
     }
   }, [openMovileNav]);
 
-  const notShowNavbarInRoute = ["/dashboard"];
+  const notShowNavbarInRoute = ["/dashboard" , '/u/dashboard'];
 
 
   const handleLogout = async () => {

@@ -37,6 +37,7 @@ export const DashboardNavbar = () => {
 
         return 'Overview'
     }
+    
 
     return (
         <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md px-4 md:px-6">

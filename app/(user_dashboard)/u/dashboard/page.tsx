@@ -1,7 +1,12 @@
-import React from 'react'
+import UserDashboardNavbar from "@/components/user-dashboard/user-dashboard-navbar";
+
 
 export default function page() {
     return (
-        <div>page</div>
+       <>
+       {/* <UserDashboardNavbar/> */}
+
+       s
+       </>
     )
 }
